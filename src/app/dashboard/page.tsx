@@ -202,7 +202,8 @@ async function Dashboard() {
           {stripeConfigured() && stripeIsTestMode() && <p className="text-[13px] text-muted">Testmodus: Es fließt kein echtes Geld.</p>}
         </section>
       )}
-      {!partner && p.status === "approved" && stripeConfigured() && (
+      {/* Wer trotz Code noch eine laufende Mitgliedschaft hat, muss sie kündigen können */}
+      {(!partner || ["trialing", "active", "past_due", "unpaid", "paused"].includes(p.membership_status)) && p.status === "approved" && stripeConfigured() && (
         <section className="flex flex-col gap-4 rounded-panel border border-line p-6">
           <h2 className="text-lg font-bold">Mitgliedschaft</h2>
           {["trialing", "active", "past_due", "unpaid", "paused"].includes(p.membership_status) ? (
