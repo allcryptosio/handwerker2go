@@ -302,6 +302,153 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: "handwerker-hamburg-kurzfristig-buchen",
+    title: "Kurzfristig Handwerker in Hamburg buchen: So findest du einen passenden Termin",
+    metaTitle: "Kurzfristig Handwerker in Hamburg buchen",
+    description:
+      "Handwerker in Hamburg kurzfristig finden: So prüfst du Verfügbarkeit, Festpreise und Bewertungen und buchst den passenden Termin online.",
+    kicker: "Hamburg",
+    categorySlug: "",
+    service: { slug: "", label: "Freien Termin finden" },
+    image: "projekt-wasserhahn-tauschen.webp",
+    imageAlt: "Handwerker tauscht einen Wasserhahn in der Küche",
+    readingMinutes: 7,
+    published: "2026-12-05",
+    updated: "2026-12-05",
+    intro: [
+      "Der Wasserhahn tropft seit Tagen, die neue Deckenlampe liegt noch im Karton und am Wochenende kommt Besuch. In Hamburg einen Handwerker zu finden, der schon diese Woche Zeit hat, kostet oft mehr Nerven als die Reparatur selbst. Anrufe landen auf der Mailbox, Rückrufe kommen nach Tagen, und am Ende ist der Termin in drei Wochen.",
+      "Es geht auch schneller. Hier erfährst du, wie du kurzfristig einen geprüften Handwerksbetrieb findest, woran du einen fairen Preis erkennst und wie du Bewertungen richtig liest. Und wann ein Express-Handwerker-Team in Hamburg wirklich nötig ist und wann ein regulärer Termin in zwei, drei Tagen völlig reicht.",
+    ],
+    takeaways: [
+      "Je genauer du die Aufgabe beschreibst, desto schneller findest du den passenden Betrieb.",
+      "Arbeiten an Strom und Wasser gehören in die Hände von Fachbetrieben.",
+      "Für kleine Standardaufgaben ist ein Festpreis die entspannteste Lösung.",
+      "Handwerkerlohn kannst du von der Steuer absetzen: 20 Prozent, höchstens 1.200 Euro im Jahr (§ 35a EStG).",
+      "Ein teurer Notdienst lohnt sich nur bei echten Notfällen wie einem Rohrbruch.",
+    ],
+    sections: [
+      {
+        h2: "Warum es in Hamburg oft so lange dauert",
+        paragraphs: [
+          "Viele Handwerksbetriebe in Hamburg sind auf Wochen ausgebucht. Große Aufträge wie Badsanierungen oder Neubauten füllen den Kalender, kleine Aufträge rutschen nach hinten. Eine Lampe anschließen oder einen Wasserhahn tauschen dauert oft weniger als eine Stunde, dazu kommen Anfahrt, Parkplatzsuche und Abstimmung. Für viele Betriebe lohnt sich das nur, wenn es gut in den Tagesablauf passt.",
+          "Das heißt aber nicht, dass niemand Zeit hat. Fast jeder Betrieb hat Lücken im Kalender: ein abgesagter Termin, ein Auftrag, der früher fertig wurde, ein freier Nachmittag. Von außen siehst du diese Lücken nur nicht. Genau hier helfen Buchungsplattformen, die freie Zeiten direkt anzeigen.",
+        ],
+      },
+      {
+        h2: "Schritt 1: Kläre, was genau erledigt werden soll",
+        paragraphs: ["Je genauer du weißt, was du brauchst, desto schneller findest du den richtigen Betrieb. Beschreibe die Aufgabe so konkret wie möglich:"],
+        list: [
+          "Was: Deckenlampe anschließen, Wasserhahn in der Küche tauschen, Fernseher an die Wand montieren",
+          "Wie viel: eine Lampe oder drei, ein Waschbecken oder Küche und Bad",
+          "Material: Ist alles da, oder soll der Handwerker etwas mitbringen?",
+          "Besonderheiten: Altbau mit hohen Decken, Betonwand, schwer zugänglicher Anschluss",
+        ],
+        tip: "Mach ein, zwei Fotos von der Stelle. Das hilft dem Betrieb, den Aufwand einzuschätzen, und spart Rückfragen.",
+      },
+      {
+        h2: "Schritt 2: Wähle das richtige Gewerk",
+        paragraphs: [
+          "Nicht jeder Handwerker darf alles. Gerade bei Strom und Wasser lohnt sich ein Blick auf die Qualifikation.",
+          "Lampe anschließen: Arbeiten am Stromnetz gehören in die Hände einer Elektrofachkraft. Ein Fehler beim Anschluss kann einen Stromschlag oder einen Brand verursachen und Ärger mit der Versicherung nach sich ziehen. Ein Elektriker schließt die Lampe an, prüft den Anschluss und weiß, worauf es bei älteren Leitungen ankommt. Für eine einzelne Deckenlampe brauchen Fachleute meist weniger als eine Stunde.",
+          "Wasserhahn tauschen: Den Tausch einer Armatur erledigt ein Sanitärbetrieb in der Regel zügig. Der Profi prüft dabei Eckventile und Anschlüsse, die in älteren Hamburger Wohnungen oft festgerostet oder undicht sind. Wer hier selbst ran geht und ein Eckventil beschädigt, hat schnell einen Wasserschaden statt eines neuen Hahns.",
+          "Montagen: Regale, Gardinenstangen oder den Fernseher an die Wand bringen, Möbel aufbauen: Das übernehmen Montage-Profis. Wichtig ist, dass der Betrieb die Wand kennt. Altbauwände aus Ziegel, Rigips im Neubau und Beton brauchen jeweils andere Dübel.",
+        ],
+      },
+      {
+        h2: "Schritt 3: Verfügbarkeit prüfen statt herumtelefonieren",
+        paragraphs: [
+          "Der klassische Weg kostet Zeit: Betriebe raussuchen, anrufen, auf Rückruf warten, Termin abstimmen, Angebot abwarten. Bei fünf Betrieben kommen schnell mehrere Tage zusammen. Schneller geht es, wenn du direkt siehst, wer wann Zeit hat. Achte bei der Suche auf drei Punkte:",
+        ],
+        ordered: true,
+        list: [
+          "Echte freie Termine: Ein Betrieb, der „schnell verfügbar“ verspricht, aber erst nächste Woche zurückruft, hilft dir nicht. Sinnvoll ist ein Kalender, der zeigt, ob der Betrieb zu deinem Wunschtermin wirklich frei ist.",
+          "Einsatzgebiet: Ein Betrieb aus Harburg fährt nicht unbedingt gern nach Rahlstedt. Liegt deine Adresse im Einsatzgebiet, ist die Anfahrt kurz und der Termin realistisch.",
+          "Zeitfenster statt Uhrzeit: Bist du flexibel, wähle ein Zeitfenster, zum Beispiel vormittags. Damit steigen deine Chancen auf einen schnellen Termin deutlich.",
+        ],
+      },
+      {
+        h2: "Schritt 4: Preise verstehen und vergleichen",
+        paragraphs: ["Bei Handwerkerpreisen gibt es drei übliche Modelle:"],
+        list: [
+          "Festpreis: Der Preis steht vor der Buchung fest. Ideal für Standardaufgaben wie Lampe anschließen, Wasserhahn tauschen oder Möbelaufbau.",
+          "Stundensatz: Abgerechnet wird nach Zeit, oft mit Anfahrtspauschale. Passt zu Aufgaben, deren Dauer schwer abzuschätzen ist.",
+          "Angebot nach Besichtigung: Der Betrieb sieht sich die Lage an und schickt dann ein Angebot. Üblich bei größeren Arbeiten wie Entrümpelung, Malerarbeiten oder Badsanierung.",
+        ],
+      },
+      {
+        h2: "Worauf du beim Preis achten solltest",
+        paragraphs: [
+          "Für kleine Standardaufgaben ist ein Festpreis meist die entspannteste Lösung: Du weißt vorher, was es kostet, und am Ende gibt es keine Überraschung. Prüfe trotzdem, was im Preis drin ist. Sind Anfahrt und Kleinmaterial wie Dübel oder Dichtungen dabei? Und was passiert, wenn vor Ort etwas Unerwartetes auftaucht?",
+          "Vorsicht bei Angeboten, die am Telefon auffällig günstig klingen. Gerade bei Notdiensten, etwa Schlüsseldienst oder Rohrreinigung, gibt es unseriöse Anbieter, die vor Ort plötzlich hohe Zuschläge verlangen. Frag vorher nach dem Gesamtpreis und lass ihn dir schriftlich bestätigen.",
+        ],
+        tip: "Steuern sparen: Den Arbeitslohn für Handwerkerleistungen im Haushalt kannst du absetzen, 20 Prozent der Arbeitskosten, höchstens 1.200 Euro Steuerermäßigung im Jahr (§ 35a EStG). Du brauchst dafür eine Rechnung und musst unbar zahlen, also per Überweisung oder Karte. Barzahlung zählt nicht.",
+      },
+      {
+        h2: "Schritt 5: Bewertungen richtig lesen",
+        paragraphs: ["Bewertungen helfen dir, wenn du weißt, worauf du achten musst:"],
+        list: [
+          "Herkunft: Am aussagekräftigsten sind Bewertungen, die nur Kunden schreiben können, die den Betrieb wirklich gebucht haben.",
+          "Aktualität: Eine Bewertung von gestern sagt mehr als zehn Bewertungen von vor fünf Jahren.",
+          "Inhalt statt Sterne: „Pünktlich, sauber gearbeitet, hat den Dreck mitgenommen“ ist mehr wert als fünf Sterne ohne Text.",
+          "Umgang mit Kritik: Wie reagiert der Betrieb auf eine schlechte Bewertung? Eine sachliche Antwort spricht für Professionalität.",
+        ],
+        tip: "Ein Betrieb mit wenigen, aber konkreten und aktuellen Bewertungen kann die bessere Wahl sein als einer mit vielen nichtssagenden.",
+      },
+      {
+        h2: "Schritt 6: Termin buchen und gut vorbereiten",
+        paragraphs: ["Ist der Termin gebucht, kannst du einiges dafür tun, dass alles glatt läuft:"],
+        list: [
+          "Räum den Arbeitsbereich frei, zum Beispiel unter der Spüle oder unter der Deckenlampe.",
+          "Leg Material bereit, das du selbst gekauft hast, inklusive Verpackung und Anleitung.",
+          "Sorg dafür, dass der Handwerker ins Haus kommt: Klingel beschriften, Hinweis zum Hinterhof geben.",
+          "Kläre die Parksituation. In Eimsbüttel oder Ottensen dauert die Parkplatzsuche manchmal länger als die Arbeit.",
+        ],
+      },
+      {
+        h2: "Wann ist ein Express-Einsatz wirklich nötig?",
+        paragraphs: [
+          "Nicht jede Reparatur ist ein Notfall. Echte Notfälle sind zum Beispiel ein Rohrbruch, ein Stromausfall in der ganzen Wohnung oder eine Haustür, die nicht mehr schließt. Dann zählt jede Stunde, und ein Notdienst ist richtig, auch wenn er Zuschläge kostet.",
+          "Ein tropfender Wasserhahn, eine fehlende Lampe oder ein Regal, das noch an die Wand muss, sind dagegen keine Notfälle. Hier reicht ein kurzfristiger regulärer Termin in den nächsten Tagen, und der ist meist deutlich günstiger als ein Express-Einsatz am Sonntagabend.",
+        ],
+      },
+      {
+        h2: "So geht es mit handwerker2go",
+        paragraphs: [
+          "handwerker2go ist eine Buchungsplattform für Hamburg, die genau diesen Ablauf einfacher macht. Du wählst eine Leistung, zum Beispiel „Lampe anschließen“ oder „Wasserhahn tauschen“, und gibst deine Postleitzahl und deinen Wunschtermin ein. Angezeigt werden nur Betriebe, die zu diesem Zeitpunkt wirklich Zeit haben und deren Einsatzgebiet deine Adresse abdeckt.",
+          "Bei vielen Leistungen siehst du vorab einen Festpreis und bezahlst direkt online bei der Buchung. Für größere Arbeiten ohne Festpreis buchst du einen kostenlosen Besichtigungstermin und bekommst danach ein Angebot. Alle Betriebe werden vor der Freischaltung geprüft, bewerten können nur Kunden, die über die Plattform gebucht haben, und bis 24 Stunden vor dem Termin kannst du kostenlos stornieren.",
+        ],
+      },
+      {
+        h2: "Fazit",
+        paragraphs: [
+          "Kurzfristig einen Handwerker in Hamburg zu finden, ist kein Glücksspiel. Wenn du die Aufgabe genau beschreibst, das richtige Gewerk wählst und gezielt nach freien Terminen suchst, hast du oft schon in wenigen Tagen Hilfe. Achte auf transparente Preise, am besten einen Festpreis, und auf echte, aktuelle Bewertungen. Den Express-Notdienst hebst du dir für echte Notfälle auf.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Wie schnell bekomme ich in Hamburg einen Handwerker?",
+        a: "Das hängt von Leistung, Stadtteil und Wochentag ab. Wenn du flexibel bist und ein Zeitfenster statt einer festen Uhrzeit wählst, findest du für kleine Aufträge oft schon in den nächsten Tagen einen freien Termin.",
+      },
+      {
+        q: "Was kostet ein Handwerker für kleine Arbeiten?",
+        a: "Das hängt von Aufwand, Material und Anfahrt ab. Bei Festpreis-Leistungen siehst du den Preis vor der Buchung. Bei Stundenpreisen frag nach Anfahrtspauschale und Mindestabrechnung.",
+      },
+      {
+        q: "Darf ich eine Lampe selbst anschließen?",
+        a: "Arbeiten am Stromnetz sollten Elektrofachkräfte machen. Ein falscher Anschluss kann gefährlich werden und Probleme mit der Versicherung verursachen. Mehr dazu in unserem Ratgeber „Lampe anschließen“.",
+      },
+      {
+        q: "Kann ich Handwerkerkosten von der Steuer absetzen?",
+        a: "Ja, 20 Prozent der Arbeitskosten, höchstens 1.200 Euro Steuerermäßigung im Jahr (§ 35a EStG). Voraussetzung sind eine Rechnung und eine unbare Zahlung.",
+      },
+      {
+        q: "Wann brauche ich einen Notdienst?",
+        a: "Bei echten Notfällen wie Rohrbruch, Stromausfall in der ganzen Wohnung oder einer Haustür, die nicht mehr schließt. Für alles andere ist ein regulärer Termin günstiger.",
+      },
+    ],
+  },
 ];
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
