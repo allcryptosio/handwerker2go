@@ -11,7 +11,6 @@ import {
   feeWaiverLabel,
   feeWaiverOffer,
   providerPricing as p,
-  providerVatNote,
   yearlyPerMonthCents,
   yearlySavingsPercent,
 } from "@/lib/pricing";
@@ -54,17 +53,17 @@ export default function PartnerLandingPage() {
   const waiver = feeWaiverOffer;
   const plans: { name: string; when: string; price: string; was?: string; unit: string; commission: string; highlight?: string }[] = [
     { name: "Einführungsphase", when: `Monat 1 bis ${p.introMonths} ab Freischaltung`, price: formatCents(p.introMonthlyFeeCents), unit: "Grundgebühr", commission: formatPercent(p.introCommissionBps) },
-    { name: "Monatlich", when: `ab Monat ${p.introMonths + 1}, monatlich kündbar`, price: waiver ? formatCents(0) : formatCents(p.monthly.feeCents), was: waiver ? formatCents(p.monthly.feeCents) : undefined, unit: waiver ? `pro Monat bis ${feeWaiverLabel}` : "pro Monat", commission: formatPercent(p.monthly.commissionBps) },
-    {
+    { name: "Monatlich", when: waiver ? `ab Monat ${p.introMonths + 1}` : `ab Monat ${p.introMonths + 1}, monatlich kündbar`, price: waiver ? formatCents(0) : formatCents(p.monthly.feeCents), was: waiver ? formatCents(p.monthly.feeCents) : undefined, unit: waiver ? `pro Monat bis ${feeWaiverLabel}` : "pro Monat", commission: formatPercent(p.monthly.commissionBps) },
+  ];
+  if (!waiver)
+    plans.push({
       name: "Jährlich",
       when: `ab Monat ${p.introMonths + 1}, ${formatCents(p.yearly.feeCents)} im Jahr`,
-      price: waiver ? formatCents(0) : formatCents(yearlyPerMonthCents()),
-      was: waiver ? formatCents(yearlyPerMonthCents()) : undefined,
-      unit: waiver ? `pro Monat bis ${feeWaiverLabel}` : "pro Monat effektiv",
+      price: formatCents(yearlyPerMonthCents()),
+      unit: "pro Monat effektiv",
       commission: formatPercent(p.yearly.commissionBps),
-      highlight: waiver ? "Startaktion" : `rund ${yearlySavingsPercent()} % günstiger`,
-    },
-  ];
+      highlight: `rund ${yearlySavingsPercent()} % günstiger`,
+    });
   const faq = [
     { q: "Was kostet mich handwerker2go?", a: waiver ? `Bis ${feeWaiverLabel} zahlst du keinen Monatsbeitrag, nur Provision auf abgeschlossene Buchungen: ${formatPercent(p.introCommissionBps)} in den ersten ${p.introMonths} Monaten, danach ${formatPercent(p.monthly.commissionBps)}. Ohne Auftrag kostet dich handwerker2go nichts.` : `Die ersten ${p.introMonths} Monate keine Grundgebühr, nur ${formatPercent(p.introCommissionBps)} Provision auf abgeschlossene Buchungen. Danach entscheidest du selbst, ob du monatlich oder jährlich weitermachst. Nichts wird automatisch kostenpflichtig.` },
     { q: "Wann bekomme ich mein Geld?", a: "Der Kunde zahlt bei der Buchung. Stripe zahlt dein Guthaben nach deinem eigenen Auszahlungsplan auf dein Bankkonto aus. Die Provision ist dann schon abgezogen." },
@@ -166,7 +165,7 @@ export default function PartnerLandingPage() {
       <section id="konditionen" aria-labelledby="konditionen-titel" className="scroll-mt-6 bg-mint">
         <Container className="py-20">
           <h2 id="konditionen-titel" className={h2}>Konditionen</h2>
-          <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">{/* bei Startaktion: Einführung, Monatlich, Aktionskarte */}
             {plans.map((pl) => (
               <li key={pl.name} className={`flex flex-col gap-4 rounded-panel bg-white p-7 ${pl.highlight ? "outline-2 outline-brand" : ""}`}>
                 <div className="flex items-center justify-between gap-3">
@@ -189,15 +188,32 @@ export default function PartnerLandingPage() {
                 </dl>
               </li>
             ))}
+            {waiver && (
+              <li className="flex flex-col justify-between gap-6 rounded-panel bg-brand-dark p-7 text-white">
+                <div className="flex flex-col gap-4">
+                  <span className="self-start rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-brand-light">Startaktion</span>
+                  <p className="text-[28px] font-extrabold leading-tight tracking-[-0.02em]">Kein Monatsbeitrag bis {feeWaiverLabel}</p>
+                </div>
+                <p className="border-t border-white/15 pt-4 text-[15px] leading-relaxed text-[#cfe3d7]">
+                  Keine Mitgliedschaft nötig, dein Profil bleibt in der Suche. Du zahlst nur Provision, wenn ein Auftrag zustande kommt.
+                </p>
+              </li>
+            )}
           </ul>
-          <ul className="mt-8 flex max-w-[820px] flex-col gap-2 text-[15px] leading-relaxed text-ink-soft">
-            <li>Provision fällt nur auf erfolgreich abgeschlossene Buchungen an und wird bei der Zahlung über Stripe automatisch einbehalten.</li>
-            <li>Die Gebühren von Stripe für die Zahlungsabwicklung verrechnet Stripe direkt mit deinem Stripe-Konto.</li>
-            {waiver && <li><strong className="text-ink">Startaktion:</strong> Bis einschließlich {feeWaiverLabel} zahlst du keinen Monatsbeitrag, eine Mitgliedschaft brauchst du bis dahin nicht. Die Provision bleibt wie oben.</li>}
-            <li>Nach der Einführungsphase wird nichts automatisch kostenpflichtig. Wir erinnern dich vorher per E-Mail, du entscheidest aktiv.</li>
-            <li>{providerVatNote} Auch Kleinunternehmer können mitmachen, mit USt-IdNr. oder mit Gewerbenachweis. Wichtig zur Umsatzsteuer: siehe unten.</li>
-          </ul>
-          <div id="umsatzsteuer" className="mt-8 max-w-[820px] rounded-panel border-[1.5px] border-brand bg-white p-6 text-[15px] leading-relaxed text-ink-soft">
+          <dl className="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Provision nur bei Erfolg", "Fällt nur auf abgeschlossene Buchungen an und wird bei der Zahlung über Stripe automatisch einbehalten."],
+              ["Zahlungsgebühren", "Die Gebühren für die Zahlungsabwicklung verrechnet Stripe direkt mit deinem Stripe-Konto."],
+              ["Keine Kostenfalle", "Nichts wird automatisch kostenpflichtig. Wir erinnern dich vorher per E-Mail, du entscheidest aktiv."],
+              ["Nettopreise", "Alle Preise netto, Reverse-Charge-Verfahren. Auch Kleinunternehmer können mitmachen, Details unten."],
+            ].map(([t, d]) => (
+              <div key={t} className="border-t-2 border-brand pt-4">
+                <dt className="text-[17px] font-bold">{t}</dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-ink-soft">{d}</dd>
+              </div>
+            ))}
+          </dl>
+          <div id="umsatzsteuer" className="mt-12 max-w-[820px] rounded-panel border-[1.5px] border-brand bg-white p-6 text-[15px] leading-relaxed text-ink-soft">
             <h3 className="mb-2 text-lg font-bold text-brand-dark">Umsatzsteuer, kurz erklärt</h3>
             <p>
               handwerker2go sitzt in Malta. Unsere Rechnungen über Provision und Mitgliedschaft enthalten deshalb keine Umsatzsteuer
