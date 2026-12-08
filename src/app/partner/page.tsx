@@ -213,7 +213,7 @@ export default function PartnerLandingPage() {
               </div>
             ))}
           </dl>
-          <div id="umsatzsteuer" className="mt-12 grid gap-10 rounded-panel border-[1.5px] border-brand bg-white p-7 sm:p-10 lg:grid-cols-[1fr_1.6fr]">
+          <div id="umsatzsteuer" className="mt-12 grid gap-x-10 gap-y-6 rounded-panel border-[1.5px] border-brand bg-white p-7 sm:p-9 lg:grid-cols-[1fr_1.6fr]">
             <div className="flex flex-col gap-4">
               <span className="self-start rounded-full bg-mint px-3 py-1 text-xs font-bold text-brand-dark">Umsatzsteuer</span>
               <h3 className="text-[26px] font-extrabold leading-tight tracking-[-0.02em]">Für dich ein Nullsummenspiel</h3>
@@ -221,11 +221,11 @@ export default function PartnerLandingPage() {
                 Du kassierst die Mehrwertsteuer wie gewohnt bei deinen Kunden. Auf unsere Provision zahlst du unterm Strich keine.
               </p>
             </div>
-            <ol className="grid gap-6 sm:grid-cols-3">
+            <ol className="grid gap-5 sm:grid-cols-3">
               {[
-                ["Beim Kunden kassieren", "Auf deine Rechnung an den Kunden kommen wie immer 19 % Mehrwertsteuer. Der Kunde zahlt sie mit."],
-                ["Provision ohne Aufschlag", "handwerker2go sitzt in Malta. Unsere Rechnungen sind netto (Reverse Charge, § 13b UStG), du streckst keine 19 % vor."],
-                ["Neutral beim Finanzamt", "In der Voranmeldung trägst du die Steuer auf die Provision ein und ziehst sie im selben Schritt als Vorsteuer ab. Ergebnis: 0 €."],
+                ["Beim Kunden kassieren", "Wie immer 19 % auf deine Rechnung, der Kunde zahlt sie mit."],
+                ["Provision netto", "Unsere Rechnungen aus Malta sind netto (§ 13b UStG). Du streckst nichts vor."],
+                ["Neutral beim Finanzamt", "Anmelden und als Vorsteuer abziehen, im selben Schritt. Ergebnis: 0 €."],
               ].map(([t, d], i) => (
                 <li key={t} className="flex flex-col gap-2">
                   <span className="grid size-9 place-items-center rounded-full bg-brand text-sm font-extrabold text-white">{i + 1}</span>
@@ -234,10 +234,8 @@ export default function PartnerLandingPage() {
                 </li>
               ))}
             </ol>
-            <p className="border-t border-line pt-5 text-[13px] leading-relaxed text-muted lg:col-span-2">
-              Zum Mitmachen brauchst du eine USt-IdNr. oder deine Gewerbeanmeldung und Steuernummer. Kleinunternehmer nach § 19 UStG
-              können ebenfalls mitmachen; sie melden die Steuer auf die Provision an, können sie aber nicht als Vorsteuer abziehen. Im
-              Zweifel frag deinen Steuerberater.
+            <p className="border-t border-line pt-4 text-[13px] text-muted lg:col-span-2">
+              Zum Mitmachen reicht USt-IdNr. oder Gewerbeanmeldung. Kleinunternehmer (§ 19 UStG) können die Vorsteuer nicht abziehen. Im Zweifel frag deinen Steuerberater.
             </p>
           </div>
         </Container>
