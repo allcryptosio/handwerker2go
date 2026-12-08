@@ -8,6 +8,8 @@ import { Icon } from "@/components/ui/icon";
 import {
   formatCents,
   formatPercent,
+  feeWaiverLabel,
+  feeWaiverOffer,
   providerPricing as p,
   providerVatNote,
   yearlyPerMonthCents,
@@ -15,7 +17,7 @@ import {
 } from "@/lib/pricing";
 
 const metaTitle = "Mehr Aufträge für Handwerker in Hamburg";
-const metaDescription = `Kunden aus Hamburg buchen deinen Handwerksbetrieb direkt in freie Termine und zahlen vorab online. Die ersten ${p.introMonths} Monate ohne Grundgebühr.`;
+const metaDescription = `Kunden aus Hamburg buchen deinen Handwerksbetrieb direkt in freie Termine und zahlen vorab online. Startaktion: bis ${feeWaiverLabel} kein Monatsbeitrag.`;
 
 export const metadata: Metadata = pageMeta({
   title: metaTitle,
@@ -49,20 +51,22 @@ export default function PartnerLandingPage() {
     { t: "Ehrliche Bewertungen", d: "Bewerten kann nur, wer gebucht und bezahlt hat. Gekaufte oder selbst geschriebene Sterne gibt es nicht." },
     { t: "Zuverlässigkeit zählt", d: "Wer oft absagt oder spät antwortet, rutscht in der Suche nach unten. Wer zuverlässig arbeitet, wird zuerst gefunden." },
   ];
-  const plans = [
+  const waiver = feeWaiverOffer;
+  const plans: { name: string; when: string; price: string; was?: string; unit: string; commission: string; highlight?: string }[] = [
     { name: "Einführungsphase", when: `Monat 1 bis ${p.introMonths} ab Freischaltung`, price: formatCents(p.introMonthlyFeeCents), unit: "Grundgebühr", commission: formatPercent(p.introCommissionBps) },
-    { name: "Monatlich", when: `ab Monat ${p.introMonths + 1}, monatlich kündbar`, price: formatCents(p.monthly.feeCents), unit: "pro Monat", commission: formatPercent(p.monthly.commissionBps) },
+    { name: "Monatlich", when: `ab Monat ${p.introMonths + 1}, monatlich kündbar`, price: waiver ? formatCents(0) : formatCents(p.monthly.feeCents), was: waiver ? formatCents(p.monthly.feeCents) : undefined, unit: waiver ? `pro Monat bis ${feeWaiverLabel}` : "pro Monat", commission: formatPercent(p.monthly.commissionBps) },
     {
       name: "Jährlich",
       when: `ab Monat ${p.introMonths + 1}, ${formatCents(p.yearly.feeCents)} im Jahr`,
-      price: formatCents(yearlyPerMonthCents()),
-      unit: "pro Monat effektiv",
+      price: waiver ? formatCents(0) : formatCents(yearlyPerMonthCents()),
+      was: waiver ? formatCents(yearlyPerMonthCents()) : undefined,
+      unit: waiver ? `pro Monat bis ${feeWaiverLabel}` : "pro Monat effektiv",
       commission: formatPercent(p.yearly.commissionBps),
-      highlight: `rund ${yearlySavingsPercent()} % günstiger`,
+      highlight: waiver ? "Startaktion" : `rund ${yearlySavingsPercent()} % günstiger`,
     },
   ];
   const faq = [
-    { q: "Was kostet mich handwerker2go?", a: `Die ersten ${p.introMonths} Monate keine Grundgebühr, nur ${formatPercent(p.introCommissionBps)} Provision auf abgeschlossene Buchungen. Danach entscheidest du selbst, ob du monatlich oder jährlich weitermachst. Nichts wird automatisch kostenpflichtig.` },
+    { q: "Was kostet mich handwerker2go?", a: waiver ? `Bis ${feeWaiverLabel} zahlst du keinen Monatsbeitrag, nur Provision auf abgeschlossene Buchungen: ${formatPercent(p.introCommissionBps)} in den ersten ${p.introMonths} Monaten, danach ${formatPercent(p.monthly.commissionBps)}. Ohne Auftrag kostet dich handwerker2go nichts.` : `Die ersten ${p.introMonths} Monate keine Grundgebühr, nur ${formatPercent(p.introCommissionBps)} Provision auf abgeschlossene Buchungen. Danach entscheidest du selbst, ob du monatlich oder jährlich weitermachst. Nichts wird automatisch kostenpflichtig.` },
     { q: "Wann bekomme ich mein Geld?", a: "Der Kunde zahlt bei der Buchung. Stripe zahlt dein Guthaben nach deinem eigenen Auszahlungsplan auf dein Bankkonto aus. Die Provision ist dann schon abgezogen." },
     { q: "Welche Nachweise brauche ich?", a: "Eine Gewerbeanmeldung und den Nachweis deiner Betriebshaftpflicht. Für Elektro, Sanitär und Maler zusätzlich die Eintragung in die Handwerksrolle (Handwerkskarte)." },
     { q: "Muss ich jeden Auftrag annehmen?", a: "Nein. Du kannst einstellen, dass du jede Buchung selbst bestätigst. Lehnst du ab, bekommt der Kunde sein Geld vollständig zurück." },
@@ -92,14 +96,16 @@ export default function PartnerLandingPage() {
               <Link href="/partner/registrieren" className="rounded-full bg-white px-7 py-4 font-bold text-brand-dark transition-colors hover:bg-mint">
                 Jetzt Partner werden
               </Link>
-              <span className="text-[15px] text-[#cfe3d7]">{p.introMonths} Monate ohne Grundgebühr</span>
+              <span className="text-[15px] text-[#cfe3d7]">{waiver ? `Bis ${feeWaiverLabel} kein Monatsbeitrag` : `${p.introMonths} Monate ohne Grundgebühr`}</span>
             </div>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {[
               ["Keine Akquise", "Kunden finden dich über Leistung, Ort und Wunschtermin."],
               ["Keine offenen Rechnungen", "Bezahlt wird bei der Buchung, vor dem Termin."],
-              ["Keine Bindung am Anfang", `${p.introMonths} Monate testen, danach frei entscheiden.`],
+              waiver
+                ? ["Kein Monatsbeitrag bis Ende 2027", "Du zahlst nur Provision, wenn ein Auftrag zustande kommt."]
+                : ["Keine Bindung am Anfang", `${p.introMonths} Monate testen, danach frei entscheiden.`],
             ].map(([t, d]) => (
               <li key={t} className="rounded-panel bg-brand-deep p-5">
                 <div className="text-[17px] font-bold">{t}</div>
@@ -168,6 +174,7 @@ export default function PartnerLandingPage() {
                   {pl.highlight && <span className="rounded-full bg-mint px-3 py-1 text-xs font-bold text-brand-dark">{pl.highlight}</span>}
                 </div>
                 <div>
+                  {pl.was && <s className="mr-2 text-2xl font-bold text-muted" aria-label={`statt ${pl.was}`}>{pl.was}</s>}
                   <span className="text-[44px] font-extrabold tracking-[-0.03em]">{pl.price}</span> <span className="text-muted">{pl.unit}</span>
                 </div>
                 <dl className="grid grid-cols-2 border-t border-line pt-4 text-sm">
@@ -186,6 +193,7 @@ export default function PartnerLandingPage() {
           <ul className="mt-8 flex max-w-[820px] flex-col gap-2 text-[15px] leading-relaxed text-ink-soft">
             <li>Provision fällt nur auf erfolgreich abgeschlossene Buchungen an und wird bei der Zahlung über Stripe automatisch einbehalten.</li>
             <li>Die Gebühren von Stripe für die Zahlungsabwicklung verrechnet Stripe direkt mit deinem Stripe-Konto.</li>
+            {waiver && <li><strong className="text-ink">Startaktion:</strong> Bis einschließlich {feeWaiverLabel} zahlst du keinen Monatsbeitrag, eine Mitgliedschaft brauchst du bis dahin nicht. Die Provision bleibt wie oben.</li>}
             <li>Nach der Einführungsphase wird nichts automatisch kostenpflichtig. Wir erinnern dich vorher per E-Mail, du entscheidest aktiv.</li>
             <li>{providerVatNote} Auch Kleinunternehmer können mitmachen, mit USt-IdNr. oder mit Gewerbenachweis. Wichtig zur Umsatzsteuer: siehe unten.</li>
           </ul>

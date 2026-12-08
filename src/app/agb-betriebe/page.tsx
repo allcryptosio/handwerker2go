@@ -4,7 +4,7 @@ import { SmartLink as Link } from "@/components/ui/smart-link";
 import { Email } from "@/components/legal/email";
 import { LegalPage } from "@/components/legal/legal-page";
 import { LEGAL, legal, operatorLine, termsDate } from "@/config/legal";
-import { formatCents, formatPercent, providerPricing as p, yearlyPerMonthCents } from "@/lib/pricing";
+import { feeWaiverLabel, formatCents, formatPercent, providerPricing as p, yearlyPerMonthCents } from "@/lib/pricing";
 
 export const metadata: Metadata = pageMeta({
   title: "AGB für Betriebe",
@@ -137,6 +137,12 @@ export default function Page() {
         (6) Abweichend von Abs. 1 bis 3 und § 5 Abs. 2 gelten für Betriebe, die sich mit einem von uns ausgegebenen Partnercode
         registriert haben oder denen wir einen solchen Code zugeordnet haben, die zu diesem Code vereinbarten Konditionen. Diese
         werden im Dashboard angezeigt.
+      </p>
+      <p>
+        (7) Startaktion: Bis einschließlich {feeWaiverLabel} erheben wir keinen Monatsbeitrag. Bis zu diesem Tag bleibt das Profil
+        jedes freigeschalteten Betriebs auch ohne Mitgliedschaft in der Suche; Abs. 3 gilt erst danach. Die Provision nach Abs. 1
+        und § 5 bleibt unverändert. Vor dem Ende der Startaktion informieren wir den Betrieb rechtzeitig per E-Mail; eine
+        kostenpflichtige Mitgliedschaft entsteht auch danach nur, wenn der Betrieb sie ausdrücklich abschließt.
       </p>
 
       <h2>§ 5 Zahlungsabwicklung und Provision</h2>

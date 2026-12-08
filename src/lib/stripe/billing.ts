@@ -4,6 +4,7 @@ import { asSystem, audit } from "@/lib/db";
 import { getStripe } from "@/lib/stripe/client";
 import { ensureConnectAccount } from "@/lib/stripe/connect";
 import { platformCheckoutBranding } from "@/lib/stripe/branding";
+import { feeWaiverActive } from "@/lib/pricing";
 
 /**
  * Mitgliedschaft der Betriebe über Stripe Billing.
@@ -113,5 +114,5 @@ export async function syncSubscription(sub: Stripe.Subscription) {
 
 /** Sichtbar in der Suche: in der Einführungsphase oder mit laufender Mitgliedschaft (gleiche Regel wie app.provider_listed) */
 export function membershipCoversListing(p: { membership_status: string; partner_code?: string | null }, introEnd: Date | null, now = new Date()) {
-  return !!p.partner_code || (introEnd !== null && introEnd > now) || ["trialing", "active", "past_due"].includes(p.membership_status);
+  return !!p.partner_code || feeWaiverActive(now) || (introEnd !== null && introEnd > now) || ["trialing", "active", "past_due"].includes(p.membership_status);
 }

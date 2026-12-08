@@ -3,7 +3,7 @@ import { ogFromPhoto, pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/ratgeber/article-view";
 import { getPartnerArticle, partnerArticles } from "@/content/partner-ratgeber";
-import { providerPricing as p } from "@/lib/pricing";
+import { feeWaiverLabel } from "@/lib/pricing";
 
 /** Unbekannte Artikel liefern eine echte 404 */
 export const ensureStatic = "navigation";
@@ -39,7 +39,7 @@ export default async function PartnerArticlePage({ params }: PageProps<"/partner
       crumbs={[{ name: "Für Betriebe", href: "/partner" }, { name: "Ratgeber", href: "/partner/ratgeber" }]}
       cta={{
         title: "Aufträge aus deiner Nachbarschaft",
-        text: `Kunden buchen dich direkt in deine freien Termine und zahlen vorab online. Die ersten ${p.introMonths} Monate ohne Grundgebühr.`,
+        text: `Kunden buchen dich direkt in deine freien Termine und zahlen vorab online. Bis ${feeWaiverLabel} kein Monatsbeitrag.`,
         href: "/partner/registrieren",
         label: "Jetzt Partner werden",
       }}

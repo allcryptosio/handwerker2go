@@ -44,3 +44,14 @@ export const partnerTerms = (code: string | null | undefined) => {
   const c = normalizePartnerCode(code);
   return c && partnerCodes[c] ? { code: c, ...partnerCodes[c] } : null;
 };
+
+/**
+ * Startaktion: kein Monatsbeitrag bis einschließlich 31.12.2027. Bis dahin bleiben alle freigeschalteten Betriebe
+ * ohne Mitgliedschaft gelistet; die Provision bleibt unverändert (Einführungsphase 10 %, danach 15 %).
+ * Gleiches Datum in supabase/migrations/20261208100000_fee_waiver.sql (app.provider_listed).
+ */
+export const feeWaiverEnd = new Date("2028-01-01T00:00:00+01:00");
+export const feeWaiverLabel = "31.12.2027";
+export const feeWaiverActive = (now = new Date()) => now < feeWaiverEnd;
+/** Für statisch vorgerenderte Seiten (kein new Date() beim Prerender): Aktion anzeigen. Anfang 2028 auf false setzen und deployen. */
+export const feeWaiverOffer = true;

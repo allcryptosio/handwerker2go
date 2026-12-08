@@ -382,7 +382,7 @@ export async function decideProvider(form: FormData) {
   });
   if ("blocked" in result) redirect("/admin?fehler=anfahrtskosten");
   const texts = {
-    approved: { subject: "Dein Betrieb ist freigeschaltet", p: ["Gute Nachrichten: Wir haben deine Angaben geprüft und deinen Betrieb freigeschaltet. Ab heute läuft deine Einführungsphase ohne Grundgebühr.", "Im Dashboard kannst du jetzt dein Profil vervollständigen."] },
+    approved: { subject: "Dein Betrieb ist freigeschaltet", p: ["Gute Nachrichten: Wir haben deine Angaben geprüft und deinen Betrieb freigeschaltet. Ab heute läuft deine Einführungsphase. Startaktion: Bis 31.12.2027 zahlst du keinen Monatsbeitrag, nur Provision auf abgeschlossene Buchungen.", "Im Dashboard kannst du jetzt dein Profil vervollständigen."] },
     rejected: { subject: "Deine Registrierung bei handwerker2go", p: ["Leider können wir deinen Betrieb derzeit nicht freischalten.", d.reason ? `Grund: ${d.reason}` : "Bei Fragen antworte einfach auf diese E-Mail."] },
     suspended: { subject: "Dein Betrieb wurde vorübergehend gesperrt", p: ["Dein Profil ist vorübergehend nicht öffentlich sichtbar.", d.reason ? `Grund: ${d.reason}` : "Bei Fragen antworte einfach auf diese E-Mail."] },
   }[status];

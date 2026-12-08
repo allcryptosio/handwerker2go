@@ -7,7 +7,7 @@ import { SignOutButton } from "@/components/layout/sign-out-button";
 import { Container } from "@/components/ui/container";
 import { currentUser } from "@/lib/auth";
 import { withDb } from "@/lib/db";
-import { formatCents, formatPercent, partnerTerms, providerPricing, yearlyPerMonthCents, yearlySavingsPercent } from "@/lib/pricing";
+import { feeWaiverActive, feeWaiverLabel, formatCents, formatPercent, partnerTerms, providerPricing, yearlyPerMonthCents, yearlySavingsPercent } from "@/lib/pricing";
 import { openBillingPortal, startMembership, startStripeOnboarding } from "@/lib/actions/auth-actions";
 import { stripeConfigured, stripeIsTestMode } from "@/lib/stripe/client";
 import { isBookable, syncConnectAccount } from "@/lib/stripe/connect";
@@ -171,6 +171,12 @@ async function Dashboard() {
           <p className="text-[14px] text-brand-dark sm:col-span-3">Mit deinem Partnercode {partner.code} brauchst du keine Mitgliedschaft. Dein Profil bleibt ohne Monatsbeitrag in der Suche.</p>
         </section>
       )}
+      {!partner && p.status === "approved" && feeWaiverActive() && (
+        <section className="rounded-panel border-[1.5px] border-brand bg-mint p-6 text-[15px] text-brand-dark">
+          <h2 className="text-lg font-bold">Startaktion: kein Monatsbeitrag bis {feeWaiverLabel}</h2>
+          <p className="mt-2">Bis dahin brauchst du keine Mitgliedschaft, dein Profil bleibt in der Suche. Du zahlst nur Provision auf abgeschlossene Buchungen. Vor dem Ende der Aktion melden wir uns per E-Mail.</p>
+        </section>
+      )}
       {!partner && p.status === "approved" && introEnd && (
         <section className="grid gap-4 rounded-panel border border-line p-6 sm:grid-cols-3">
           <div><div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">Einführungsphase bis</div><div className="mt-1 text-lg font-extrabold">{fmt.format(introEnd)}</div></div>
@@ -202,8 +208,8 @@ async function Dashboard() {
           {stripeConfigured() && stripeIsTestMode() && <p className="text-[13px] text-muted">Testmodus: Es fließt kein echtes Geld.</p>}
         </section>
       )}
-      {/* Wer trotz Code noch eine laufende Mitgliedschaft hat, muss sie kündigen können */}
-      {(!partner || ["trialing", "active", "past_due", "unpaid", "paused"].includes(p.membership_status)) && p.status === "approved" && stripeConfigured() && (
+      {/* Wer trotz Code oder Startaktion noch eine laufende Mitgliedschaft hat, muss sie kündigen können */}
+      {((!partner && !feeWaiverActive()) || ["trialing", "active", "past_due", "unpaid", "paused"].includes(p.membership_status)) && p.status === "approved" && stripeConfigured() && (
         <section className="flex flex-col gap-4 rounded-panel border border-line p-6">
           <h2 className="text-lg font-bold">Mitgliedschaft</h2>
           {["trialing", "active", "past_due", "unpaid", "paused"].includes(p.membership_status) ? (

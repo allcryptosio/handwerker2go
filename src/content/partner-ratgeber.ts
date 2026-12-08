@@ -1,5 +1,5 @@
 import type { Article } from "@/content/ratgeber";
-import { formatCents, formatPercent, providerPricing as p } from "@/lib/pricing";
+import { feeWaiverLabel, formatCents, formatPercent, providerPricing as p } from "@/lib/pricing";
 
 /**
  * Ratgeber für Handwerksbetriebe (/partner/ratgeber). Getrennt vom Kunden-Ratgeber, weil hier Provision und Abo
@@ -146,7 +146,7 @@ export const partnerArticles: Article[] = [
         h2: "Rechenbeispiel",
         paragraphs: [
           `Annahme: ${orders} Aufträge im Monat mit je ${eur(orderValue)} Auftragswert, zusammen ${eur(revenue)} Umsatz.`,
-          `Bei handwerker2go zahlst du in der Einführungsphase keine Grundgebühr und ${formatPercent(p.introCommissionBps)} Provision, also ${eur(commissionIntro)}. Danach ${eur(p.monthly.feeCents)} im Monat plus ${formatPercent(p.monthly.commissionBps)} Provision, zusammen ${eur(commissionMonthly + p.monthly.feeCents)}. Alle Preise netto; die Gebühren von Stripe für die Zahlungsabwicklung kommen hinzu.`,
+          `Bei handwerker2go zahlst du in der Einführungsphase keine Grundgebühr und ${formatPercent(p.introCommissionBps)} Provision, also ${eur(commissionIntro)}. Danach ${formatPercent(p.monthly.commissionBps)} Provision, also ${eur(commissionMonthly)}; bis ${feeWaiverLabel} ohne Monatsbeitrag (Startaktion), ab 2028 kommen ${eur(p.monthly.feeCents)} im Monat hinzu. Alle Preise netto; die Gebühren von Stripe für die Zahlungsabwicklung kommen hinzu.`,
           `Zum Vergleich ein angenommenes Lead-Modell mit ${eur(leadPrice)} pro Anfrage, bei dem jede dritte Anfrage zum Auftrag wird: Für ${orders} Aufträge brauchst du ${leads} Anfragen, also ${eur(leads * leadPrice)}. Wie es bei einem konkreten Portal aussieht, hängt von dessen Preisen und deiner Abschlussquote ab.`,
         ],
         tip: "Rechne mit deiner echten Abschlussquote: Wie viele Anfragen brauchst du im Schnitt für einen Auftrag?",
@@ -165,7 +165,7 @@ export const partnerArticles: Article[] = [
       {
         h2: "So rechnet handwerker2go",
         paragraphs: [
-          `Die ersten ${p.introMonths} Monate ohne Grundgebühr, ${formatPercent(p.introCommissionBps)} Provision nur auf abgeschlossene Buchungen. Danach entscheidest du dich aktiv für monatlich (${eur(p.monthly.feeCents)}) oder jährlich (${eur(p.yearly.feeCents)}), jeweils mit ${formatPercent(p.monthly.commissionBps)} Provision. Kunden zahlen vorab online, das Geld geht über Stripe direkt auf dein Konto. Abo und Provision haben keinen Einfluss auf deine Position in der Suche.`,
+          `Startaktion: Bis ${feeWaiverLabel} kein Monatsbeitrag. Die ersten ${p.introMonths} Monate ${formatPercent(p.introCommissionBps)} Provision, nur auf abgeschlossene Buchungen. Ab 2028 entscheidest du dich aktiv für monatlich (${eur(p.monthly.feeCents)}) oder jährlich (${eur(p.yearly.feeCents)}), jeweils mit ${formatPercent(p.monthly.commissionBps)} Provision. Kunden zahlen vorab online, das Geld geht über Stripe direkt auf dein Konto. Abo und Provision haben keinen Einfluss auf deine Position in der Suche.`,
         ],
       },
     ],

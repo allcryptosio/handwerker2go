@@ -118,8 +118,8 @@ export function ProviderRegisterForm({ categories }: { categories: { slug: strin
 
       <TermsCheckbox error={e.terms} termsHref="/agb-betriebe" termsLabel="AGB für Betriebe" />
       <p className="text-[14px] text-muted">
-        Nach der Registrierung prüfen wir deine Angaben. Erst nach der Freigabe ist dein Profil öffentlich sichtbar. Die Einführungsphase
-        ohne Grundgebühr beginnt mit der Freigabe.
+        Nach der Registrierung prüfen wir deine Angaben. Erst nach der Freigabe ist dein Profil öffentlich sichtbar. Startaktion: Bis
+        31.12.2027 zahlst du keinen Monatsbeitrag, nur Provision auf abgeschlossene Buchungen.
       </p>
       <div><SubmitButton>Betrieb registrieren</SubmitButton></div>
     </form>

@@ -43,6 +43,7 @@ const intro = (await db.query(
      from provider_profiles p join "user" u on u.id = p.user_id,
           lateral (select intro_months from pricing_settings where valid_from <= now() order by valid_from desc limit 1) ps
     where p.status = 'approved' and p.intro_reminder_sent_at is null and p.membership_status in ('none', 'canceled') and p.partner_code is null
+      and p.approved_at + make_interval(months => ps.intro_months) >= timestamptz '2028-01-01 00:00:00+01' -- Startaktion: vorher kein Monatsbeitrag
       and p.approved_at + make_interval(months => ps.intro_months) between now() and now() + interval '14 days'`,
 )).rows;
 for (const p of intro) {
