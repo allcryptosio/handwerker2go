@@ -16,6 +16,7 @@ export function Footer() {
           { href: "/ratgeber", label: "Ratgeber" },
           { href: "/ranking", label: "So sortieren wir" },
           { href: "/partner", label: "Für Handwerksbetriebe" },
+          { href: "/empfehlen", label: "Empfehlungsprogramm" },
         ] },
       ]}
       service={[{ href: "/anmelden", label: "Anmelden" }, { href: "/kontakt-dsa", label: "Inhalte melden (DSA)" }]}

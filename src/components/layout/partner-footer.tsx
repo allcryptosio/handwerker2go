@@ -13,6 +13,7 @@ export function PartnerFooter() {
           { href: "/partner/registrieren", label: "Betrieb registrieren" },
           { href: "/partner#konditionen", label: "Konditionen" },
           { href: "/partner/ratgeber", label: "Ratgeber für Betriebe" },
+          { href: "/empfehlen", label: "Empfehlungsprogramm" },
         ] },
         { title: "Unternehmen", links: [
           { href: "/ratgeber/ueber-handwerker2go", label: "Über uns" },

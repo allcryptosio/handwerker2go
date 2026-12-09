@@ -125,6 +125,16 @@ export default function Page() {
         ist Art. 6 Abs. 1 lit. b und c DSGVO. Abrechnungsrelevante Nachweise bewahren wir 9 Jahre auf (Abschnitt 16).
       </p>
 
+      <h2>8a. Empfehlungsprogramm</h2>
+      <p>
+        Für Empfehlungspartner verarbeiten wir Name, optional Firma und Telefonnummer, E-Mail-Adresse, Passwort (als Hash), für die
+        Auszahlung Kontoinhaber, IBAN, Anschrift, Steuerstatus und gegebenenfalls die USt-IdNr. sowie die Zahl der Aufrufe des
+        Empfehlungslinks, die zugeordneten Betriebe, deren vergütungsfähige Auftragsumsätze und die Auszahlungen. Zweck ist die
+        Durchführung des Programms; Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und c DSGVO. Der Empfehlungslink setzt kein Cookie; der
+        Code wird nur in der Adresse der Seite weitergegeben. Empfehlungspartner sehen von ihren Betrieben nur Firmenname, Status
+        und Vergütungszeitraum. Abrechnungsdaten bewahren wir 10 Jahre auf.
+      </p>
+
       <h2>9. Terminsuche, Buchungen und Angebotsanfragen</h2>
       <p>
         Für die Suche verarbeiten wir Leistung, Postleitzahl oder Ort, Tag und Uhrzeit. Diese Suchangaben speichern wir nicht

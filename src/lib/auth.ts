@@ -74,7 +74,7 @@ export const auth = betterAuth({
   plugins: [nextCookies()],
 });
 
-export type SessionUser = { id: string; name: string; email: string; role: "customer" | "provider" | "admin" };
+export type SessionUser = { id: string; name: string; email: string; role: "customer" | "provider" | "admin" | "affiliate" };
 
 /** Aktuelle Sitzung serverseitig lesen. Nur in dynamischen Bereichen (innerhalb von Suspense) aufrufen. */
 export async function currentUser(): Promise<SessionUser | null> {

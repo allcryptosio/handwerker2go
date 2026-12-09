@@ -13,7 +13,7 @@ export const pool =
   new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 10, idleTimeoutMillis: 30_000 });
 if (process.env.NODE_ENV !== "production") globalForPool.h2gPool = pool;
 
-export type DbRole = "anon" | "customer" | "provider" | "admin" | "system";
+export type DbRole = "anon" | "customer" | "provider" | "admin" | "affiliate" | "system";
 export interface DbContext {
   userId?: string | null;
   role: DbRole;

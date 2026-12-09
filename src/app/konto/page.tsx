@@ -14,6 +14,7 @@ async function Account() {
   const u = await currentUser();
   if (!u) redirect("/anmelden");
   if (u.role === "provider") redirect("/dashboard");
+  if (u.role === "affiliate") redirect("/empfehlen/dashboard");
   const bookings = await withDb({ userId: u.id, role: u.role }, async (db) =>
     (await db.query(
       `select b.id, b.number, b.service_name, b.status, b.starts_at, p.company_name from bookings b join provider_profiles p on p.id = b.provider_id

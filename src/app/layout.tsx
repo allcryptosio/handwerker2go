@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Suspense } from "react";
 import { SectionScroller, SmartLink } from "@/components/ui/smart-link";
+import { RefCarry } from "@/components/partner/ref-carry";
 import { Header, HeaderView } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ChromeSwitch } from "@/components/layout/chrome-switch";
@@ -61,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmartLink href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
           Zum Inhalt springen
         </SmartLink>
-        <Suspense fallback={null}><SectionScroller /></Suspense>
+        <Suspense fallback={null}><SectionScroller /><RefCarry /></Suspense>
         <Suspense fallback={<HeaderView pathname="" />}>
           <ChromeSwitch customer={<Header />} partner={<PartnerHeader />} />
         </Suspense>

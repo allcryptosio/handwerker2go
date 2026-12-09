@@ -13,6 +13,7 @@ import { legal } from "@/config/legal";
 import { UNTERNEHMER_DECLARATION_TEXT, UNTERNEHMER_DECLARATION_VERSION, isSteuernummer } from "@/lib/legal/unternehmer";
 import { checkVatId, type ViesResult } from "@/lib/tax/vies";
 import { normalizePartnerCode, partnerTerms } from "@/lib/pricing";
+import { normalizeAffiliateCode } from "@/lib/affiliate";
 
 export type FormState = { ok?: boolean; error?: string; fieldErrors?: Record<string, string>; message?: string };
 
@@ -150,7 +151,15 @@ export async function registerProvider(_: FormState, form: FormData): Promise<Fo
   }
 
   // Unternehmer-Nachweis (AGB für Betriebe § 6 Abs. 2): Weg A USt-IdNr. (VIES) oder Weg B Gewerbenachweis + Steuernummer + Erklärung
-  if (parsed.success && parsed.data.partner_code && !partnerTerms(parsed.data.partner_code)) errors.partner_code = "Dieser Partnercode ist nicht gültig. Lass das Feld leer, wenn du keinen Code hast.";
+  // Code-Feld: Partnercode (Sonderkonditionen) oder Empfehlungscode eines Empfehlungspartners
+  let affiliateId: string | null = null;
+  if (parsed.success && parsed.data.partner_code && !partnerTerms(parsed.data.partner_code)) {
+    const code = normalizeAffiliateCode(parsed.data.partner_code);
+    affiliateId = code
+      ? await asSystem(async (db) => (await db.query("select id from affiliates where code = $1 and status = 'active'", [code])).rows[0]?.id ?? null)
+      : null;
+    if (!affiliateId) errors.partner_code = "Dieser Code ist nicht gültig. Lass das Feld leer, wenn du keinen Code hast.";
+  }
   if (parsed.success && parsed.data.proof_way === "ust_idnr" && !parsed.data.vat_id) errors.vat_id = "Bitte gib deine USt-IdNr. an oder wähle den Weg ohne USt-IdNr.";
   if (parsed.success && parsed.data.proof_way === "gewerbe_nachweis") {
     if (!parsed.data.steuernummer || !isSteuernummer(parsed.data.steuernummer)) errors.steuernummer = "Bitte gib deine Steuernummer an (10 bis 13 Ziffern)";
@@ -246,10 +255,12 @@ export async function registerProvider(_: FormState, form: FormData): Promise<Fo
         );
       }
       if (vies) await db.query("update vies_checks set provider_id = $1 where provider_id is null and vat_id = $2", [pid, normalizeVatId(d.vat_id!)]);
-      await audit(db, { actorId: userId, actorRole: "provider", action: "register", entity: "provider_profiles", entityId: pid, after: { company: d.company_name, categories, partnerCode: partnerTerms(d.partner_code)?.code ?? null } });
+      await audit(db, { actorId: userId, actorRole: "provider", action: "register", entity: "provider_profiles", entityId: pid, after: { company: d.company_name, categories, partnerCode: partnerTerms(d.partner_code)?.code ?? null, affiliateId } });
       // Partnercode darf nur das System setzen (Trigger provider_profiles_partner_code_guard)
       const partner = partnerTerms(d.partner_code);
       if (partner) await asSystem((sys) => sys.query("update provider_profiles set partner_code = $2, partner_code_at = now() where id = $1", [pid, partner.code]));
+      // Empfehlung ebenso nur durch das System (Trigger provider_profiles_affiliate_guard)
+      if (affiliateId) await asSystem((sys) => sys.query("update provider_profiles set affiliate_id = $2, affiliate_at = now() where id = $1", [pid, affiliateId]));
     });
   } catch (e) {
     console.error(e);
@@ -327,7 +338,7 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   // Rücksprung nur auf eigene Pfade (kein offener Redirect)
   const next = String(form.get("weiter") ?? "");
   if (role === "customer" && /^\/(buchen|buchung|termin)\b[^\s\\]*$/.test(next) && !next.startsWith("//")) redirect(next);
-  redirect(role === "admin" ? "/admin" : role === "provider" ? "/dashboard" : "/konto");
+  redirect(role === "admin" ? "/admin" : role === "provider" ? "/dashboard" : role === "affiliate" ? "/empfehlen/dashboard" : "/konto");
 }
 
 export async function signOut() {

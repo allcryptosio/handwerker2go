@@ -5,7 +5,9 @@ import { Suspense } from "react";
 import { SignOutButton } from "@/components/layout/sign-out-button";
 import { Container } from "@/components/ui/container";
 import { decideProvider, setPartnerCode } from "@/lib/actions/auth-actions";
-import { formatPercent, partnerTerms } from "@/lib/pricing";
+import { assignAffiliate, recordAffiliatePayout, setAffiliateStatus } from "@/lib/actions/affiliate-actions";
+import { affiliateStatement, affiliateTerms } from "@/lib/affiliate";
+import { formatCents, formatPercent, partnerTerms } from "@/lib/pricing";
 import { MASTER_REQUIRED_CATEGORIES, findContactData } from "@/lib/partner/guard";
 import { currentUser } from "@/lib/auth";
 import { withDb } from "@/lib/db";
@@ -53,9 +55,9 @@ async function Admin({ searchParams }: { searchParams: Promise<Record<string, st
   const u = await currentUser();
   if (!u) redirect("/anmelden");
   if (u.role !== "admin") redirect("/");
-  const { providers, stats, outbox } = await withDb({ userId: u.id, role: "admin" }, async (db) => {
+  const { providers, stats, outbox, affiliates } = await withDb({ userId: u.id, role: "admin" }, async (db) => {
     const providers = (await db.query(`
-      select p.*, us.email, us."emailVerified" as email_verified,
+      select p.*, us.email, us."emailVerified" as email_verified, (select code from affiliates af where af.id = p.affiliate_id) as affiliate_code,
         (select string_agg(c.label, ', ' order by c.sort) from provider_categories pc join service_categories c on c.id = pc.category_id where pc.provider_id = p.id) as categories,
         (select label || ', ' || radius_km || ' km' from service_areas a where a.provider_id = p.id limit 1) as area,
         (select json_agg(json_build_object('id', d.id, 'kind', d.kind, 'name', d.original_name)) from provider_documents d where d.provider_id = p.id) as documents,
@@ -74,7 +76,13 @@ async function Admin({ searchParams }: { searchParams: Promise<Record<string, st
       (select count(*) from provider_profiles where status = 'approved')::int as active,
       (select count(*) from provider_profiles where status = 'pending')::int as pending`)).rows[0];
     const outbox = (await db.query("select count(*)::int as n from email_outbox where status = 'queued'")).rows[0].n as number;
-    return { providers, stats, outbox };
+    const affRows = (await db.query(
+      `select a.*, us.email, us."emailVerified" as email_verified, (select count(*)::int from provider_profiles p where p.affiliate_id = a.id) as referred
+         from affiliates a join "user" us on us.id = a.user_id order by a.created_at desc`,
+    )).rows;
+    const affiliates = [];
+    for (const a of affRows) affiliates.push({ ...a, st: await affiliateStatement(db, a.id) });
+    return { providers, stats, outbox, affiliates };
   });
   return (
     <>
@@ -112,6 +120,53 @@ async function Admin({ searchParams }: { searchParams: Promise<Record<string, st
           Bitte gib bei Ablehnung oder Sperre eine Begründung an (mindestens 5 Zeichen). Sie geht per E-Mail an den Betrieb (AGB für Betriebe § 10).
         </p>
       )}
+      {sp.fehler === "auszahlung" && (
+        <p role="alert" className="rounded-card border-[1.5px] border-[#b42318] bg-[#fef3f2] p-4 text-[15px]">Der Auszahlungsbetrag ist ungültig oder höher als das Guthaben.</p>
+      )}
+      {sp.fehler === "empfehlung" && (
+        <p role="alert" className="rounded-card border-[1.5px] border-[#b42318] bg-[#fef3f2] p-4 text-[15px]">Zu diesem Empfehlungscode gibt es keinen Partner.</p>
+      )}
+      <h2 className="text-2xl font-extrabold">Empfehlungspartner</h2>
+      {affiliates.length === 0 && <p className="text-muted">Noch keine Empfehlungspartner. Anmeldung unter /empfehlen.</p>}
+      <ul className="flex flex-col gap-3">
+        {affiliates.map((a) => (
+          <li key={a.id} className="rounded-panel border border-line p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-lg font-bold">{a.name}{a.company ? `, ${a.company}` : ""}</h3>
+              <span className="flex flex-wrap gap-2">
+                <span className="rounded-full bg-mint px-3 py-1 text-sm font-semibold text-brand-dark">Code {a.code}</span>
+                <span className="rounded-full bg-soft px-3 py-1 text-sm font-semibold">{a.status === "blocked" ? "Gesperrt" : "Aktiv"}</span>
+              </span>
+            </div>
+            <dl className="mt-3 grid gap-3 text-[14px] sm:grid-cols-4">
+              <div><dt className="text-muted">Kontakt</dt><dd>{a.email} {a.email_verified ? "" : "(nicht bestätigt)"}{a.phone ? `, ${a.phone}` : ""}</dd></div>
+              <div><dt className="text-muted">Klicks / Betriebe</dt><dd>{a.clicks} / {a.referred}</dd></div>
+              <div><dt className="text-muted">Verdient / ausgezahlt</dt><dd>{formatCents(a.st.earnedClosedCents)} / {formatCents(a.st.paidCents)}{a.st.openCents ? `, laufend ${formatCents(a.st.openCents)}` : ""}</dd></div>
+              <div><dt className="text-muted">Auszahlung</dt><dd>{a.iban ? `${a.payout_name}, ${a.iban}, ${a.tax_status}${a.vat_id ? ` ${a.vat_id}` : ""}` : "Keine Bankdaten"}</dd></div>
+            </dl>
+            <div className="mt-4 flex flex-wrap items-end gap-3">
+              {a.st.balanceCents > 0 && (
+                <form action={recordAffiliatePayout} className="flex flex-wrap items-end gap-3">
+                  <input type="hidden" name="affiliate_id" value={a.id} />
+                  <label className="flex flex-col gap-1 text-sm font-semibold">Betrag in € (Guthaben {formatCents(a.st.balanceCents)}{a.st.payable ? "" : `, unter ${formatCents(affiliateTerms.minPayoutCents)}`})
+                    <input name="amount" defaultValue={(a.st.balanceCents / 100).toFixed(2).replace(".", ",")} className="min-h-11 w-[160px] rounded-xl border-[1.5px] border-line-strong px-3 font-normal" />
+                  </label>
+                  <label className="flex flex-col gap-1 text-sm font-semibold">Verwendungszweck
+                    <input name="reference" maxLength={140} className="min-h-11 w-[220px] rounded-xl border-[1.5px] border-line-strong px-3 font-normal" />
+                  </label>
+                  <button className="min-h-11 rounded-full bg-brand px-5 font-bold text-white hover:bg-brand-dark">Überweisung erfasst</button>
+                </form>
+              )}
+              <form action={setAffiliateStatus}>
+                <input type="hidden" name="affiliate_id" value={a.id} />
+                <button name="status" value={a.status === "blocked" ? "active" : "blocked"} className="min-h-11 rounded-full border-[1.5px] border-line-strong px-5 font-bold">
+                  {a.status === "blocked" ? "Entsperren" : "Sperren"}
+                </button>
+              </form>
+            </div>
+          </li>
+        ))}
+      </ul>
       <h2 className="text-2xl font-extrabold">Betriebe</h2>
       {providers.length === 0 && <p className="text-muted">Noch keine Registrierungen.</p>}
       <ul className="flex flex-col gap-4">
@@ -161,6 +216,13 @@ async function Admin({ searchParams }: { searchParams: Promise<Record<string, st
                 <input name="partner_code" defaultValue={p.partner_code ?? ""} maxLength={30} className="min-h-11 w-[200px] rounded-xl border-[1.5px] border-line-strong px-3 font-normal uppercase" />
               </label>
               <button className="min-h-11 rounded-full border-[1.5px] border-brand px-5 font-bold text-brand hover:bg-mint">Code speichern</button>
+            </form>
+            <form action={assignAffiliate} className="mt-3 flex flex-wrap items-end gap-3">
+              <input type="hidden" name="provider_id" value={p.id} />
+              <label className="flex flex-col gap-1 text-sm font-semibold">Empfohlen von (Code, leer = keiner)
+                <input name="code" defaultValue={p.affiliate_code ?? ""} maxLength={16} className="min-h-11 w-[200px] rounded-xl border-[1.5px] border-line-strong px-3 font-normal uppercase" />
+              </label>
+              <button className="min-h-11 rounded-full border-[1.5px] border-brand px-5 font-bold text-brand hover:bg-mint">Zuordnung speichern</button>
             </form>
           </li>
         ))}

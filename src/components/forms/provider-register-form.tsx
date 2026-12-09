@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { referralCode } from "@/components/partner/ref-carry";
 import { UNTERNEHMER_DECLARATION_TEXT, WEG_B_HINT } from "@/lib/legal/unternehmer";
 import { registerProvider, type FormState } from "@/lib/actions/auth-actions";
 import { Field, FormAlert, SubmitButton, TermsCheckbox } from "./fields";
@@ -8,6 +9,12 @@ import { Field, FormAlert, SubmitButton, TermsCheckbox } from "./fields";
 export function ProviderRegisterForm({ categories }: { categories: { slug: string; label: string }[] }) {
   const [state, action] = useActionState<FormState, FormData>(registerProvider, {});
   const [way, setWay] = useState<"ust_idnr" | "gewerbe_nachweis">("ust_idnr");
+  // Empfehlungscode aus dem Link vorausfüllen
+  useEffect(() => {
+    const code = referralCode();
+    const el = document.getElementById("f-partner_code") as HTMLInputElement | null;
+    if (code && el && !el.value) el.value = code;
+  }, [state]);
   if (state.ok) return <FormAlert message={state.message} />;
   const e = state.fieldErrors ?? {};
   const section = "flex flex-col gap-5 rounded-panel border border-line bg-white p-6 sm:p-8";
@@ -68,7 +75,7 @@ export function ProviderRegisterForm({ categories }: { categories: { slug: strin
         </div>
         <Field name="email" label="E-Mail-Adresse" type="email" autoComplete="email" inputMode="email" error={e.email} />
         <Field name="password" label="Passwort" type="password" autoComplete="new-password" hint="Mindestens 10 Zeichen" error={e.password} />
-        <Field name="partner_code" label="Partnercode" required={false} autoComplete="off" hint="Nur falls du einen Code bekommen hast" error={e.partner_code} />
+        <Field name="partner_code" label="Partner- oder Empfehlungscode" required={false} autoComplete="off" hint="Nur falls du einen Code bekommen hast" error={e.partner_code} />
       </fieldset>
 
       <fieldset className={section}>
