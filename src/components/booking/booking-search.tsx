@@ -247,7 +247,7 @@ export function BookingSearch({
       </div>
       {error && <p role="alert" className="mt-3 text-center text-[14px] font-semibold text-[#b42318]">{error}</p>}
       {service?.mode === "angebot" && !error && (
-        <p className="mt-3 text-center text-[13px] text-muted">„{service.name}“ hat keinen Festpreis: Du buchst einen kostenlosen Termin zur Besichtigung und bekommst danach ein Angebot.</p>
+        <p className="mt-3 text-center text-[13px] text-muted">„{service.name}“ hat keinen Festpreis: Du beschreibst den Auftrag im Chat, schickst Fotos und bekommst ein Angebot.</p>
       )}
     </form>
   );

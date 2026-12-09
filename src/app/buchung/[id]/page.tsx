@@ -10,6 +10,7 @@ import { OFFER_ONLINE_HINT } from "@/lib/legal/offer-hint";
 import { Container } from "@/components/ui/container";
 import { legal } from "@/config/legal";
 import { providerBookingAction, syncCheckoutReturn } from "@/lib/actions/booking-actions";
+import { openChatForBooking } from "@/lib/actions/chat-actions";
 import { currentUser } from "@/lib/auth";
 import { cancellationNotice, decideCancellation } from "@/lib/booking/cancellation";
 import { contractConcludedAt } from "@/lib/booking/withdrawal";
@@ -42,7 +43,7 @@ async function Detail({ params, searchParams }: PageProps<"/buchung/[id]">) {
 
   const data = await withDb({ userId: u.id, role: u.role }, async (db) => {
     const b = (await db.query(
-      `select b.*, p.company_name, p.street p_street, p.postal_code p_postal, p.city p_city, p.phone p_phone, p.user_id p_user
+      `select b.*, p.company_name, p.street p_street, p.postal_code p_postal, p.city p_city, p.user_id p_user
          from bookings b join provider_profiles p on p.id = b.provider_id where b.id = $1`,
       [id],
     )).rows[0];
@@ -93,10 +94,18 @@ async function Detail({ params, searchParams }: PageProps<"/buchung/[id]">) {
         <div><div className="text-[13px] text-muted">Einsatzort</div><div className="font-semibold">{b.street}, {b.postal_code} {b.city}</div></div>
         <div><div className="text-[13px] text-muted">Preis</div><div className="font-semibold">{b.price_type === "fixed" ? priceLine(b.price_cents, b.provider_tax_status) : "Besichtigung kostenlos und unverbindlich, Preis nach Angebot"}</div></div>
         {isProvider ? (
-          <div><div className="text-[13px] text-muted">Kunde</div><div className="font-semibold">{b.contact_name}, <a className="underline" href={`tel:${b.contact_phone}`}>{b.contact_phone}</a></div></div>
+          <div><div className="text-[13px] text-muted">Kunde</div><div className="font-semibold">{b.contact_name}</div></div>
         ) : (
-          <div><div className="text-[13px] text-muted">Betrieb (Vertragspartner)</div><div className="font-semibold">{b.company_name}, {b.p_street}, {b.p_postal} {b.p_city}</div>
-            {["confirmed", "requested"].includes(b.status) && <div className="text-[14px]">Telefon <a className="underline" href={`tel:${b.p_phone}`}>{b.p_phone}</a></div>}</div>
+          <div><div className="text-[13px] text-muted">Betrieb (Vertragspartner)</div><div className="font-semibold">{b.company_name}, {b.p_street}, {b.p_postal} {b.p_city}</div></div>
+        )}
+        {(isProvider || isCustomer) && b.customer_id && (
+          <form action={openChatForBooking} className="sm:col-span-2">
+            <input type="hidden" name="bookingId" value={b.id} />
+            <button type="submit" className="rounded-full border-[1.5px] border-brand px-5 py-2.5 font-bold text-brand hover:bg-mint">
+              {isProvider ? "Dem Kunden schreiben" : "Dem Betrieb schreiben"}
+            </button>
+            <span className="ml-3 text-[13px] text-muted">Absprachen zum Auftrag laufen über den Chat.</span>
+          </form>
         )}
         {isProvider && b.price_type === "fixed" && b.application_fee_cents !== null && (
           <div><div className="text-[13px] text-muted">Provision handwerker2go</div><div className="font-semibold">{eur(b.application_fee_cents)} ({(b.commission_bps / 100).toLocaleString("de-DE")} %)</div></div>

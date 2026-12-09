@@ -11,21 +11,34 @@ import { EARLY_START_CONSENT_TEXT, EARLY_START_TEXT_VERSION, needsEarlyStartCons
 import { REVIEW_OPTIN_TEXT, REVIEW_OPTIN_VERSION } from "@/lib/legal/review-optin";
 import { sendMail } from "@/lib/mail";
 import { findContactData } from "@/lib/partner/guard";
+import { resolvePlace } from "@/lib/booking/search";
+import { travelMinutes } from "@/lib/booking/engine";
+import { insertMessage, notifyMessage } from "@/lib/chat/server";
 import { applicationFeeCents, commissionBpsAt } from "@/lib/stripe/commission";
 import { createBookingCheckout } from "@/lib/stripe/payments";
+
+const addressSchema = z.object({
+  street: z.string().trim().min(3, "Bitte Straße und Hausnummer angeben").max(120),
+  postal_code: z.string().trim().regex(/^\d{5}$/, "Bitte eine fünfstellige PLZ eingeben"),
+  city: z.string().trim().min(2, "Bitte den Ort angeben").max(80),
+  contact_name: z.string().trim().min(2, "Bitte deinen Namen angeben").max(100),
+});
 
 export type OfferState = { ok?: boolean; error?: string; fieldErrors?: Record<string, string> };
 const base = () => process.env.BETTER_AUTH_URL ?? "https://handwerker2go.com";
 const euroToCents = (v: string) => Math.round(Number(v.replace(/\./g, "").replace(",", ".")) * 100);
 
 /**
- * Betrieb erstellt nach der Besichtigung ein Angebot (Aufgabe 5). Nur über die Plattform, Annahme nur online durch den Kunden.
+ * Betrieb erstellt ein Angebot: im Chat (conversationId) oder, für ältere Buchungen, nach einem Besichtigungstermin (bookingId).
+ * Nur über die Plattform, Annahme nur online durch den Kunden; mit der Zahlung steht der Auftrag.
  */
 export async function createOffer(_: OfferState, form: FormData): Promise<OfferState> {
   const u = await currentUser();
   if (!u || u.role !== "provider") return { error: "Nicht berechtigt." };
   const p = z.object({
-    bookingId: z.string().uuid(),
+    bookingId: z.string().uuid().optional(),
+    conversationId: z.string().uuid().optional(),
+    leistung: z.string().trim().max(120).optional().default(""),
     datum: z.string().refine(isValidDate, "Bitte ein Datum wählen"),
     zeit: z.string().refine(isValidTime, "Bitte eine Uhrzeit wählen"),
     dauer: z.coerce.number().min(0.5, "Mindestens 0,5 Stunden").max(80, "Höchstens 80 Stunden"),
@@ -49,10 +62,41 @@ export async function createOffer(_: OfferState, form: FormData): Promise<OfferS
   }
   if (items.length === 0) return { error: "Bitte mindestens eine Position angeben." };
   if (p.data.note && findContactData(p.data.note)) return { error: "Bitte keine Kontaktdaten in den Hinweis schreiben." };
+  if (!p.data.bookingId && !p.data.conversationId) return { error: "Angebot ohne Bezug." };
+  if (p.data.conversationId && p.data.leistung.length < 3) return { fieldErrors: { leistung: "Bitte die Leistung benennen" }, error: "Bitte prüfe die Angaben." };
+  if (p.data.leistung && findContactData(p.data.leistung)) return { error: "Bitte keine Kontaktdaten in die Leistung schreiben." };
   const total = items.reduce((a, x) => a + x.cents, 0);
   const start = berlinToDate(p.data.datum, p.data.zeit);
   if (start.getTime() < Date.now() + 60 * 60_000) return { fieldErrors: { datum: "Der Termin muss in der Zukunft liegen" } };
   const end = new Date(start.getTime() + p.data.dauer * 3_600_000);
+
+  if (p.data.conversationId) {
+    const convId = p.data.conversationId;
+    const r = await asSystem(async (db) => {
+      const c = (await db.query(
+        `select c.id, c.customer_id, c.template_id, p.id pid, p.company_name, p.tax_status, p.user_id
+           from conversations c join provider_profiles p on p.id = c.provider_id where c.id = $1`,
+        [convId],
+      )).rows[0];
+      if (!c || c.user_id !== u.id) return null;
+      const o = (await db.query(
+        `insert into offers (conversation_id, provider_id, customer_id, service_name, template_id, items, price_cents, provider_tax_status, planned_start, planned_end, valid_until, note)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, now() + make_interval(days => $11), nullif($12, '')) returning id, number, valid_until`,
+        [c.id, c.pid, c.customer_id, p.data.leistung, c.template_id, JSON.stringify(items), total, c.tax_status, start, end, p.data.gueltig, p.data.note],
+      )).rows[0];
+      await insertMessage(db, { conversationId: c.id, senderId: u.id, senderRole: "provider", body: "", offerId: o.id });
+      await audit(db, { actorId: u.id, actorRole: "provider", action: "offer.create", entity: "offers", entityId: o.id, after: { total, items: items.length, conversation: c.id } });
+      return { c, o };
+    });
+    if (!r) return { error: "Chat nicht gefunden." };
+    await notifyMessage(convId, "customer", {
+      force: true,
+      subject: `Dein Angebot von ${r.c.company_name}: ${p.data.leistung}`,
+      heading: "Dein Angebot ist da",
+      preview: `Angebot ${r.o.number}: ${p.data.leistung}, gesamt ${priceLine(total, r.c.tax_status)}. Annehmen und bezahlen kannst du es im Chat.`,
+    });
+    return { ok: true };
+  }
 
   const res = await asSystem(async (db) => {
     const b = (await db.query(
@@ -100,12 +144,32 @@ export async function acceptOffer(_: OfferState, form: FormData): Promise<OfferS
   if (form.get("terms") !== "on") return { fieldErrors: { terms: "Bitte akzeptiere die AGB" } };
 
   const o = await asSystem(async (db) => (await db.query(
-    `select o.*, b.template_id, b.street, b.postal_code, b.city, b.location, b.distance_km, b.contact_name, b.contact_phone, b.contact_email, b.service_name,
-            b.travel_minutes, p.stripe_account_id, p.approved_at, p.partner_code, p.company_name, p.anfahrtskosten_cents, p.buffer_minutes,
+    `select o.*, coalesce(o.template_id, b.template_id) template_id, b.street, b.postal_code, b.city, b.location, b.distance_km, b.contact_name, b.contact_phone, b.contact_email,
+            coalesce(o.service_name, b.service_name) service_name, b.travel_minutes, p.stripe_account_id, p.approved_at, p.partner_code, p.company_name, p.anfahrtskosten_cents, p.buffer_minutes,
             (p.stripe_charges_enabled and p.stripe_payouts_enabled) payable
-       from offers o join bookings b on b.id = o.inspection_booking_id join provider_profiles p on p.id = o.provider_id where o.id = $1`,
+       from offers o left join bookings b on b.id = o.inspection_booking_id join provider_profiles p on p.id = o.provider_id where o.id = $1`,
     [id.data],
   )).rows[0]);
+  // Angebot aus dem Chat: Einsatzadresse erst jetzt, Kontaktdaten des Kunden bekommt der Betrieb nicht
+  if (o && !o.inspection_booking_id) {
+    const a = addressSchema.safeParse(Object.fromEntries([...form.entries()].filter(([, v]) => typeof v === "string")));
+    if (!a.success) {
+      const fe: Record<string, string> = {};
+      for (const i of a.error.issues) fe[String(i.path[0])] ??= i.message;
+      return { fieldErrors: fe, error: "Bitte prüfe die Einsatzadresse." };
+    }
+    const place = await resolvePlace(a.data.postal_code);
+    if (!place) return { fieldErrors: { postal_code: "Diese Postleitzahl kennen wir nicht." } };
+    const dist = await asSystem(async (db) => (await db.query(
+      `select min(ST_Distance(center, ST_SetSRID(ST_MakePoint($2, $3), 4326)::geography)) / 1000 km from service_areas where provider_id = $1 and center is not null`,
+      [o.provider_id, place.lon, place.lat],
+    )).rows[0]?.km as number | null);
+    const km = dist === null || dist === undefined ? null : Math.round(Number(dist) * 10) / 10;
+    Object.assign(o, {
+      street: a.data.street, postal_code: a.data.postal_code, city: a.data.city, contact_name: a.data.contact_name, contact_phone: null, contact_email: u.email,
+      location: null, lon: place.lon, lat: place.lat, distance_km: km, travel_minutes: km === null ? 0 : travelMinutes(km),
+    });
+  }
   if (!o || o.customer_id !== u.id) return { error: "Angebot nicht gefunden." };
   if (o.status !== "sent" || new Date(o.valid_until) < new Date()) return { error: "Dieses Angebot kann nicht mehr angenommen werden." };
   if (!o.payable || !o.stripe_account_id) return { error: "Der Betrieb kann gerade keine Zahlungen annehmen. Bitte versuche es später." };
@@ -126,7 +190,8 @@ export async function acceptOffer(_: OfferState, form: FormData): Promise<OfferS
            street, postal_code, city, location, distance_km, contact_name, contact_phone, contact_email, notes,
            price_type, price_cents, commission_bps, application_fee_cents, early_start_consent_at, terms_version, hold_expires_at,
            anfahrtskosten_cents, provider_tax_status, offer_id, review_optin, review_optin_at, review_optin_text_version)
-         values ($1, $2, $3, $4, 'pending_payment', $5, $6, tstzrange($7, $8), $9, $10, $11, $12, $13, $14, $15, $16, $17, $18,
+         values ($1, $2, $3, $4, 'pending_payment', $5, $6, tstzrange($7, $8), $9, $10, $11, $12,
+           coalesce($13::geography, case when $31::float8 is null then null else ST_SetSRID(ST_MakePoint($31, $32), 4326)::geography end), $14, $15, $16, $17, $18,
            'fixed', $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30) returning id, number`,
         [
           u.id, o.provider_id, o.template_id, `${o.service_name} (Angebot ${o.number})`, start, end,
@@ -134,6 +199,7 @@ export async function acceptOffer(_: OfferState, form: FormData): Promise<OfferS
           o.street, o.postal_code, o.city, o.location, o.distance_km, o.contact_name, o.contact_phone, o.contact_email, o.note,
           o.price_cents, bps, fee, consentNeeded ? now : null, legal.termsVersion, new Date(now.getTime() + 35 * 60_000),
           o.anfahrtskosten_cents, o.provider_tax_status, o.id, reviewOptin, reviewOptin ? now : null, reviewOptin ? REVIEW_OPTIN_VERSION : null,
+          o.lon ?? null, o.lat ?? null,
         ],
       );
       const b = r.rows[0] as { id: string; number: string };
@@ -149,7 +215,7 @@ export async function acceptOffer(_: OfferState, form: FormData): Promise<OfferS
       return b;
     });
   } catch (e) {
-    if ((e as { code?: string }).code === "23P01") return { error: "Der geplante Termin ist beim Betrieb inzwischen belegt. Bitte schreib dem Betrieb über deine Buchung, damit er ein neues Angebot schickt." };
+    if ((e as { code?: string }).code === "23P01") return { error: "Der geplante Termin ist beim Betrieb inzwischen belegt. Bitte schreib dem Betrieb im Chat, damit er ein neues Angebot schickt." };
     console.error(e);
     return { error: "Das Angebot konnte nicht angenommen werden. Bitte versuche es erneut." };
   }

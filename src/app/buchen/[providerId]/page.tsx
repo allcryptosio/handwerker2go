@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { BookingForm } from "@/components/booking/booking-form";
 import { ProviderReviews } from "@/components/booking/provider-reviews";
 import { cancellationNotice } from "@/lib/booking/cancellation";
@@ -10,7 +11,6 @@ import { Container } from "@/components/ui/container";
 import { currentUser } from "@/lib/auth";
 import { resolvePlace, searchAvailability, templateBySlug } from "@/lib/booking/search";
 import { isValidDate, isValidTime } from "@/lib/booking/time";
-import { asSystem } from "@/lib/db";
 import { needsEarlyStartConsent } from "@/lib/legal/early-start";
 
 export const metadata: Metadata = { title: "Termin buchen", robots: { index: false } };
@@ -41,13 +41,12 @@ async function Booking({ params, searchParams }: PageProps<"/buchen/[providerId]
     );
   }
 
+  // Leistungen ohne Festpreis: Anfrage im Chat statt Besichtigungstermin
+  if (hit.priceType !== "fixed") redirect(`/anfrage/${providerId}?${new URLSearchParams({ leistung, ort: place.postalCode, wunsch: `${formatDateLong(datum)}, ab ${zeit} Uhr` })}`);
   const u = await currentUser();
   const fixed = hit.priceType === "fixed";
   const priceText = fixed && hit.priceCents ? eur(hit.priceCents) : "kostenlos";
   const self = `/buchen/${providerId}?${new URLSearchParams({ leistung, ort, datum, zeit })}`;
-  const profile = u?.role === "customer"
-    ? await asSystem(async (db) => (await db.query("select phone from customer_profiles where user_id = $1", [u.id])).rows[0] as { phone?: string } | undefined)
-    : undefined;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
@@ -66,7 +65,7 @@ async function Booking({ params, searchParams }: PageProps<"/buchen/[providerId]
         ) : (
           <BookingForm
             hidden={{ providerId, leistung, datum, zeit }}
-            defaults={{ postal_code: place.postalCode, city: place.place.replace(/^Hamburg .*/, "Hamburg"), contact_name: u.name, contact_phone: profile?.phone }}
+            defaults={{ postal_code: place.postalCode, city: place.place.replace(/^Hamburg .*/, "Hamburg"), contact_name: u.name }}
             needsConsent={needsEarlyStartConsent(new Date(), new Date(hit.start))}
             fixed={fixed}
             priceText={priceText}

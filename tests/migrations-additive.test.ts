@@ -17,7 +17,9 @@ const forbidden: [string, RegExp][] = [
 test("Migrationen enthalten kein DROP/RENAME/ALTER … TYPE/DELETE", () => {
   assert.ok(files.length >= 8, `erwartet mindestens 8 neue Migrationen, gefunden ${files.length}`);
   for (const f of files) {
-    const sql = readFileSync(new URL(f, dir), "utf8").replace(/--.*$/gm, "");
+    let sql = readFileSync(new URL(f, dir), "utf8").replace(/--.*$/gm, "");
+    // Erlaubt: eine Check-Regel unter gleichem Namen ersetzen (z. B. weitere Rolle zulassen)
+    sql = sql.replace(/\bdrop\s+constraint\s+if\s+exists\s+(\w+)/gi, (m, name) => (new RegExp(`add\\s+constraint\\s+${name}\\s+check`, "i").test(sql) ? "" : m));
     for (const [name, re] of forbidden) assert.ok(!re.test(sql), `${f} enthält ${name}`);
   }
 });

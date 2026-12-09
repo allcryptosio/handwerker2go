@@ -30,8 +30,8 @@ export default function Page() {
       <h2>§ 2 Unsere Rolle</h2>
       <p>
         (1) Wir stellen eine Plattform bereit, auf der Kunden selbstständige Handwerksbetriebe („Betriebe“) finden, freie Termine
-        sehen, Leistungen zum Festpreis buchen und Besichtigungstermine für ein Angebot vereinbaren können. Die Nutzung der
-        Plattform ist für Kunden kostenlos.
+        sehen, Leistungen zum Festpreis buchen und für Leistungen ohne Festpreis über die Nachrichtenfunktion ein Angebot anfragen
+        können. Die Nutzung der Plattform ist für Kunden kostenlos.
       </p>
       <p>
         (2) Wir erbringen selbst keine Handwerkerleistungen und werden nicht Vertragspartner des Vertrags über die
@@ -66,11 +66,12 @@ export default function Page() {
         zurück.
       </p>
       <p>
-        (2) Besichtigungstermin für ein Angebot: Bei Leistungen ohne Festpreis buchst du einen kostenlosen und unverbindlichen
-        Termin, bei dem sich der Betrieb den Auftrag ansieht. Für diesen Termin fallen keine Kosten und keine Stornopauschale an.
-        Danach schickt dir der Betrieb sein Angebot über handwerker2go. Ein Vertrag über die Handwerkerleistung entsteht nur, wenn du
-        das Angebot online über handwerker2go mit dem Button „Angebot zahlungspflichtig annehmen“ annimmst und bezahlst; für diesen
-        Vertrag gelten die Absätze 1, 3 und 4 sowie §§ 5 und 6 entsprechend.
+        (2) Anfrage und Angebot im Chat: Bei Leistungen ohne Festpreis beschreibst du den Auftrag in einer Anfrage an den Betrieb
+        und kannst Fotos mitschicken. Die Anfrage und der Austausch im Chat sind kostenlos und unverbindlich. Der Betrieb schickt
+        dir sein Angebot über handwerker2go. Ein Vertrag über die Handwerkerleistung entsteht nur, wenn du das Angebot online über
+        handwerker2go mit dem Button „Angebot zahlungspflichtig annehmen“ annimmst und bezahlst; für diesen Vertrag gelten die
+        Absätze 1, 3 und 4 sowie §§ 5 und 6 entsprechend. Für bereits vereinbarte Besichtigungstermine fallen keine Kosten und
+        keine Stornopauschale an.
       </p>
       <p>
         (3) Deine Angaben zum Einsatzort und zum Umfang müssen stimmen. Weicht der Aufwand wegen falscher oder unvollständiger
@@ -148,9 +149,16 @@ export default function Page() {
 
       <h2>§ 8 Pflichten der Kunden</h2>
       <p>
-        Du darfst die Plattform nicht missbräuchlich nutzen, insbesondere keine falschen Angaben machen, keine Rechte Dritter
+        (1) Du darfst die Plattform nicht missbräuchlich nutzen, insbesondere keine falschen Angaben machen, keine Rechte Dritter
         verletzen und keine Schadsoftware einbringen. Bei Verstößen können wir Inhalte entfernen und Konten vorübergehend oder
         dauerhaft sperren; die Gründe teilen wir dir per E-Mail mit.
+      </p>
+      <p>
+        (2) Nachrichten: Absprachen mit dem Betrieb laufen über die Nachrichtenfunktion von handwerker2go. Telefonnummern,
+        E-Mail-Adressen, Links und Hinweise auf Kontakt außerhalb der Plattform werden in Nachrichten automatisch ausgeblendet.
+        Deine Telefonnummer und E-Mail-Adresse geben wir nicht an Betriebe weiter; Name und Einsatzadresse erhält der Betrieb mit
+        der verbindlichen Buchung. Bitte vereinbare Aufträge, die du über handwerker2go angefragt hast, auch über handwerker2go;
+        nur dann gelten Zahlungsabwicklung, Stornoregeln und Bewertungen der Plattform.
       </p>
 
       <h2>§ 8a Inhalte melden</h2>

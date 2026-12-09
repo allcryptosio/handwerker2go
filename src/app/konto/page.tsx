@@ -7,6 +7,7 @@ import { WithdrawButton } from "@/components/legal/withdraw-button";
 import { Container } from "@/components/ui/container";
 import { currentUser } from "@/lib/auth";
 import { withDb } from "@/lib/db";
+import { unreadCount } from "@/components/chat/conversation-list";
 
 export const metadata: Metadata = { title: "Mein Konto", robots: { index: false } };
 
@@ -22,6 +23,7 @@ async function Account() {
       [u.id],
     )).rows,
   );
+  const unread = await unreadCount(u.id, "customer");
   const when = (d: Date) => new Intl.DateTimeFormat("de-DE", { weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }).format(d);
   const label: Record<string, string> = { pending_payment: "Zahlung offen", requested: "Wartet auf Bestätigung", confirmed: "Bestätigt", declined: "Abgelehnt", cancelled: "Storniert", completed: "Erledigt" };
   return (
@@ -31,6 +33,15 @@ async function Account() {
         <div><dt className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">Name</dt><dd className="mt-1 font-semibold">{u.name}</dd></div>
         <div><dt className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">E-Mail</dt><dd className="mt-1 font-semibold">{u.email}</dd></div>
       </dl>
+      <Link href="/nachrichten" className="flex items-center justify-between gap-3 rounded-panel border-[1.5px] border-brand p-5 hover:bg-mint">
+        <span>
+          <span className="block text-lg font-bold">Nachrichten</span>
+          <span className="block text-[14px] text-ink-soft">Anfragen, Angebote und Absprachen mit Betrieben</span>
+        </span>
+        {unread > 0
+          ? <span className="rounded-full bg-brand px-3 py-1 text-[13px] font-bold text-white">{unread} neu</span>
+          : <span className="text-[15px] font-semibold text-brand">Öffnen</span>}
+      </Link>
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-bold">Deine Buchungen</h2>

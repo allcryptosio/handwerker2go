@@ -25,7 +25,7 @@ export function ServiceTiles({ services, icon }: { services: ServiceTile[]; icon
                 <span className="block text-[17px] font-extrabold leading-tight text-brand-dark sm:text-[18px]">{s.name}</span>
                 <span className="mt-1 flex items-center gap-1.5 text-[13.5px] text-ink-soft sm:text-[14px]">
                   <Icon name={fixed ? "preis" : "angebot"} size={15} strokeWidth={2} className="shrink-0 text-brand" />
-                  <span className="truncate">{fixed ? `Festpreis, etwa ${Math.round((s.durationMin ?? 60) / 30) / 2} Std.` : <><span className="sm:hidden">Angebot nach Besichtigung</span><span className="hidden sm:inline">Kostenlose Besichtigung, dann Angebot</span></>}</span>
+                  <span className="truncate">{fixed ? `Festpreis, etwa ${Math.round((s.durationMin ?? 60) / 30) / 2} Std.` : <><span className="sm:hidden">Angebot per Chat</span><span className="hidden sm:inline">Fotos schicken, Angebot im Chat</span></>}</span>
                 </span>
               </span>
               <Icon name="chevron" size={22} strokeWidth={2.4} className="shrink-0 text-brand-dark transition-transform group-hover:translate-x-1" />

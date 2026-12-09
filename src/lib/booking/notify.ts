@@ -5,6 +5,7 @@ import { withdrawalNoticeForMail } from "@/lib/legal/withdrawal-notice";
 import { cancellationNotice } from "@/lib/booking/cancellation";
 import { priceLine } from "@/lib/booking/price-label";
 import { sendMail } from "@/lib/mail";
+import { postBookingEvent } from "@/lib/chat/server";
 import { reviewOptOutUrl } from "@/lib/review-optout";
 import { reviewMailFooter } from "@/lib/legal/review-optin";
 
@@ -36,7 +37,8 @@ export async function notifyBooking(bookingId: string, event: BookingEvent) {
     `Buchungsnummer: ${b.number}`,
   ];
   const storno = cancellationNotice(b.price_type, b.price_cents, b.anfahrtskosten_cents);
-  const provider = `Dein Vertragspartner ist ${b.company_name}, ${b.p_street}, ${b.p_postal} ${b.p_city}, Telefon ${b.p_phone}.`;
+  // Keine Telefonnummern im Mailtext: Kunde und Betrieb schreiben sich im Chat. Die Pflichtangaben des Betriebs stehen in der Widerrufsbelehrung.
+  const provider = `Dein Vertragspartner ist ${b.company_name}, ${b.p_street}, ${b.p_postal} ${b.p_city}. Fragen zum Auftrag klärst du direkt im Chat mit dem Betrieb.`;
   const consent = b.early_start_consent_at ? [earlyStartConfirmationParagraph(new Date(b.early_start_consent_at))] : [];
   // Widerrufsbelehrung auf dauerhaftem Datenträger (Textform, § 312f BGB): amtliches Muster vollständig im Mailtext (Anhang A)
   const withdrawal = [
@@ -51,7 +53,7 @@ export async function notifyBooking(bookingId: string, event: BookingEvent) {
   const toProvider = (subject: string, heading: string, lead: string[]) =>
     sends.push(sendMail({
       to: b.p_email, template: `booking_${event}_provider`, subject, heading,
-      paragraphs: [...lead, ...facts, `Kunde: ${b.contact_name}, Telefon ${b.contact_phone}`, ...(b.notes ? [`Hinweise: ${b.notes}`] : [])],
+      paragraphs: [...lead, ...facts, `Kunde: ${b.contact_name}`, ...(b.notes ? [`Hinweise: ${b.notes}`] : []), "Rückfragen an den Kunden bitte über den Chat im Dashboard."],
       button: { label: "Im Dashboard öffnen", url: `${base()}/dashboard/termine` },
     }));
 
@@ -107,5 +109,14 @@ export async function notifyBooking(bookingId: string, event: BookingEvent) {
       toCustomer(`Abgesagt: ${b.service_name}`, "Der Betrieb hat abgesagt", [`${b.company_name} musste den Termin absagen.${b.price_type === "fixed" ? " Du bekommst den vollen Betrag über Stripe zurück." : ""}`]);
       break;
   }
+  const chat: Partial<Record<BookingEvent, string>> = {
+    confirmed: `Der Auftrag steht: ${b.service_name}, ${when(start)}.${b.price_type === "fixed" ? " Bezahlt über handwerker2go." : ""} Buchung ${b.number}.`,
+    requested: `Buchung ${b.number} ist bezahlt und wartet auf die Bestätigung des Betriebs: ${b.service_name}, ${when(start)}.`,
+    provider_confirmed: `Der Betrieb hat die Buchung ${b.number} bestätigt: ${when(start)}.`,
+    declined: `Der Betrieb hat die Buchung ${b.number} abgelehnt.${b.price_type === "fixed" ? " Der Betrag wird voll erstattet." : ""}`,
+    cancelled_by_customer: `Buchung ${b.number} wurde vom Kunden storniert.`,
+    cancelled_by_provider: `Buchung ${b.number} wurde vom Betrieb abgesagt.${b.price_type === "fixed" ? " Der Betrag wird voll erstattet." : ""}`,
+  };
+  if (chat[event]) sends.push(postBookingEvent(b.id, chat[event]!));
   await Promise.allSettled(sends);
 }

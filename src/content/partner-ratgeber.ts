@@ -229,7 +229,7 @@ export const partnerArticles: Article[] = [
       {
         h2: "Feste Preise für Standardleistungen",
         paragraphs: [
-          "Lampe anschließen, Schrank aufbauen, Wasserhahn tauschen: Für Standardleistungen sind Festpreise ideal. Der Kunde bucht ohne Rückfragen, du sparst dir das Angebot. Für größere Projekte bleibt der Besichtigungstermin.",
+          "Lampe anschließen, Schrank aufbauen, Wasserhahn tauschen: Für Standardleistungen sind Festpreise ideal. Der Kunde bucht ohne Rückfragen, du sparst dir das Angebot. Für größere Projekte schreibt dir der Kunde im Chat, schickt Fotos, und du antwortest mit einem Angebot.",
         ],
       },
       {

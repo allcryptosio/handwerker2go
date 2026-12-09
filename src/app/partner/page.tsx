@@ -46,7 +46,7 @@ export default function PartnerLandingPage() {
   const protections = [
     { t: "Nur geprüfte Betriebe", d: "Gewerbeanmeldung, Betriebshaftpflicht und für Elektro, Sanitär und Maler die Eintragung in die Handwerksrolle. Jeder Betrieb wird vor der Freischaltung geprüft." },
     { t: "Identität über Stripe", d: "Stripe prüft Identität, Unternehmen und Bankverbindung jedes Betriebs. Ohne geprüftes Konto keine Buchungen mit Zahlung." },
-    { t: "Kein Geschäft am Rand vorbei", d: "Kontaktdaten tauschen Kunde und Betrieb erst nach der Buchung aus. Telefonnummern, E-Mails oder Links im Profil lassen wir nicht zu." },
+    { t: "Kein Geschäft am Rand vorbei", d: "Kunde und Betrieb schreiben sich im Chat, Angebot und Zahlung laufen über die Plattform. Telefonnummern, E-Mails und Links blenden wir automatisch aus." },
     { t: "Bezahlt wird immer über die Plattform", d: "Der Preis steht vor der Buchung fest, der Kunde zahlt online, die Provision wird automatisch einbehalten. Kein Bargeld, keine Diskussionen." },
     { t: "Ehrliche Bewertungen", d: "Bewerten kann nur, wer gebucht und bezahlt hat. Gekaufte oder selbst geschriebene Sterne gibt es nicht." },
     { t: "Zuverlässigkeit zählt", d: "Wer oft absagt oder spät antwortet, rutscht in der Suche nach unten. Wer zuverlässig arbeitet, wird zuerst gefunden." },

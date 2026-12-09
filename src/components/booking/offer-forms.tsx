@@ -3,20 +3,27 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { EarlyStartConsentCheckbox } from "@/components/forms/early-start-consent";
-import { FormAlert, TermsCheckbox } from "@/components/forms/fields";
+import { Field, FormAlert, TermsCheckbox } from "@/components/forms/fields";
 import { acceptOffer, createOffer, type OfferState } from "@/lib/actions/offer-actions";
 import { REVIEW_OPTIN_TEXT } from "@/lib/legal/review-optin";
 
 const inp = "min-h-11 w-full rounded-xl border-[1.5px] border-line-strong bg-white px-3 text-[15px]";
 
-export function CreateOfferForm({ bookingId }: { bookingId: string }) {
+export function CreateOfferForm({ bookingId, conversationId, defaultService = "" }: { bookingId?: string; conversationId?: string; defaultService?: string }) {
   const [s, action, pending] = useActionState<OfferState, FormData>(createOffer, {});
-  if (s.ok) return <FormAlert message="Angebot verschickt. Der Kunde kann es online annehmen und bezahlen." />;
+  if (s.ok) return <FormAlert message="Angebot verschickt. Der Kunde kann es im Chat annehmen und bezahlen." />;
   const e = s.fieldErrors ?? {};
   return (
     <form action={action} className="flex flex-col gap-4">
-      <input type="hidden" name="bookingId" value={bookingId} />
+      {bookingId && <input type="hidden" name="bookingId" value={bookingId} />}
+      {conversationId && <input type="hidden" name="conversationId" value={conversationId} />}
       <FormAlert error={s.error} />
+      {conversationId && (
+        <label className="flex flex-col gap-1 text-sm font-semibold">Leistung
+          <input name="leistung" defaultValue={defaultService} placeholder="z. B. Keller entrümpeln" className={inp} />
+          {e.leistung && <span className="text-[13px] text-[#b42318]">{e.leistung}</span>}
+        </label>
+      )}
       <div className="flex flex-col gap-2">
         <span className="text-sm font-semibold">Positionen (Endpreise inkl. Anfahrt)</span>
         {Array.from({ length: 4 }, (_, i) => (
@@ -39,13 +46,29 @@ export function CreateOfferForm({ bookingId }: { bookingId: string }) {
   );
 }
 
-export function AcceptOfferForm({ offerId, needsConsent, cancellationText }: { offerId: string; needsConsent: boolean; cancellationText: string }) {
+export function AcceptOfferForm({ offerId, needsConsent, cancellationText, address }: {
+  offerId: string; needsConsent: boolean; cancellationText: string;
+  /** Angebot aus dem Chat: Einsatzadresse beim Annehmen abfragen */
+  address?: { postal_code: string; city: string; contact_name: string };
+}) {
   const [s, action, pending] = useActionState<OfferState, FormData>(acceptOffer, {});
   const e = s.fieldErrors ?? {};
   return (
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="offerId" value={offerId} />
       <FormAlert error={s.error} />
+      {address && (
+        <fieldset className="flex flex-col gap-4 rounded-panel border border-line p-5">
+          <legend className="px-1 text-lg font-bold">Einsatzort</legend>
+          <Field name="contact_name" label="Name" autoComplete="name" defaultValue={address.contact_name} error={e.contact_name} />
+          <Field name="street" label="Straße und Hausnummer" autoComplete="street-address" error={e.street} />
+          <div className="grid gap-4 sm:grid-cols-[160px_1fr]">
+            <Field name="postal_code" label="PLZ" inputMode="numeric" autoComplete="postal-code" defaultValue={address.postal_code} error={e.postal_code} />
+            <Field name="city" label="Ort" autoComplete="address-level2" defaultValue={address.city} error={e.city} />
+          </div>
+          <p className="text-[13px] text-muted">Name und Adresse bekommt der Betrieb erst nach der Bezahlung, damit er den Auftrag ausführen kann. Telefonnummer und E-Mail-Adresse bekommt er nicht.</p>
+        </fieldset>
+      )}
       <div className="flex flex-col gap-4 rounded-panel border border-line bg-soft p-5">
         <TermsCheckbox error={e.terms} />
         {needsConsent && <EarlyStartConsentCheckbox error={e.early_start_consent} />}

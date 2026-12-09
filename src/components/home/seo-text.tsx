@@ -54,7 +54,7 @@ export function SeoText({ citySlug }: { citySlug: string }) {
           <h3 className="text-[17px] font-bold text-ink sm:text-[20px]">Beliebt in Hamburg</h3>
           <p className="text-[14px] text-ink-soft sm:text-[16px]">
             Von der Entrümpelung über den Elektriker bis zum Maler: Such dir aus, was ansteht. Alle Leistungen mit Festpreis oder
-            kostenloser Besichtigung.
+            Angebot per Chat.
           </p>
           <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {categories.map((c) => (

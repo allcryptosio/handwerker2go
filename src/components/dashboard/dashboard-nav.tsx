@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const items = [
   { href: "/dashboard", label: "Übersicht" },
+  { href: "/dashboard/nachrichten", label: "Nachrichten" },
   { href: "/dashboard/termine", label: "Termine" },
   { href: "/dashboard/kalender", label: "Kalender & Leistungen" },
 ];

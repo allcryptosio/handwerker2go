@@ -142,14 +142,25 @@ export default function Page() {
         Kartendienste.
       </p>
       <p>
-        Wenn du buchst oder einen Besichtigungstermin für ein Angebot anfragst, speichern wir Leistung, Termin, Einsatzadresse,
-        Name, Telefonnummer, E-Mail-Adresse, deine Hinweise und Beschreibung, freiwillig hochgeladene Fotos und, falls nötig,
+        Wenn du buchst oder ein Angebot annimmst, speichern wir Leistung, Termin, Einsatzadresse, Name, E-Mail-Adresse, deine
+        Hinweise und Beschreibung, freiwillig hochgeladene Fotos und, falls nötig,
         deine Erklärung zum Beginn der Leistung vor Ablauf der Widerrufsfrist mit Zeitpunkt. Zweck ist die Vermittlung und
         Abwicklung des Auftrags; Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
       </p>
       <p>
-        <b>Weitergabe an den Betrieb:</b> Den gebuchten Betrieb informieren wir mit Name, Einsatzadresse, Kontaktdaten, Hinweisen,
-        Beschreibung und Fotos, damit er den Auftrag ausführen kann. Der Betrieb verarbeitet diese Daten als eigener
+        <b>Anfragen und Nachrichten:</b> Stellst du eine Anfrage oder schreibst du einem Betrieb, speichern wir Leistung,
+        Postleitzahl, Wunschtermin, deine Nachrichten und Fotos sowie Zeitpunkte des Sendens und Lesens. Der Betrieb sieht deine
+        Nachrichten, Fotos, deinen Vornamen mit dem ersten Buchstaben des Nachnamens und die Postleitzahl. Telefonnummern,
+        E-Mail-Adressen und Links in Nachrichten blenden wir vor dem Speichern automatisch aus; dabei protokollieren wir nur, dass
+        etwas ausgeblendet wurde, nicht den Inhalt. Zweck ist die Anbahnung und Abwicklung des Auftrags über die Plattform;
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, für das Ausblenden lit. f (Schutz vor Umgehung der Plattform). Über neue
+        Nachrichten informieren wir per E-Mail. Nachrichten und Fotos löschen wir drei Jahre nach der letzten Nachricht, soweit
+        sie nicht zu einer Buchung gehören, für die längere Aufbewahrungsfristen gelten.
+      </p>
+      <p>
+        <b>Weitergabe an den Betrieb:</b> Den gebuchten Betrieb informieren wir mit Name, Einsatzadresse, Hinweisen, Beschreibung
+        und Fotos, damit er den Auftrag ausführen kann. Deine Telefonnummer und E-Mail-Adresse geben wir nicht an den Betrieb
+        weiter. Der Betrieb verarbeitet diese Daten als eigener
         Verantwortlicher für die Durchführung deines Vertrags mit ihm. Fragen zur Verarbeitung beim Betrieb richtest du an den
         Betrieb; seine Kontaktdaten stehen in der Buchungsbestätigung.
       </p>
@@ -266,6 +277,13 @@ export default function Page() {
               <td className={td}>Art. 6 Abs. 1 lit. f DSGVO</td>
               <td className={td}>3 Jahre ab Ende des Kalenderjahres, in dem die Buchung abgeschlossen wurde; bei einem anhängigen Streit bis zu dessen Erledigung zuzüglich der restlichen Verjährungsfrist</td>
               <td className={td}>§§ 195, 199 BGB; Art. 6 Rom-I-Verordnung</td>
+            </tr>
+            <tr className="border-b border-line">
+              <td className={td}>Anfragen und Nachrichten im Chat mit Fotos</td>
+              <td className={td}>Anbahnung und Abwicklung von Aufträgen, Nachweis bei Streit</td>
+              <td className={td}>Art. 6 Abs. 1 lit. b und f DSGVO</td>
+              <td className={td}>3 Jahre nach der letzten Nachricht; bei einem anhängigen Streit bis zu dessen Erledigung</td>
+              <td className={td}>§§ 195, 199 BGB</td>
             </tr>
             <tr className="border-b border-line">
               <td className={td}>Abrechnungsdaten: Provisions- und Abo-Rechnungen, Belege zu Zahlungen, Auszahlungen und Provisionen, Buchhaltung</td>

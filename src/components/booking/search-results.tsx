@@ -80,7 +80,9 @@ export function SearchResults({ services }: { services: ServiceChoice[] }) {
 
   const when = values.datum ? `${formatDateLong(values.datum)}, ${values.zeit ? `${values.zeit} Uhr` : `${windowLabel(values.fenster)} Uhr`}` : "";
   const bookHref = (h: Hit) =>
-    `/buchen/${h.providerId}?${new URLSearchParams({ leistung: values.leistung!, ort: values.ort!, datum: values.datum!, zeit: h.arrival })}`;
+    h.priceType === "fixed"
+      ? `/buchen/${h.providerId}?${new URLSearchParams({ leistung: values.leistung!, ort: values.ort!, datum: values.datum!, zeit: h.arrival })}`
+      : `/anfrage/${h.providerId}?${new URLSearchParams({ leistung: values.leistung!, ort: values.ort!, wunsch: when })}`;
 
   return (
     <div className="flex flex-col gap-8">
@@ -200,17 +202,19 @@ function ProviderCard({ hit: h, href }: { hit: Hit; href: string }) {
         </span>
       </div>
       <dl className="grid grid-cols-3 gap-2 rounded-2xl bg-soft p-3 text-[13px] sm:gap-3">
-        <div><dt className="text-muted">Ankunft</dt><dd className="text-[16px] font-bold tabular-nums">{h.arrival} Uhr</dd></div>
+        {h.priceType === "fixed"
+          ? <div><dt className="text-muted">Ankunft</dt><dd className="text-[16px] font-bold tabular-nums">{h.arrival} Uhr</dd></div>
+          : <div><dt className="text-muted">Ablauf</dt><dd className="text-[16px] font-bold">Chat</dd></div>}
         <div><dt className="text-muted">Entfernung</dt><dd className="text-[16px] font-bold tabular-nums">{h.distanceKm < 1 ? "unter 1 km" : `${h.distanceKm.toLocaleString("de-DE")} km`}</dd></div>
         <div><dt className="text-muted">{h.priceType === "fixed" ? "Festpreis" : "Preis"}</dt><dd className="text-[16px] font-bold tabular-nums">{h.priceType === "fixed" && h.priceCents ? eur(h.priceCents) : "nach Angebot"}</dd>
           {h.priceType === "fixed" && h.priceCents ? <dd className="text-[11px] leading-tight text-muted">{taxNote(h.taxStatus)}, Anfahrt inklusive</dd> : null}</div>
       </dl>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
         <span className="text-[13px] text-muted">
-          ca. {durationText(h.durationMin)}{h.bookingMode === "confirm" ? ", Betrieb bestätigt" : ", sofort bestätigt"}
+          {h.priceType === "fixed" ? <>ca. {durationText(h.durationMin)}{h.bookingMode === "confirm" ? ", Betrieb bestätigt" : ", sofort bestätigt"}</> : "Fotos schicken, Angebot bekommen"}
         </span>
         <Link href={href} className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 font-bold text-white transition-colors hover:bg-brand-dark">
-          Jetzt buchen
+          {h.priceType === "fixed" ? "Jetzt buchen" : "Anfrage senden"}
         </Link>
       </div>
     </article>

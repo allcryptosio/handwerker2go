@@ -17,7 +17,7 @@ export function BookingForm({
   cancellationText,
 }: {
   hidden: { providerId: string; leistung: string; datum: string; zeit: string };
-  defaults: { street?: string; postal_code: string; city: string; contact_name: string; contact_phone?: string };
+  defaults: { street?: string; postal_code: string; city: string; contact_name: string };
   needsConsent: boolean;
   fixed: boolean;
   priceText: string;
@@ -42,10 +42,9 @@ export function BookingForm({
       </fieldset>
 
       <fieldset className="flex flex-col gap-4">
-        <legend className="mb-1 text-lg font-bold">Kontakt</legend>
-        <Field name="contact_name" label="Name" autoComplete="name" defaultValue={defaults.contact_name} error={e.contact_name} />
-        <Field name="contact_phone" label="Telefon" type="tel" inputMode="tel" autoComplete="tel" defaultValue={defaults.contact_phone}
-          hint="Der Betrieb ruft dich nur bei Fragen zum Auftrag an." error={e.contact_phone} />
+        <legend className="mb-1 text-lg font-bold">Dein Name</legend>
+        <Field name="contact_name" label="Name" autoComplete="name" defaultValue={defaults.contact_name} error={e.contact_name}
+          hint="Deine Telefonnummer und E-Mail-Adresse geben wir nicht an den Betrieb weiter. Rückfragen laufen über den Chat." />
       </fieldset>
 
       <fieldset className="flex flex-col gap-4">

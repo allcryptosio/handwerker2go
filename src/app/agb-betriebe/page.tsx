@@ -72,9 +72,9 @@ export default function Page() {
         Wertersatz innerhalb von 10 Tagen nach Eingang des Widerrufs mit; andernfalls erstatten wir am 14. Tag den vollen Betrag.
       </p>
       <p>
-        (5) <strong>Angebote.</strong> Angebote nach einem Besichtigungstermin erstellt der Betrieb über die Plattform; der Vertrag
-        kommt durch Online-Annahme des Kunden zustande. Der Betrieb lässt Angebote zu über die Plattform vermittelten Aufträgen nicht
-        vor Ort annehmen.
+        (5) <strong>Anfragen und Angebote.</strong> Auf Anfragen von Kunden antwortet der Betrieb über die Nachrichtenfunktion und
+        erstellt Angebote über die Plattform; der Vertrag kommt durch Online-Annahme und Zahlung des Kunden zustande. Der Betrieb
+        lässt Angebote zu über die Plattform angefragten oder vermittelten Aufträgen nicht außerhalb der Plattform annehmen.
       </p>
 
       <h2>§ 3 Registrierung, Prüfung und Freischaltung</h2>
@@ -220,9 +220,11 @@ export default function Page() {
         § 19 UStG“ an. Die Anfahrt ist im Festpreis enthalten.
       </p>
       <p>
-        (3) Der Betrieb wickelt über die Plattform vermittelte Aufträge nicht an der Plattform vorbei ab. In öffentlichen
-        Profilangaben sind Telefonnummern, E-Mail-Adressen, Links und Hinweise auf Kontakt außerhalb der Plattform nicht erlaubt;
-        Kontaktdaten erhalten Kunde und Betrieb nach der Buchung.
+        (3) Der Betrieb wickelt über die Plattform angefragte oder vermittelte Aufträge nicht an der Plattform vorbei ab. Die
+        Kommunikation mit Kunden läuft über die Nachrichtenfunktion. In Profilangaben, Nachrichten und Angeboten sind
+        Telefonnummern, E-Mail-Adressen, Links und Hinweise auf Kontakt außerhalb der Plattform nicht erlaubt; in Nachrichten
+        werden sie automatisch ausgeblendet. Telefonnummer und E-Mail-Adresse des Kunden geben wir nicht weiter; Name und
+        Einsatzadresse erhält der Betrieb mit der verbindlichen Buchung.
       </p>
       <p>
         (4) Soweit wir als Plattformbetreiber zu Meldungen an Steuerbehörden verpflichtet sind (Richtlinie (EU) 2021/514, „DAC7“),

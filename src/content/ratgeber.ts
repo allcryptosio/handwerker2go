@@ -74,7 +74,7 @@ export const articles: Article[] = [
       {
         h2: "Was uns wichtig ist",
         list: [
-          "Klarheit beim Preis: Viele Leistungen haben einen Festpreis, den du vor der Buchung siehst. Bei größeren Projekten buchst du einen kostenlosen Besichtigungstermin und bekommst danach ein Angebot.",
+          "Klarheit beim Preis: Viele Leistungen haben einen Festpreis, den du vor der Buchung siehst. Bei größeren Projekten beschreibst du den Auftrag im Chat, schickst Fotos und bekommst ein Angebot.",
           "Geprüfte Betriebe: Jeder Betrieb reicht einen gewerblichen Nachweis ein, bevor wir ihn freischalten.",
           "Echte Bewertungen: Bewerten kann nur, wer über handwerker2go gebucht hat und dessen Auftrag abgeschlossen ist.",
           "Faire Reihenfolge: Wie wir Betriebe sortieren, erklären wir offen. Bezahlte Platzierungen gibt es nicht.",
@@ -373,7 +373,7 @@ export const articles: Article[] = [
         list: [
           "Festpreis: Der Preis steht vor der Buchung fest. Ideal für Standardaufgaben wie Lampe anschließen, Wasserhahn tauschen oder Möbelaufbau.",
           "Stundensatz: Abgerechnet wird nach Zeit, oft mit Anfahrtspauschale. Passt zu Aufgaben, deren Dauer schwer abzuschätzen ist.",
-          "Angebot nach Besichtigung: Der Betrieb sieht sich die Lage an und schickt dann ein Angebot. Üblich bei größeren Arbeiten wie Entrümpelung, Malerarbeiten oder Badsanierung.",
+          "Angebot per Chat: Du beschreibst den Auftrag und schickst Fotos, der Betrieb schickt dir ein Angebot. Mit der Bezahlung steht der Auftrag. Üblich bei größeren Arbeiten wie Entrümpelung, Malerarbeiten oder Badsanierung.",
         ],
       },
       {
@@ -416,7 +416,7 @@ export const articles: Article[] = [
         h2: "So geht es mit handwerker2go",
         paragraphs: [
           "handwerker2go ist eine Buchungsplattform für Hamburg, die genau diesen Ablauf einfacher macht. Du wählst eine Leistung, zum Beispiel „Lampe anschließen“ oder „Wasserhahn tauschen“, und gibst deine Postleitzahl und deinen Wunschtermin ein. Angezeigt werden nur Betriebe, die zu diesem Zeitpunkt wirklich Zeit haben und deren Einsatzgebiet deine Adresse abdeckt.",
-          "Bei vielen Leistungen siehst du vorab einen Festpreis und bezahlst direkt online bei der Buchung. Für größere Arbeiten ohne Festpreis buchst du einen kostenlosen Besichtigungstermin und bekommst danach ein Angebot. Alle Betriebe werden vor der Freischaltung geprüft, bewerten können nur Kunden, die über die Plattform gebucht haben, und bis 24 Stunden vor dem Termin kannst du kostenlos stornieren.",
+          "Bei vielen Leistungen siehst du vorab einen Festpreis und bezahlst direkt online bei der Buchung. Für größere Arbeiten ohne Festpreis schickst du dem Betrieb eine Anfrage mit Fotos und bekommst ein Angebot im Chat. Alle Betriebe werden vor der Freischaltung geprüft, bewerten können nur Kunden, die über die Plattform gebucht haben, und bis 24 Stunden vor dem Termin kannst du kostenlos stornieren.",
         ],
       },
       {

@@ -117,6 +117,22 @@ await tx(async () => {
   const oldAudit = await db.query(`delete from audit_logs where created_at < now() - interval '9 years'`);
   rlog(`Protokolleinträge gelöscht: ${oldAudit.rowCount}`);
 
+  // Chats: 3 Jahre nach der letzten Nachricht mit Fotos löschen (nicht bei Buchungen mit Sperrvermerk)
+  const oldChats = (await db.query(
+    `select c.id from conversations c where c.last_message_at < now() - interval '3 years'
+       and not exists (select 1 from bookings b where b.customer_id = c.customer_id and b.provider_id = c.provider_id and b.legal_hold)`,
+  )).rows;
+  for (const c of oldChats) {
+    if (dryRetention) continue;
+    const files = (await db.query("select storage_key from message_attachments where conversation_id = $1", [c.id])).rows;
+    for (const f of files) {
+      const full = path.resolve(storageDir, f.storage_key);
+      if (full.startsWith(path.resolve(storageDir) + path.sep)) await unlink(full).catch(() => {});
+    }
+    await db.query("delete from conversations where id = $1", [c.id]);
+  }
+  rlog(`Chats gelöscht: ${oldChats.length}`);
+
   // E-Mail-Ausgang: Inhalte versendeter Mails 3 Jahre ab Ende des Versandjahres
   const mails = await db.query(`delete from email_outbox where date_trunc('year', created_at) + interval '4 years' < now()`);
   rlog(`E-Mails aus dem Ausgang gelöscht: ${mails.rowCount}`);
@@ -174,11 +190,11 @@ await tx(async () => {
 const known = new Set(
   (await db.query(
     `select storage_key k from provider_documents union all select storage_key from booking_photos
-     union all select logo_key from provider_profiles where logo_key is not null`,
+     union all select storage_key from message_attachments union all select logo_key from provider_profiles where logo_key is not null`,
   )).rows.map((r) => r.k as string),
 );
 let orphans = 0;
-for (const dir of ["nachweise", "logos", "auftragsfotos"]) {
+for (const dir of ["nachweise", "logos", "auftragsfotos", "chatfotos"]) {
   const root = path.join(storageDir, dir);
   const months = await readdir(root).catch(() => [] as string[]);
   for (const m of months) {

@@ -12,6 +12,7 @@ import { isValidDate, isValidTime } from "@/lib/booking/time";
 import { EARLY_START_CONSENT_TEXT, EARLY_START_TEXT_VERSION, needsEarlyStartConsent } from "@/lib/legal/early-start";
 import { REVIEW_OPTIN_TEXT, REVIEW_OPTIN_VERSION } from "@/lib/legal/review-optin";
 import { detectImageType, storage } from "@/lib/storage";
+import { maskContactData } from "@/lib/chat/mask";
 import { getStripe } from "@/lib/stripe/client";
 import { applicationFeeCents, commissionBpsAt } from "@/lib/stripe/commission";
 import { createBookingCheckout } from "@/lib/stripe/payments";
@@ -30,7 +31,6 @@ const schema = z.object({
   postal_code: z.string().trim().regex(/^\d{5}$/, "Bitte eine fünfstellige PLZ eingeben"),
   city: z.string().trim().min(2, "Bitte den Ort angeben").max(80),
   contact_name: z.string().trim().min(2, "Bitte deinen Namen angeben").max(100),
-  contact_phone: z.string().trim().regex(/^[+0-9 ()/-]{6,30}$/, "Bitte eine gültige Telefonnummer angeben"),
   notes: z.string().trim().max(2000).optional(),
   terms: z.literal("on", { message: "Bitte akzeptiere die AGB" }),
 });
@@ -70,6 +70,7 @@ export async function createBooking(_: BookingFormState, form: FormData): Promis
   // Verfügbarkeit auf dem Server erneut prüfen (Adresse kann von der Suche abweichen)
   const { hits } = await searchAvailability({ templateId: tpl.templateId, place, date: d.datum, time: d.zeit }, d.providerId);
   const hit = hits[0];
+  if (hit && hit.priceType !== "fixed") return { error: "Für diese Leistung schreibst du dem Betrieb eine Anfrage und bekommst ein Angebot im Chat." };
   if (!hit) return { error: "Dieser Termin ist leider nicht mehr frei. Bitte wähle eine andere Uhrzeit oder einen anderen Betrieb." };
 
   const start = new Date(hit.start);
@@ -102,7 +103,7 @@ export async function createBooking(_: BookingFormState, form: FormData): Promis
           u.id, d.providerId, tpl.templateId, tpl.name, status, start, end,
           new Date(start.getTime() - hit.travelMin * 60_000), new Date(end.getTime() + hit.bufferMin * 60_000), hit.travelMin,
           d.street, d.postal_code, d.city, place.lon, place.lat, hit.distanceKm,
-          d.contact_name, d.contact_phone, u.email, d.notes || null,
+          d.contact_name, null, u.email, d.notes ? maskContactData(d.notes).text : null,
           hit.priceType, fixed ? hit.priceCents : null, bps, fee,
           consentNeeded ? now : null, legal.termsVersion,
           fixed ? new Date(now.getTime() + 35 * 60_000) : null,
@@ -125,7 +126,6 @@ export async function createBooking(_: BookingFormState, form: FormData): Promis
           [u.id, b.id, REVIEW_OPTIN_VERSION, REVIEW_OPTIN_TEXT, legal.termsVersion],
         );
       }
-      await db.query(`insert into customer_profiles (user_id, phone, accepted_terms_at) values ($1, $2, now()) on conflict (user_id) do update set phone = excluded.phone`, [u.id, d.contact_phone]);
       await audit(db, { actorId: u.id, actorRole: "customer", action: "booking.create", entity: "bookings", entityId: b.id, after: { status, provider: d.providerId, start } });
       return b;
     });

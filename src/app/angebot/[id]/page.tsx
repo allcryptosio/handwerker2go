@@ -22,8 +22,10 @@ async function Offer({ params, searchParams }: PageProps<"/angebot/[id]">) {
   const u = await currentUser();
   if (!u) redirect(`/anmelden?weiter=${encodeURIComponent(`/angebot/${id}`)}`);
   const o = await withDb({ userId: u.id, role: u.role }, async (db) => (await db.query(
-    `select o.*, p.company_name, p.anfahrtskosten_cents, b.service_name, b.number booking_number, b.id booking_id
-       from offers o join provider_profiles p on p.id = o.provider_id join bookings b on b.id = o.inspection_booking_id where o.id = $1`,
+    `select o.*, p.company_name, p.street p_street, p.postal_code p_postal, p.city p_city, p.anfahrtskosten_cents, coalesce(o.service_name, b.service_name) service_name,
+            b.number booking_number, b.id booking_id, c.postal_code c_postal, c.city c_city, cu.name customer_name
+       from offers o join provider_profiles p on p.id = o.provider_id left join bookings b on b.id = o.inspection_booking_id
+       left join conversations c on c.id = o.conversation_id join "user" cu on cu.id = o.customer_id where o.id = $1`,
     [id],
   )).rows[0]);
   if (!o) notFound();
@@ -33,9 +35,12 @@ async function Offer({ params, searchParams }: PageProps<"/angebot/[id]">) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <div className="text-[13px] font-semibold text-muted">Angebot {o.number} zur Besichtigung {o.booking_number}</div>
+        <div className="text-[13px] font-semibold text-muted">Angebot {o.number}{o.booking_number ? ` zur Besichtigung ${o.booking_number}` : ""}</div>
         <h1 className="text-[clamp(28px,3.4vw,40px)] font-extrabold tracking-[-0.03em] text-brand-dark">{o.service_name}</h1>
-        <p className="text-[15px] text-ink-soft">von {o.company_name}</p>
+        <p className="text-[15px] text-ink-soft">von {o.company_name}, {o.p_street}, {o.p_postal} {o.p_city}</p>
+        {o.conversation_id && (
+          <Link href={isCustomer ? `/nachrichten/${o.conversation_id}` : `/dashboard/nachrichten/${o.conversation_id}`} className="text-[14px] font-semibold text-brand underline">Zurück zum Chat</Link>
+        )}
       </div>
       {sp.abgebrochen && <p className="rounded-card border border-line bg-soft p-4">Du hast die Bezahlung abgebrochen. Das Angebot ist noch nicht angenommen.</p>}
       <section className="flex flex-col gap-3 rounded-panel border border-line p-6">
@@ -55,7 +60,8 @@ async function Offer({ params, searchParams }: PageProps<"/angebot/[id]">) {
         </dl>
       </section>
       {open && isCustomer ? (
-        <AcceptOfferForm offerId={o.id} needsConsent={needsEarlyStartConsent(new Date(), new Date(o.planned_start))} cancellationText={cancellationNotice("fixed", o.price_cents, o.anfahrtskosten_cents)} />
+        <AcceptOfferForm offerId={o.id} needsConsent={needsEarlyStartConsent(new Date(), new Date(o.planned_start))} cancellationText={cancellationNotice("fixed", o.price_cents, o.anfahrtskosten_cents)}
+          address={o.inspection_booking_id ? undefined : { postal_code: o.c_postal ?? "", city: o.c_city ?? "", contact_name: o.customer_name ?? "" }} />
       ) : (
         <p className="rounded-panel border border-line bg-soft p-5 text-[15px]">
           {o.status === "accepted" ? <>Dieses Angebot ist angenommen. <Link className="underline" href={`/buchung/${o.accepted_booking_id}`}>Zur Buchung</Link></> : "Dieses Angebot kann nicht mehr angenommen werden."}
