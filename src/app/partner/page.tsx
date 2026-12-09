@@ -5,6 +5,7 @@ import { ArticleCard } from "@/components/ratgeber/article-card";
 import { Container } from "@/components/ui/container";
 import { partnerArticles } from "@/content/partner-ratgeber";
 import { Icon } from "@/components/ui/icon";
+import { ReferralBand } from "@/components/home/referral-highlight";
 import {
   formatCents,
   formatPercent,
@@ -254,6 +255,15 @@ export default function PartnerLandingPage() {
               </details>
             ))}
           </div>
+        </Container>
+      </section>
+
+      <section aria-label="Empfehlungsprogramm">
+        <Container className="pb-20">
+          <ReferralBand
+            title="Kennst du andere gute Betriebe? Verdien mit."
+            text="Empfiehl Kollegen aus deinem Netzwerk über deinen persönlichen Link. Für jeden bezahlten Auftrag bekommst du zwölf Monate lang einen Anteil an unserer Provision, ohne eigene Kosten."
+          />
         </Container>
       </section>
 

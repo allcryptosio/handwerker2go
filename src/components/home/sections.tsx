@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReferralCard } from "@/components/home/referral-highlight";
 import { popularProjects } from "@/lib/catalog";
 import { photoSrc } from "@/lib/photos";
 import { Container } from "@/components/ui/container";
@@ -143,19 +144,36 @@ export function HowItWorks() {
 /** Dezenter Hinweis für Betriebe. Preise und Konditionen stehen nur im Partner-Bereich (/partner). */
 export function ProviderCta() {
   return (
-    <section aria-labelledby="betriebe-titel" className="border-t border-line bg-soft">
-      <Container className="flex flex-wrap items-center justify-between gap-4 py-8 sm:gap-6 sm:py-12">
-        <div className="flex max-w-[640px] flex-col gap-2">
-          <h2 id="betriebe-titel" className="text-[clamp(22px,2.4vw,28px)] font-extrabold tracking-[-0.02em] text-brand-dark">
-            Du führst einen Handwerksbetrieb?
-          </h2>
-          <p className="text-[16px] leading-relaxed text-ink-soft">
-            Werde Partner von handwerker2go und bekomm Aufträge aus deiner Nachbarschaft, direkt in deinen Kalender.
-          </p>
+    <section aria-label="Für Betriebe und Empfehlungspartner" className="border-t border-line bg-soft">
+      <Container className="grid gap-5 py-14 sm:py-20 lg:grid-cols-2">
+        <div className="flex h-full flex-col justify-between gap-8 rounded-panel border border-line bg-white p-7 sm:p-9">
+          <div className="flex flex-col gap-3">
+            <span className="self-start rounded-full bg-mint px-3 py-1 text-[12px] font-bold uppercase tracking-[0.06em] text-brand-dark">Für Betriebe</span>
+            <h2 id="betriebe-titel" className="text-[clamp(24px,2.6vw,32px)] font-extrabold leading-tight tracking-[-0.02em] text-brand-dark">
+              Du führst einen Handwerksbetrieb?
+            </h2>
+            <p className="max-w-[520px] text-[16px] leading-relaxed text-ink-soft">
+              Werde Partner von handwerker2go und bekomm Aufträge aus deiner Nachbarschaft, direkt in deinen Kalender. Bezahlt wird vorab
+              online.
+            </p>
+          </div>
+          <ul className="flex flex-col gap-3 border-y border-line py-5 text-[15px]">
+            {["Kunden buchen direkt in deine freien Termine", "Geld sicher vorab über Stripe", "Provision nur bei abgeschlossenen Aufträgen"].map((t) => (
+              <li key={t} className="flex items-center gap-3">
+                <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-mint text-[11px] font-black text-brand">✓</span>
+                {t}
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/partner" className="rounded-full bg-brand px-6 py-3 font-bold text-white transition-colors hover:bg-brand-dark">Mehr für Betriebe</Link>
+            <Link href="/partner/registrieren" className="rounded-full px-4 py-3 font-semibold text-brand-dark hover:underline">Direkt registrieren</Link>
+          </div>
         </div>
-        <Link href="/partner" className="rounded-full border-[1.5px] border-brand-dark px-6 py-3 font-bold text-brand-dark transition-colors hover:bg-brand-dark hover:text-white">
-          Mehr für Betriebe
-        </Link>
+        <ReferralCard
+          title="Du kennst gute Handwerksbetriebe?"
+          text="Empfiehl sie über deinen persönlichen Link und verdiene an jedem bezahlten Auftrag mit, zwölf Monate lang."
+        />
       </Container>
     </section>
   );
