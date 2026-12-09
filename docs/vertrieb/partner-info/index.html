@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, sans-serif; color: #1a1e1d; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; display: flex; flex-direction: column; overflow: hidden; }
+.top { background: #0b2e1f; color: #fff; padding: 9mm 14mm 7mm; }
+.logo { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 21px; letter-spacing: -0.04em; }
+.logo img { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 0 0 2px rgba(255,255,255,.8); }
+.go { background: #fff; color: #0b2e1f; border-radius: 6px; padding: 0 6px; margin-left: 2px; font-size: 18px; }
+.tag { margin-left: 8px; font-size: 13px; font-weight: 600; color: #b9d3c4; letter-spacing: 0; }
+.pill { display: inline-block; margin-top: 6mm; background: rgba(255,255,255,.1); color: #8fd3ad; font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; }
+h1 { margin: 3mm 0 0; font-size: 34px; line-height: 1.04; letter-spacing: -0.035em; font-weight: 800; }
+.lead { margin: 3mm 0 0; font-size: 13px; line-height: 1.55; color: #cfe3d7; max-width: 150mm; }
+.body { padding: 6.5mm 14mm 0; flex: 1; display: flex; flex-direction: column; gap: 4mm; }
+h2 { margin: 0 0 2.5mm; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: #0b2e1f; }
+.benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 6mm; }
+.b { display: flex; gap: 9px; }
+.check { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #12704f; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; margin-top: 1px; }
+.b strong { display: block; font-size: 12.5px; margin-bottom: 1px; }
+.b span { font-size: 11px; line-height: 1.4; color: #3f4442; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+.s { background: #f5f7f6; border-radius: 10px; padding: 3mm 3.5mm; }
+.n { width: 20px; height: 20px; border-radius: 50%; background: #0b2e1f; color: #fff; font-weight: 800; font-size: 10.5px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5mm; }
+.s strong { display: block; font-size: 12px; margin-bottom: 1mm; }
+.s span { font-size: 10.5px; line-height: 1.45; color: #3f4442; }
+.prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.p { border: 1.5px solid #e3e6e4; border-radius: 12px; padding: 3.2mm 4mm; }
+.p.hl { border-color: #12704f; background: #eaf5ee; }
+.p .k { font-size: 11px; font-weight: 700; color: #565958; text-transform: uppercase; letter-spacing: .05em; }
+.p .when { font-size: 10.5px; color: #565958; margin-top: 1mm; }
+.p .big { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; margin-top: 1.5mm; }
+.p .unit { font-size: 10.5px; color: #565958; }
+.p .row { display: flex; justify-content: space-between; border-top: 1px solid #c9d3cd; margin-top: 2mm; padding-top: 1.5mm; font-size: 11.5px; }
+.p .row b { font-size: 13px; }
+.p .big s { font-size: 14px; font-weight: 700; color: #8a8f8c; margin-right: 1.5mm; letter-spacing: 0; }
+.p.dark { background: #0b2e1f; border-color: #0b2e1f; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+.p.dark .tag { display: inline-block; background: rgba(255,255,255,.12); color: #9fe0bb; font-size: 10px; font-weight: 700; border-radius: 99px; padding: .8mm 2.5mm; }
+.p.dark .t { font-size: 15px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; margin-top: 2mm; }
+.p.dark .d { font-size: 10.5px; color: #cfe3d7; line-height: 1.4; border-top: 1px solid rgba(255,255,255,.18); margin-top: 2mm; padding-top: 1.5mm; }
+.note { font-size: 9.5px; color: #565958; line-height: 1.45; margin-top: 2mm; }
+.req { font-size: 11.5px; line-height: 1.5; color: #3f4442; }
+.foot { margin-top: auto; background: #eaf5ee; padding: 5mm 14mm; display: grid; grid-template-columns: 25mm 1fr 62mm; gap: 7mm; align-items: center; }
+.foot img { width: 25mm; height: 25mm; background: #fff; border-radius: 8px; padding: 1.5mm; }
+.cta { font-size: 17px; font-weight: 800; color: #0b2e1f; letter-spacing: -0.02em; }
+.cta small { display: block; font-size: 11.5px; font-weight: 500; color: #3f4442; margin-top: 1.5mm; line-height: 1.5; letter-spacing: 0; }
+.url { font-weight: 700; color: #12704f; }
+.contact { font-size: 11px; line-height: 1.6; color: #3f4442; }
+.contact .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #565958; }
+.line { border-bottom: 1px solid #9fb3a8; height: 5.5mm; }
+</style></head>
+<body><div class="page">
+  <div class="top">
+    <div class="logo"><img src="icon.png" alt="">handwerker<span class="go">2go</span><span class="tag">für Betriebe</span></div>
+    <span class="pill">Für Handwerksbetriebe in Hamburg</span>
+    <h1>Mehr Aufträge. Weniger Telefonieren.</h1>
+    <p class="lead">Kunden aus deiner Nachbarschaft sehen deine freien Termine, buchen dich direkt und zahlen vorab online. Du kümmerst dich um dein Handwerk.</p>
+  </div>
+  <div class="body">
+    <section>
+      <h2>Was du davon hast</h2>
+      <div class="benefits">
+        <div class="b"><div class="check">✓</div><div><strong>Aufträge direkt in den Kalender</strong><span>Kunden buchen nur deine wirklich freien Zeiten. Kein Telefon-Pingpong, keine Angebote für Kleinkram.</span></div></div>
+        <div class="b"><div class="check">✓</div><div><strong>Geld vorab, keine offenen Rechnungen</strong><span>Der Kunde zahlt bei der Buchung. Stripe zahlt dir das Geld direkt auf dein Bankkonto aus.</span></div></div>
+        <div class="b"><div class="check">✓</div><div><strong>Du bestimmst</strong><span>Leistungen, Festpreise, Arbeitszeiten, Urlaub und Einsatzgebiet legst du selbst fest.</span></div></div>
+        <div class="b"><div class="check">✓</div><div><strong>Keine Leads kaufen</strong><span>Du zahlst nicht für Anfragen, sondern nur Provision auf Aufträge, die gebucht und bezahlt sind.</span></div></div>
+        <div class="b"><div class="check">✓</div><div><strong>Echte Bewertungen</strong><span>Bewerten kann nur, wer bei dir gebucht hat. Gute Arbeit bringt dich in der Suche nach oben.</span></div></div>
+        <div class="b"><div class="check">✓</div><div><strong>Faire Reihenfolge</strong><span>Entfernung, freie Termine, Bewertungen und Zuverlässigkeit zählen. Bezahlte Plätze gibt es nicht.</span></div></div>
+      </div>
+    </section>
+    <section>
+      <h2>In vier Schritten startklar</h2>
+      <div class="steps">
+        <div class="s"><div class="n">1</div><strong>Registrieren</strong><span>Firmendaten und Nachweise hochladen, etwa 10 Minuten.</span></div>
+        <div class="s"><div class="n">2</div><strong>Prüfung</strong><span>Wir prüfen Gewerbe, Versicherung und wo nötig die Handwerksrolle.</span></div>
+        <div class="s"><div class="n">3</div><strong>Auszahlung</strong><span>Bankkonto bei Stripe verbinden. Stripe prüft Identität und Konto.</span></div>
+        <div class="s"><div class="n">4</div><strong>Aufträge</strong><span>Preise und Zeiten eintragen. Ab dann buchen Kunden dich direkt.</span></div>
+      </div>
+    </section>
+    <section>
+      <h2>Konditionen</h2>
+      <div class="prices">
+        <div class="p hl"><div class="k">Einführung</div><div class="when">Monat 1 bis 3 ab Freischaltung</div><div class="big">0,00 €</div><div class="unit">Grundgebühr</div><div class="row"><span>Provision</span><b>10 %</b></div></div>
+        <div class="p"><div class="k">Monatlich</div><div class="when">ab Monat 4</div><div class="big"><s>29,99 €</s>0,00 €</div><div class="unit">pro Monat bis 31.12.2027</div><div class="row"><span>Provision</span><b>15 %</b></div></div>
+        <div class="p dark"><div><div class="tag">Startaktion</div><div class="t">Kein Monatsbeitrag bis 31.12.2027</div></div><div class="d">Keine Mitgliedschaft nötig. Du zahlst nur Provision auf Aufträge.</div></div>
+      </div>
+      <p class="note">Alle Preise netto. Provision nur auf gebuchte und bezahlte Aufträge, automatisch bei der Zahlung einbehalten. Nichts wird automatisch kostenpflichtig. Es gelten die AGB für Betriebe (handwerker2go.com/agb-betriebe).</p>
+    </section>
+    <section>
+      <h2>Was du brauchst</h2>
+      <p class="req">Gewerbeanmeldung und Nachweis der Betriebshaftpflicht. Für Elektro, Sanitär und Maler zusätzlich die Eintragung in die Handwerksrolle. Eine USt-IdNr. ist nicht nötig, auch Kleinunternehmer können mitmachen.</p>
+    </section>
+  </div>
+  <div class="foot">
+    <img src="qr-partner.svg" alt="QR-Code zur Partnerseite">
+    <div class="cta">Jetzt Partner werden<small>QR-Code scannen oder <span class="url">handwerker2go.com/partner</span> öffnen. Die Registrierung dauert etwa 10 Minuten.</small></div>
+    <div class="contact"><div class="lbl">Dein Ansprechpartner</div><div class="line"></div><div class="line"></div><div style="margin-top:2mm">Telefon +49 177 8879538<br>info@handwerker2go.com</div></div>
+  </div>
+</div></body></html>
