@@ -5,7 +5,7 @@ import { asSystem } from "@/lib/db";
 
 type Row = {
   id: string; company_name: string; logo_key: string | null; area: string | null; radius_km: string | null; cats: string[] | null;
-  services: { slug: string; name: string; type: string }[] | null; rating: string | null; reviews: string; jobs: string;
+  services: { slug: string; name: string; type: string }[] | null; verified: boolean; rating: string | null; reviews: string; jobs: string;
 };
 
 /** Gelistete Betriebe einer Kategorie, 5 Minuten zwischengespeichert (Seite bleibt statisch) */
@@ -23,7 +23,9 @@ async function loadProviders(categorySlug: string): Promise<Row[]> {
                 where ps.provider_id = p.id and ps.active and t.category_id = c.id) services,
               (select round(avg(rating)::numeric, 1) from reviews r where r.provider_id = p.id and r.visible) rating,
               (select count(*) from reviews r where r.provider_id = p.id and r.visible) reviews,
-              (select count(*) from bookings b where b.provider_id = p.id and b.status = 'completed') jobs
+              (select count(*) from bookings b where b.provider_id = p.id and b.status = 'completed') jobs,
+              (exists (select 1 from provider_documents d where d.provider_id = p.id and d.kind = 'gewerbeanmeldung')
+                and exists (select 1 from provider_documents d where d.provider_id = p.id and d.kind = 'versicherung')) verified
          from service_categories c
          join provider_categories pc on pc.category_id = c.id
          join provider_profiles p on p.id = pc.provider_id
@@ -83,9 +85,11 @@ export async function CategoryProviders({ categorySlug, cityName, citySlug }: { 
                     ) : (
                       <span className="rounded-full bg-mint px-2.5 py-0.5 font-bold text-brand-dark">Neu</span>
                     )}
-                    <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-0.5 font-semibold text-ink-soft">
-                      <Icon name="schild" size={14} strokeWidth={2} className="text-brand" /> Geprüft
-                    </span>
+                    {p.verified && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-0.5 font-semibold text-ink-soft">
+                        <Icon name="schild" size={14} strokeWidth={2} className="text-brand" /> Nachweise geprüft
+                      </span>
+                    )}
                     {p.area && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-0.5 font-semibold text-ink-soft">
                         <Icon name="standort" size={14} strokeWidth={2} className="text-brand" /> {p.area}{p.radius_km ? `, ${Number(p.radius_km)} km` : ""}
