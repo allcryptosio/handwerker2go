@@ -1,6 +1,6 @@
 import type { IconName } from "@/lib/catalog";
 
-const paths: Record<IconName | "suche" | "schild" | "karte" | "stern" | "pfeil" | "menue" | "schliessen" | "standort", React.ReactNode> = {
+const paths: Record<IconName | "suche" | "schild" | "karte" | "stern" | "pfeil" | "menue" | "schliessen" | "standort" | "angebot" | "preis" | "chevron", React.ReactNode> = {
   montage: <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z" />,
   wand: (<><rect x="3" y="5" width="18" height="11" rx="1.5" /><path d="M9 20h6M12 16v4" /></>),
   elektro: <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />,
@@ -17,6 +17,9 @@ const paths: Record<IconName | "suche" | "schild" | "karte" | "stern" | "pfeil" 
   pfeil: <path d="M5 12h14M13 6l6 6-6 6" />,
   menue: <path d="M4 7h16M4 12h16M4 17h16" />,
   schliessen: <path d="M6 6l12 12M18 6L6 18" />,
+  angebot: (<><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h7M9 17h5" /></>),
+  preis: (<><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.5" /></>),
+  chevron: <path d="M9 6l6 6-6 6" />,
   standort: (<><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></>),
 };
 

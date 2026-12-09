@@ -8,6 +8,9 @@ import { absoluteUrl, site } from "@/lib/site";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
 import { PhotoSlot } from "@/components/ui/photo-slot";
+import { Suspense } from "react";
+import { ServiceTiles } from "@/components/category/service-tiles";
+import { CategoryProviders } from "@/components/category/category-providers";
 
 /** Unbekannte Städte oder Kategorien sollen eine echte 404 liefern, nicht 200 mit Fallback. */
 export const ensureStatic = "navigation";
@@ -84,36 +87,15 @@ export default async function CategoryCityPage({ params }: PageProps<"/[stadt]/[
 
       <Container className="py-16">
         <h2 className="text-[28px] font-extrabold tracking-[-0.02em] text-brand-dark">Leistungen</h2>
-        <ul className="mt-6 divide-y divide-line border-y border-line">
-          {category.services.map((s) => (
-            <li key={s.slug} id={s.slug} className="flex scroll-mt-6 flex-wrap items-center justify-between gap-4 py-5">
-              <div>
-                <div className="text-lg font-semibold">{s.name}</div>
-                <div className="mt-1 text-sm text-muted">
-                  {s.mode === "festpreis"
-                    ? `Festpreis, Dauer etwa ${Math.round((s.durationMin ?? 60) / 30) / 2} Std.`
-                    : "Individuelles Angebot nach Beschreibung und Fotos"}
-                </div>
-              </div>
-              <span className="rounded-full bg-soft px-4 py-2 text-sm font-semibold">
-                {s.mode === "festpreis" ? "Preis legt der Betrieb fest" : "Angebot anfragen"}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <p className="mt-2 text-[15px] text-ink-soft">Wähle eine Leistung und finde freie Termine geprüfter Betriebe.</p>
+        <div className="mt-6">
+          <ServiceTiles services={category.services} icon={category.icon} />
+        </div>
 
-        <div className="mt-14 rounded-panel bg-soft p-7 sm:p-10">
-          <h2 className="text-2xl font-extrabold tracking-[-0.02em]">Betriebe in {city.name}</h2>
-          <p className="mt-3 max-w-[680px] text-[15px] leading-relaxed text-ink-soft">
-            Wir schalten gerade die ersten geprüften Betriebe in {city.name} frei. Sobald Betriebe verfügbar sind, siehst du
-            hier ihre Preise, freien Termine und Bewertungen aus echten Buchungen.
-          </p>
-          <p className="mt-2 text-[14px] text-muted">
-            <Link href="/ranking" className="underline hover:text-brand">So sortieren wir die Suchergebnisse</Link>
-          </p>
-          <Link href="/partner" className="mt-5 inline-block rounded-full bg-brand px-6 py-3.5 font-bold text-white hover:bg-brand-dark">
-            Du bist Handwerker in {city.name}? Jetzt anmelden
-          </Link>
+        <div className="mt-16">
+          <Suspense fallback={<div className="h-48 animate-pulse rounded-panel bg-soft" />}>
+            <CategoryProviders categorySlug={category.slug} cityName={city.name} citySlug={city.slug} />
+          </Suspense>
         </div>
 
         {category.faq.length > 0 && (
