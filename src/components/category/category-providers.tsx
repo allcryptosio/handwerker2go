@@ -83,10 +83,10 @@ export async function CategoryProviders({ categorySlug, cityName, citySlug }: { 
                 </div>
               </div>
               <Badges p={p} className="-mt-1 flex sm:hidden" />
-              <ul className="flex flex-wrap gap-2">
+              <ul className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
                 {services.map((s) => (
-                  <li key={s.slug}>
-                    <Link href={`/termin?leistung=${s.slug}`} className="inline-flex items-center rounded-full border border-line-strong px-2.5 py-1.5 text-[12.5px] font-semibold text-ink hover:border-brand hover:text-brand sm:px-3 sm:text-[13px]">
+                  <li key={s.slug} className="shrink-0">
+                    <Link href={`/termin?leistung=${s.slug}`} className="inline-flex items-center whitespace-nowrap rounded-full border border-line-strong px-2.5 py-1.5 text-[12.5px] font-semibold text-ink hover:border-brand hover:text-brand sm:px-3 sm:text-[13px]">
                       {s.name}
                     </Link>
                   </li>
@@ -124,7 +124,7 @@ function Badges({ p, className }: { p: Row; className: string }) {
       )}
       {p.area && (
         <span className="inline-flex items-center gap-1 rounded-full bg-soft px-2.5 py-0.5 font-semibold text-ink-soft">
-          <Icon name="standort" size={14} strokeWidth={2} className="text-brand" /> {p.area}{p.radius_km ? `, ${Number(p.radius_km)} km` : ""}
+          <Icon name="standort" size={14} strokeWidth={2} className="text-brand" /> {p.area}{p.radius_km ? <span className="hidden sm:inline">, {Number(p.radius_km)} km</span> : null}
         </span>
       )}
     </p>
