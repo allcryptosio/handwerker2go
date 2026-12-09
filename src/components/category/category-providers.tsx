@@ -63,12 +63,12 @@ export async function CategoryProviders({ categorySlug, cityName, citySlug }: { 
         <h2 id="betriebe-titel" className="text-[28px] font-extrabold tracking-[-0.02em] text-brand-dark">Betriebe in {cityName}</h2>
         <Link href="/ranking" className="text-[14px] text-muted underline hover:text-brand">So sortieren wir</Link>
       </div>
-      <ul className="grid gap-5 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {rows.map((p) => {
           const initials = p.company_name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
           const services = p.services ?? [];
           return (
-            <li key={p.id} className="flex flex-col gap-4 rounded-panel border border-line bg-white p-5 shadow-[0_1px_2px_rgba(11,46,31,0.04)] sm:gap-5 sm:p-6">
+            <li key={p.id} className="flex min-w-0 flex-col gap-4 overflow-hidden rounded-panel border border-line bg-white p-5 shadow-[0_1px_2px_rgba(11,46,31,0.04)] sm:gap-5 sm:p-6">
               <div className="flex items-center gap-3.5 sm:items-start sm:gap-4">
                 {p.logo_key ? (
                   // eslint-disable-next-line @next/next/no-img-element
