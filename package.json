@@ -17,6 +17,7 @@
     "maintenance": "node --conditions=react-server --import tsx --env-file=.env.local scripts/maintenance.mts"
   },
   "dependencies": {
+    "altcha-lib": "^1.4.1",
     "better-auth": "^1.7.25",
     "exceljs": "4.4.0",
     "next": "16.4.6",

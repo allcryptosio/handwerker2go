@@ -48,6 +48,14 @@ export default function Page() {
         Angriffen und die Fehleranalyse. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist ein
         sicherer und stabiler Betrieb der Website. Unsere Server-Protokolle werden nach 14 Tagen automatisch gelöscht.
       </p>
+      <p>
+        <strong>Schutz vor Bots:</strong> Unsere Formulare für Anmeldung, Registrierung, Passwort-Reset, Empfehlungsprogramm und
+        Meldungen von Inhalten schützen wir mit einer kleinen Rechenaufgabe, die dein Browser unsichtbar im Hintergrund löst
+        (Verfahren „ALTCHA“, auf unserem eigenen Server). Dabei werden keine Cookies gesetzt, keine Skripte anderer Anbieter
+        geladen und keine Daten an Dritte übermittelt. Gespeichert wird nur, dass eine Lösung schon verwendet wurde, und zwar bis
+        die Aufgabe nach 30 Minuten abläuft. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist
+        der Schutz vor automatisierten Massen-Registrierungen und Angriffen auf Konten.
+      </p>
 
       <h2>4. Hosting</h2>
       <p>
@@ -107,6 +115,16 @@ export default function Page() {
         E-Mail, mit der du deine Adresse bestätigst. Zweck ist die Bereitstellung des Kontos und die Abwicklung deiner Buchungen;
         Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Die Kontodaten speichern wir, bis du dein Konto löschen lässt; danach
         gelten nur noch die Fristen aus Abschnitt 16.
+      </p>
+      <p>
+        <strong>Anmelden mit Google:</strong> Statt mit Passwort kannst du dich mit deinem Google-Konto anmelden. Dann leiten wir
+        dich zu Google weiter (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Google bestätigt uns deine
+        Identität und übermittelt Name, E-Mail-Adresse, ob die Adresse bestätigt ist, eine Google-Kennung und dein Profilbild.
+        Dein Google-Passwort erfahren wir nicht. Gibt es zu der E-Mail-Adresse noch kein Konto, legen wir ein Kundenkonto an;
+        gibt es eins, verknüpfen wir es. Für die Anmeldung bei Google selbst ist Google verantwortlich; es gilt die
+        Datenschutzerklärung von Google (policies.google.com/privacy). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, da du die
+        Anmeldung über Google selbst wählst. Die Verknüpfung speichern wir, bis du dein Konto löschen lässt. Zur möglichen
+        Übermittlung in die USA siehe Abschnitt 18.
       </p>
 
       <h2>8. Konto für Handwerksbetriebe</h2>
@@ -370,7 +388,7 @@ export default function Page() {
       <p>
         Personenbezogene Daten erhalten nur: der von dir gebuchte Betrieb (Abschnitt 9), Stripe (Abschnitt 10, teils als
         Auftragsverarbeiter, teils als eigener Verantwortlicher), unsere
-        Dienstleister Hostinger, Cloudflare und Google, die in unserem Auftrag handeln (Abschnitte 4, 5 und 12), sowie Behörden,
+        Dienstleister Hostinger, Cloudflare und Google, die in unserem Auftrag handeln (Abschnitte 4, 5 und 12), Google bei der Anmeldung mit Google (Abschnitt 7), sowie Behörden,
         wenn wir gesetzlich dazu verpflichtet sind (Abschnitt 15). Wir verkaufen keine Daten.
       </p>
 

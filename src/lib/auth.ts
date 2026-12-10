@@ -2,13 +2,16 @@ import "server-only";
 import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
-import { pool } from "@/lib/db";
+import { asSystem, audit, pool } from "@/lib/db";
 import { sendMail } from "@/lib/mail";
 
 export const auth = betterAuth({
   database: pool,
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.BETTER_AUTH_URL,
+  // E-Mail-Anmeldung, Registrierung und Passwort-Reset laufen nur über unsere Server-Aktionen (mit Bot-Schutz).
+  // Die direkten HTTP-Endpunkte sind deshalb gesperrt; Bestätigungs- und Reset-Links (GET) bleiben offen.
+  disabledPaths: ["/sign-up/email", "/sign-in/email", "/request-password-reset", "/forget-password", "/reset-password", "/send-verification-email", "/change-email", "/delete-user"],
   trustedOrigins: [process.env.BETTER_AUTH_URL ?? "", "http://127.0.0.1:3012", "http://localhost:3012"].filter(Boolean),
   emailAndPassword: {
     enabled: true,
@@ -63,6 +66,26 @@ export const auth = betterAuth({
       });
     },
   },
+  // Anmelden mit Google (nur aktiv, wenn Zugangsdaten hinterlegt sind)
+  socialProviders: googleEnabled()
+    ? { google: { clientId: process.env.GOOGLE_CLIENT_ID!, clientSecret: process.env.GOOGLE_CLIENT_SECRET!, prompt: "select_account" } }
+    : {},
+  // Bestehendes Konto mit gleicher, von Google bestätigter E-Mail-Adresse verknüpfen statt Fehler
+  account: { accountLinking: { enabled: true, trustedProviders: ["google"] } },
+  databaseHooks: {
+    user: {
+      create: {
+        // Neues Konto über Google: Kundenprofil mit Zeitpunkt der AGB-Zustimmung (Hinweis am Google-Button)
+        after: async (user, ctx) => {
+          if (!ctx?.path?.startsWith("/callback/")) return;
+          await asSystem(async (db) => {
+            await db.query("insert into customer_profiles (user_id, accepted_terms_at) values ($1, now()) on conflict (user_id) do nothing", [user.id]);
+            await audit(db, { actorId: user.id, actorRole: "customer", action: "register_google", entity: "user", entityId: user.id });
+          }).catch(console.error);
+        },
+      },
+    },
+  },
   user: {
     additionalFields: {
       role: { type: "string", required: false, defaultValue: "customer", input: false },
@@ -73,6 +96,10 @@ export const auth = betterAuth({
   advanced: { useSecureCookies: process.env.BETTER_AUTH_URL?.startsWith("https://") ?? false },
   plugins: [nextCookies()],
 });
+
+export function googleEnabled() {
+  return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+}
 
 export type SessionUser = { id: string; name: string; email: string; role: "customer" | "provider" | "admin" | "affiliate" };
 

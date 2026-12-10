@@ -1,5 +1,7 @@
 "use server";
 
+import { BOT_MESSAGE, isHuman } from "@/lib/botcheck";
+
 import { APIError } from "better-auth/api";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -70,6 +72,7 @@ const customerSchema = z.object({
 });
 
 export async function registerCustomer(_: FormState, form: FormData): Promise<FormState> {
+  if (!(await isHuman(form))) return { error: BOT_MESSAGE };
   if (!mailReady()) return { error: "Die Registrierung startet in Kürze." };
   const parsed = customerSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error) };
@@ -120,6 +123,7 @@ const DOCS = [
 const MAX_DOC_BYTES = 5 * 1024 * 1024;
 
 export async function registerProvider(_: FormState, form: FormData): Promise<FormState> {
+  if (!(await isHuman(form))) return { error: BOT_MESSAGE };
   if (!mailReady()) return { error: "Die Registrierung startet in Kürze." };
   const parsed = providerSchema.safeParse(Object.fromEntries(form));
   const categories = form.getAll("categories").map(String);
@@ -287,6 +291,7 @@ const forgotSchema = z.object({ email });
 
 /** Schickt einen Link zum Zurücksetzen. Antwortet immer gleich, damit niemand ausspähen kann, ob es ein Konto gibt. */
 export async function requestPasswordReset(_: FormState, form: FormData): Promise<FormState> {
+  if (!(await isHuman(form))) return { error: BOT_MESSAGE };
   const parsed = forgotSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error) };
   try {
@@ -326,6 +331,7 @@ export async function resetPassword(_: FormState, form: FormData): Promise<FormS
 const loginSchema = z.object({ email, password: z.string().min(1, "Bitte gib dein Passwort ein") });
 
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {
+  if (!(await isHuman(form))) return { error: BOT_MESSAGE };
   const parsed = loginSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error) };
   let role = "customer";
@@ -466,4 +472,17 @@ export async function setPartnerCode(form: FormData) {
       before: { partnerCode: before.partner_code }, after: { partnerCode: partner?.code ?? null } });
   });
   redirect("/admin");
+}
+
+// ---------------------------------------------------------------- Mit Google anmelden
+/** Startet die Anmeldung bei Google und leitet dorthin weiter. Rücksprung nur auf eigene Buchungspfade. */
+export async function signInWithGoogle(form: FormData) {
+  const next = String(form.get("weiter") ?? "");
+  const callbackURL = /^\/(buchen|buchung|termin|anfrage)\b[^\s\\]*$/.test(next) && !next.startsWith("//") ? next : "/konto";
+  const res = await auth.api.signInSocial({
+    body: { provider: "google", callbackURL, newUserCallbackURL: callbackURL === "/konto" ? "/konto?willkommen=1" : callbackURL, errorCallbackURL: "/anmelden?fehler=google" },
+    headers: await headers(),
+  });
+  if (!res?.url) redirect("/anmelden?fehler=google");
+  redirect(res.url);
 }

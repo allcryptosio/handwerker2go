@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BotCheck } from "./bot-check";
 import { useActionState } from "react";
 import { registerCustomer, type FormState } from "@/lib/actions/auth-actions";
 import { Field, FormAlert, SubmitButton, TermsCheckbox } from "./fields";
@@ -11,6 +12,7 @@ export function CustomerRegisterForm() {
   const e = state.fieldErrors ?? {};
   return (
     <form action={action} className="flex flex-col gap-5" noValidate>
+      <BotCheck />
       <FormAlert error={state.error} />
       <Field name="name" label="Vor- und Nachname" autoComplete="name" error={e.name} />
       <Field name="email" label="E-Mail-Adresse" type="email" autoComplete="email" inputMode="email" error={e.email} />

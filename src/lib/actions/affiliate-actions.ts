@@ -1,5 +1,7 @@
 "use server";
 
+import { BOT_MESSAGE, isHuman } from "@/lib/botcheck";
+
 import { APIError } from "better-auth/api";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -30,6 +32,7 @@ const registerSchema = z.object({
 });
 
 export async function registerAffiliate(_: FormState, form: FormData): Promise<FormState> {
+  if (!(await isHuman(form))) return { error: BOT_MESSAGE };
   if (!mailReady()) return { error: "Die Registrierung startet in Kürze." };
   const parsed = registerSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error) };

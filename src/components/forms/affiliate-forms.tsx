@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BotCheck } from "./bot-check";
 import { useActionState, useState } from "react";
 import { registerAffiliate, saveAffiliatePayout } from "@/lib/actions/affiliate-actions";
 import type { FormState } from "@/lib/actions/auth-actions";
@@ -12,6 +13,7 @@ export function AffiliateRegisterForm() {
   const e = state.fieldErrors ?? {};
   return (
     <form action={action} className="flex flex-col gap-5" noValidate>
+      <BotCheck />
       <FormAlert error={state.error} />
       <div className="grid gap-5 sm:grid-cols-2">
         <Field name="name" label="Vor- und Nachname" autoComplete="name" error={e.name} />

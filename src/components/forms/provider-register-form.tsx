@@ -1,5 +1,6 @@
 "use client";
 
+import { BotCheck } from "./bot-check";
 import { useActionState, useEffect, useState } from "react";
 import { referralCode } from "@/components/partner/ref-carry";
 import { UNTERNEHMER_DECLARATION_TEXT, WEG_B_HINT } from "@/lib/legal/unternehmer";
@@ -21,6 +22,7 @@ export function ProviderRegisterForm({ categories }: { categories: { slug: strin
   const h = "text-xl font-extrabold tracking-[-0.02em] text-brand-dark";
   return (
     <form action={action} className="flex flex-col gap-6" noValidate>
+      <BotCheck />
       <FormAlert error={state.error} />
 
       <fieldset className={section}>

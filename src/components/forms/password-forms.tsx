@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { BotCheck } from "./bot-check";
 import { useActionState } from "react";
 import { requestPasswordReset, resetPassword, type FormState } from "@/lib/actions/auth-actions";
 import { Field, FormAlert, SubmitButton } from "./fields";
@@ -12,6 +13,7 @@ export function ForgotPasswordForm() {
   const e = state.fieldErrors ?? {};
   return (
     <form action={action} className="flex flex-col gap-5" noValidate>
+      <BotCheck />
       <FormAlert error={state.error} />
       <Field name="email" label="E-Mail-Adresse" type="email" autoComplete="email" inputMode="email" error={e.email} />
       <SubmitButton>Link anfordern</SubmitButton>

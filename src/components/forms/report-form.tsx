@@ -1,5 +1,6 @@
 "use client";
 
+import { BotCheck } from "./bot-check";
 import { useActionState } from "react";
 import { submitReport, type ReportState } from "@/lib/actions/report-actions";
 import { REPORT_REASONS } from "@/lib/legal/report-reasons";
@@ -13,6 +14,7 @@ export function ReportForm({ type, id, url }: { type: "review" | "provider_profi
   const e = s.fieldErrors ?? {};
   return (
     <form action={action} className="relative flex flex-col gap-5" noValidate>
+      <BotCheck />
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px" }}><input name="website" tabIndex={-1} autoComplete="off" /></div>
       <FormAlert error={s.error} />
       <input type="hidden" name="content_type" value={type} />

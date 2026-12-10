@@ -1,5 +1,7 @@
 "use server";
 
+import { BOT_MESSAGE, isHuman } from "@/lib/botcheck";
+
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -25,6 +27,7 @@ const schema = z.object({
 
 /** Meldung entgegennehmen (ohne Login), Eingangsbestätigung an den Meldenden, Hinweis an den Admin */
 export async function submitReport(_: ReportState, form: FormData): Promise<ReportState> {
+  if (!(await isHuman(form))) return { error: BOT_MESSAGE };
   if (String(form.get("website") ?? "")) return { error: "Die Meldung konnte nicht verarbeitet werden." };
   const p = schema.safeParse(Object.fromEntries(form));
   if (!p.success) {
