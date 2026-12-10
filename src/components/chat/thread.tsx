@@ -60,12 +60,12 @@ export async function ChatThread({ id, as }: { id: string; as: ChatRole }) {
         <Link href={role === "provider" ? "/dashboard/nachrichten" : "/nachrichten"} className="text-[15px] font-semibold text-brand underline">Alle Nachrichten</Link>
       </div>
 
-      <ol className="flex flex-col gap-3 rounded-panel border border-line bg-soft/60 p-3 sm:p-5" aria-label="Nachrichtenverlauf">
+      <ol className="flex flex-col gap-3 rounded-panel card-chunky bg-soft/60 p-3 sm:p-5" aria-label="Nachrichtenverlauf">
         {msgs.length === 0 && <li className="p-4 text-center text-[15px] text-muted">Noch keine Nachrichten.</li>}
         {msgs.map((m) => {
           if (m.sender_role === "system") {
             return (
-              <li key={m.id} className="mx-auto max-w-[90%] rounded-full bg-white px-4 py-1.5 text-center text-[13px] text-ink-soft">
+              <li key={m.id} className="mx-auto max-w-[90%] rounded-full border-2 border-brand-dark/10 bg-mint px-4 py-1.5 text-center text-[13px] font-medium text-brand-dark">
                 {m.body}{m.booking_id && <> <Link className="font-semibold text-brand underline" href={`/buchung/${m.booking_id}`}>Buchung ansehen</Link></>}
               </li>
             );
@@ -78,7 +78,7 @@ export async function ChatThread({ id, as }: { id: string; as: ChatRole }) {
               {o ? (
                 <OfferCard o={o} role={role} now={now} />
               ) : (
-                <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed sm:max-w-[75%] ${mine ? "rounded-br-md bg-brand-dark text-white" : "rounded-bl-md border border-line bg-white text-ink"}`}>
+                <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed sm:max-w-[75%] ${mine ? "rounded-br-md bg-brand-dark text-white" : "rounded-bl-md border-2 border-brand-dark/15 bg-white text-ink"}`}>
                   {m.body && <p className="whitespace-pre-line break-words">{m.body}</p>}
                   {photos.length > 0 && (
                     <div className={`flex flex-wrap gap-2 ${m.body ? "mt-2" : ""}`}>
@@ -104,12 +104,12 @@ export async function ChatThread({ id, as }: { id: string; as: ChatRole }) {
       <Composer conversationId={c.id} />
 
       {role === "provider" && (
-        <details className="group rounded-panel border-[1.5px] border-brand bg-white p-5">
+        <details className="group rounded-panel card-chunky bg-white p-5">
           <summary className="cursor-pointer list-none text-lg font-bold text-brand-dark">
             <span className="mr-2 inline-block transition-transform group-open:rotate-90">›</span>Angebot erstellen
           </summary>
           <div className="mt-4 flex flex-col gap-4">
-            <p className="rounded-card border-[1.5px] border-[#e0a800] bg-[#fff8e1] p-4 text-[14px]">{OFFER_ONLINE_HINT}</p>
+            <p className="rounded-card border-2 border-[#e0a800] bg-[#fff8e1] p-4 text-[14px]">{OFFER_ONLINE_HINT}</p>
             <CreateOfferForm conversationId={c.id} defaultService={c.service_name === "Anfrage" ? "" : c.service_name} />
           </div>
         </details>
@@ -128,7 +128,7 @@ function OfferCard({ o, role, now }: { o: Offer; role: ChatRole; now: Date }) {
   const open = o.status === "sent" && new Date(o.valid_until) > now;
   const status = o.status === "accepted" ? "Angenommen und bezahlt" : open ? `Gültig bis ${when(new Date(o.valid_until))} Uhr` : o.status === "sent" ? "Abgelaufen" : o.status === "withdrawn" ? "Zurückgezogen" : "Abgelehnt";
   return (
-    <div className="w-full max-w-[420px] rounded-2xl border-[1.5px] border-brand bg-white p-4 shadow-[0_6px_20px_rgba(11,46,31,0.08)]">
+    <div className="w-full max-w-[420px] rounded-2xl card-chunky-sm bg-white p-4">
       <div className="flex items-center justify-between gap-3">
         <span className="shrink-0 whitespace-nowrap rounded-full bg-mint px-2.5 py-0.5 text-[12px] font-bold text-brand-dark">Angebot {o.number}</span>
         <span className={`text-right text-[12px] font-semibold ${o.status === "accepted" ? "text-brand" : "text-muted"}`}>{status}</span>
@@ -143,7 +143,7 @@ function OfferCard({ o, role, now }: { o: Offer; role: ChatRole; now: Date }) {
         {o.accepted_booking_id ? (
           <Link href={`/buchung/${o.accepted_booking_id}`} className="rounded-full bg-brand px-4 py-2 text-[14px] font-bold text-white">Zur Buchung</Link>
         ) : (
-          <Link href={`/angebot/${o.id}`} className={`rounded-full px-4 py-2 text-[14px] font-bold ${role === "customer" && open ? "bg-brand text-white hover:bg-brand-dark" : "border-[1.5px] border-line-strong"}`}>
+          <Link href={`/angebot/${o.id}`} className={`rounded-full px-4 py-2 text-[14px] font-bold ${role === "customer" && open ? "bg-brand text-white hover:bg-brand-dark" : "border-2 border-brand-dark/70"}`}>
             {role === "customer" && open ? "Ansehen, annehmen und bezahlen" : "Angebot ansehen"}
           </Link>
         )}

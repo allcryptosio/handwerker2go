@@ -70,7 +70,7 @@ export function ArticleView({ a, others, basePath, crumbs, cta }: { a: Article; 
           </ul>
         </aside>
 
-        <nav aria-label="Inhalt" className="rounded-panel border border-line p-6">
+        <nav aria-label="Inhalt" className="rounded-panel card-chunky p-6">
           <div className="mb-2 text-[13px] font-bold uppercase tracking-[0.06em] text-muted">Inhalt</div>
           <ol className="flex list-decimal flex-col gap-1 pl-5 text-[16px]">
             {a.sections.map((s) => <li key={s.h2}><SmartLink href={`#${anchor(s.h2)}`} className="text-left text-brand hover:underline">{s.h2}</SmartLink></li>)}
@@ -106,7 +106,7 @@ export function ArticleView({ a, others, basePath, crumbs, cta }: { a: Article; 
         <section id="fragen" className="flex scroll-mt-8 flex-col gap-3">
           <h2 className="text-[clamp(24px,2.6vw,32px)] font-extrabold leading-tight tracking-[-0.02em] text-brand-dark">Häufige Fragen</h2>
           {a.faq.map((f) => (
-            <details key={f.q} className="group rounded-card border border-line px-5 py-4">
+            <details key={f.q} className="group rounded-card card-chunky-sm px-5 py-4">
               <summary className="cursor-pointer list-none font-bold marker:hidden">
                 <span className="flex items-center justify-between gap-4">{f.q}<span aria-hidden className="text-brand transition-transform group-open:rotate-45">+</span></span>
               </summary>

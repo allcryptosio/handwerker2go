@@ -33,7 +33,7 @@ async function Reviews() {
         Ausblenden nur bei unzulässigen Inhalten (Beleidigung, Rechtsverstoß, kein Bezug zur Leistung). Kritische, aber sachliche Bewertungen bleiben stehen (AGB für Kunden § 7 Abs. 2).
       </p>
       {rows.length === 0 ? (
-        <p className="rounded-panel border border-line bg-soft p-6">Noch keine Bewertungen.</p>
+        <p className="rounded-panel card-chunky bg-soft p-6">Noch keine Bewertungen.</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {rows.map((r) => {

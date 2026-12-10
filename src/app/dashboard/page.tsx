@@ -39,14 +39,14 @@ function SetupChecklist({ steps }: { steps: { t: string; done: boolean; hint?: s
   const done = steps.filter((x) => x.done).length;
   if (done === steps.length) {
     return (
-      <section className="flex items-center gap-3 rounded-panel border-[1.5px] border-brand bg-mint p-5">
+      <section className="flex items-center gap-3 rounded-panel card-chunky bg-mint p-5">
         <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-full bg-brand font-bold text-white">✓</span>
         <p className="font-semibold text-brand-dark">Alles eingerichtet. Kunden können dich jetzt buchen.</p>
       </section>
     );
   }
   return (
-    <section className="flex flex-col gap-4 rounded-panel border border-line p-6">
+    <section className="flex flex-col gap-4 rounded-panel card-chunky p-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 className="text-lg font-bold">Startklar in {steps.length} Schritten</h2>
         <span className="text-[14px] font-semibold text-muted">{done} von {steps.length} erledigt</span>
@@ -57,7 +57,7 @@ function SetupChecklist({ steps }: { steps: { t: string; done: boolean; hint?: s
       <ol className="flex flex-col gap-2">
         {steps.map((x, i) => (
           <li key={x.t} className={`flex items-start gap-3 rounded-card px-3 py-2.5 ${x.done ? "" : "bg-soft"}`}>
-            <span aria-hidden className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${x.done ? "bg-brand text-white" : "border-[1.5px] border-line-strong text-muted"}`}>
+            <span aria-hidden className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${x.done ? "bg-brand text-white" : "border-2 border-brand-dark/70 text-muted"}`}>
               {x.done ? "✓" : i + 1}
             </span>
             <span className="flex-1">
@@ -141,7 +141,7 @@ async function Dashboard() {
         </section>
       )}
       {invoices.length > 0 && (
-        <section id="rechnungen" className="flex scroll-mt-6 flex-col gap-3 rounded-panel border border-line p-6">
+        <section id="rechnungen" className="flex scroll-mt-6 flex-col gap-3 rounded-panel card-chunky p-6">
           <h2 className="text-lg font-bold">Rechnungen von handwerker2go</h2>
           <ul className="flex flex-col divide-y divide-line text-[15px]">
             {invoices.map((i) => (
@@ -154,7 +154,7 @@ async function Dashboard() {
           <p className="text-[13px] text-muted">Reverse Charge: Die Umsatzsteuer schuldest du nach § 13b UStG selbst. Der Beleg von Stripe gilt nur als Zahlungsquittung.</p>
         </section>
       )}
-      <section id="steuer" className="flex scroll-mt-6 flex-col gap-3 rounded-panel border border-line p-6">
+      <section id="steuer" className="flex scroll-mt-6 flex-col gap-3 rounded-panel card-chunky p-6">
         <h2 className="text-lg font-bold">Steuerangaben</h2>
         <p className="text-[14px] text-ink-soft">Unsere Rechnungen über Provision und Mitgliedschaft enthalten keine Umsatzsteuer (Reverse Charge). Die deutsche Umsatzsteuer darauf schuldest du selbst nach § 13b UStG, auch als Kleinunternehmer (AGB für Betriebe § 6).</p>
         <TaxForm taxStatus={p.tax_status} vatId={p.vat_id} vatValid={p.vat_id_valid} proofType={p.business_proof_type} />
@@ -164,7 +164,7 @@ async function Dashboard() {
         <p className="mt-2 text-[15px]">{s.text}{p.status_reason ? ` Grund: ${p.status_reason}` : ""}</p>
       </section>
       {partner && (
-        <section className="grid gap-4 rounded-panel border-[1.5px] border-brand bg-mint p-6 sm:grid-cols-3">
+        <section className="grid gap-4 rounded-panel card-chunky bg-mint p-6 sm:grid-cols-3">
           <div><div className="text-xs font-semibold uppercase tracking-[0.06em] text-brand-dark">Deine Konditionen</div><div className="mt-1 text-lg font-extrabold">{partner.label}</div></div>
           <div><div className="text-xs font-semibold uppercase tracking-[0.06em] text-brand-dark">Grundgebühr</div><div className="mt-1 text-lg font-extrabold">0 € dauerhaft</div></div>
           <div><div className="text-xs font-semibold uppercase tracking-[0.06em] text-brand-dark">Provision</div><div className="mt-1 text-lg font-extrabold">{formatPercent(partner.commissionBps)} dauerhaft</div></div>
@@ -172,20 +172,20 @@ async function Dashboard() {
         </section>
       )}
       {!partner && p.status === "approved" && feeWaiverActive() && (
-        <section className="rounded-panel border-[1.5px] border-brand bg-mint p-6 text-[15px] text-brand-dark">
+        <section className="rounded-panel card-chunky bg-mint p-6 text-[15px] text-brand-dark">
           <h2 className="text-lg font-bold">Startaktion: kein Monatsbeitrag bis {feeWaiverLabel}</h2>
           <p className="mt-2">Bis dahin brauchst du keine Mitgliedschaft, dein Profil bleibt in der Suche. Du zahlst nur Provision auf abgeschlossene Buchungen. Vor dem Ende der Aktion melden wir uns per E-Mail.</p>
         </section>
       )}
       {!partner && p.status === "approved" && introEnd && (
-        <section className="grid gap-4 rounded-panel border border-line p-6 sm:grid-cols-3">
+        <section className="grid gap-4 rounded-panel card-chunky p-6 sm:grid-cols-3">
           <div><div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">Einführungsphase bis</div><div className="mt-1 text-lg font-extrabold">{fmt.format(introEnd)}</div></div>
           <div><div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">Grundgebühr</div><div className="mt-1 text-lg font-extrabold">{formatCents(pricing.intro_fee_cents)}</div></div>
           <div><div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">Provision</div><div className="mt-1 text-lg font-extrabold">{formatPercent(pricing.intro_commission_bps)}</div></div>
         </section>
       )}
       {p.status === "approved" && (
-        <section id="stripe" className="flex scroll-mt-6 flex-col gap-3 rounded-panel border border-line p-6">
+        <section id="stripe" className="flex scroll-mt-6 flex-col gap-3 rounded-panel card-chunky p-6">
           <h2 className="text-lg font-bold">Auszahlungen über Stripe</h2>
           {!stripeConfigured() ? (
             <p className="text-[15px] text-ink-soft">Die Online-Zahlung wird gerade eingerichtet. Wir melden uns, sobald du dein Auszahlungskonto verbinden kannst.</p>
@@ -210,7 +210,7 @@ async function Dashboard() {
       )}
       {/* Wer trotz Code oder Startaktion noch eine laufende Mitgliedschaft hat, muss sie kündigen können */}
       {((!partner && !feeWaiverActive()) || ["trialing", "active", "past_due", "unpaid", "paused"].includes(p.membership_status)) && p.status === "approved" && stripeConfigured() && (
-        <section className="flex flex-col gap-4 rounded-panel border border-line p-6">
+        <section className="flex flex-col gap-4 rounded-panel card-chunky p-6">
           <h2 className="text-lg font-bold">Mitgliedschaft</h2>
           {["trialing", "active", "past_due", "unpaid", "paused"].includes(p.membership_status) ? (
             <>
@@ -234,14 +234,14 @@ async function Dashboard() {
                   : "Deine Einführungsphase ist beendet. Mit einer Mitgliedschaft erscheint dein Profil wieder in der Suche."}
               </p>
               <div className="grid gap-4 sm:grid-cols-2">
-                <form action={startMembership} className="flex flex-col gap-2 rounded-card border border-line p-5">
+                <form action={startMembership} className="flex flex-col gap-2 rounded-card card-chunky-sm p-5">
                   <input type="hidden" name="plan" value="monthly" />
                   <span className="font-bold">Monatlich</span>
                   <span className="text-2xl font-extrabold">{formatCents(providerPricing.monthly.feeCents)}<span className="text-sm font-semibold text-muted"> / Monat netto</span></span>
                   <span className="text-[14px] text-ink-soft">{formatPercent(providerPricing.monthly.commissionBps)} Provision, monatlich kündbar</span>
                   <button type="submit" className="mt-2 rounded-full bg-brand px-5 py-3 font-bold text-white hover:bg-brand-dark">Monatlich wählen</button>
                 </form>
-                <form action={startMembership} className="flex flex-col gap-2 rounded-card border-[1.5px] border-brand p-5">
+                <form action={startMembership} className="flex flex-col gap-2 rounded-card card-chunky-sm p-5">
                   <input type="hidden" name="plan" value="yearly" />
                   <span className="font-bold">Jährlich <span className="ml-1 rounded-full bg-mint px-2 py-0.5 text-xs text-brand-dark">{yearlySavingsPercent()} % günstiger</span></span>
                   <span className="text-2xl font-extrabold">{formatCents(yearlyPerMonthCents())}<span className="text-sm font-semibold text-muted"> / Monat netto</span></span>
@@ -256,7 +256,7 @@ async function Dashboard() {
           )}
         </section>
       )}
-      <section className="rounded-panel border border-line p-6">
+      <section className="rounded-panel card-chunky p-6">
         <h2 className="text-lg font-bold">Deine Angaben</h2>
         <dl className="mt-4 grid gap-4 text-[15px] sm:grid-cols-2">
           <div><dt className="text-muted">Ansprechperson</dt><dd className="font-semibold">{p.contact_name}</dd></div>

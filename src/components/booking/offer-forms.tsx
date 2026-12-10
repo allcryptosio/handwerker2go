@@ -7,7 +7,7 @@ import { Field, FormAlert, TermsCheckbox } from "@/components/forms/fields";
 import { acceptOffer, createOffer, type OfferState } from "@/lib/actions/offer-actions";
 import { REVIEW_OPTIN_TEXT } from "@/lib/legal/review-optin";
 
-const inp = "min-h-11 w-full rounded-xl border-[1.5px] border-line-strong bg-white px-3 text-[15px]";
+const inp = "min-h-11 w-full rounded-xl border-2 border-brand-dark/70 bg-white px-3 text-[15px]";
 
 export function CreateOfferForm({ bookingId, conversationId, defaultService = "" }: { bookingId?: string; conversationId?: string; defaultService?: string }) {
   const [s, action, pending] = useActionState<OfferState, FormData>(createOffer, {});
@@ -58,7 +58,7 @@ export function AcceptOfferForm({ offerId, needsConsent, cancellationText, addre
       <input type="hidden" name="offerId" value={offerId} />
       <FormAlert error={s.error} />
       {address && (
-        <fieldset className="flex flex-col gap-4 rounded-panel border border-line p-5">
+        <fieldset className="flex flex-col gap-4 rounded-panel card-chunky p-5">
           <legend className="px-1 text-lg font-bold">Einsatzort</legend>
           <Field name="contact_name" label="Name" autoComplete="name" defaultValue={address.contact_name} error={e.contact_name} />
           <Field name="street" label="Straße und Hausnummer" autoComplete="street-address" error={e.street} />
@@ -69,7 +69,7 @@ export function AcceptOfferForm({ offerId, needsConsent, cancellationText, addre
           <p className="text-[13px] text-muted">Name und Adresse bekommt der Betrieb erst nach der Bezahlung, damit er den Auftrag ausführen kann. Telefonnummer und E-Mail-Adresse bekommt er nicht.</p>
         </fieldset>
       )}
-      <div className="flex flex-col gap-4 rounded-panel border border-line bg-soft p-5">
+      <div className="flex flex-col gap-4 rounded-panel card-chunky bg-soft p-5">
         <TermsCheckbox error={e.terms} />
         {needsConsent && <EarlyStartConsentCheckbox error={e.early_start_consent} />}
         <label className="flex items-start gap-3 text-[15px] leading-snug">

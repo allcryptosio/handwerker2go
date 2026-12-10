@@ -33,7 +33,7 @@ export function ReviewForm({ bookingId, companyName }: { bookingId: string; comp
       <div className="flex flex-col gap-1.5">
         <label htmlFor="f-body" className="text-sm font-semibold">Was war gut, was nicht? <span className="font-normal text-muted">(optional)</span></label>
         <textarea id="f-body" name="body" rows={4} maxLength={1000} aria-invalid={!!e.body} aria-describedby={e.body ? "f-body-err" : "f-body-hint"}
-          className="w-full rounded-xl border-[1.5px] border-line-strong bg-white px-4 py-3 text-[16px] outline-none focus:border-brand aria-[invalid=true]:border-[#b42318]" />
+          className="w-full rounded-xl border-2 border-brand-dark/70 bg-white px-4 py-3 text-[16px] outline-none focus:border-brand aria-[invalid=true]:border-[#b42318]" />
         <p id="f-body-hint" className="text-[13px] text-muted">Öffentlich sichtbar sind nur Sterne, Text und Datum, nicht dein Name. Bitte sachlich bleiben.</p>
         {e.body && <p id="f-body-err" className="text-[13px] font-semibold text-[#b42318]">{e.body}</p>}
       </div>

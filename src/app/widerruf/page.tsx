@@ -31,7 +31,7 @@ export default function Page() {
   return (
     <LegalPage title="Widerrufsbelehrung">
       <p>Stand: {termsDate()}</p>
-      <p className="rounded-card border-[1.5px] border-brand bg-mint p-4">
+      <p className="rounded-card card-chunky-sm bg-mint p-4">
         Sie möchten einen Vertrag widerrufen?{" "}
         <Link href="/vertrag-widerrufen" className="font-bold text-brand-dark underline">Vertrag online widerrufen</Link>
       </p>

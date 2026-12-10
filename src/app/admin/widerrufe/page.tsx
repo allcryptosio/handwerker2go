@@ -36,7 +36,7 @@ async function List() {
         <Link href="/admin" className="font-semibold text-brand underline">Zurück zu Admin</Link>
       </div>
       <p className="max-w-[760px] text-[15px] text-ink-soft">Spätestens 14 Tage nach Eingang muss erstattet sein. Keine automatische Ablehnung: Ablehnungen nur nach Prüfung, Antwort mit Textbaustein B.2 per E-Mail.</p>
-      {rows.length === 0 ? <p className="rounded-panel border border-line bg-soft p-6">Noch keine Widerrufe.</p> : (
+      {rows.length === 0 ? <p className="rounded-panel card-chunky bg-soft p-6">Noch keine Widerrufe.</p> : (
         <ul className="flex flex-col gap-3">
           {rows.map((w) => (
             <li key={w.id} className={`flex flex-col gap-3 rounded-panel border p-5 ${w.status === "received" || w.status === "unmatched" ? "border-[#e0a800] bg-[#fffbeb]" : "border-line"}`}>

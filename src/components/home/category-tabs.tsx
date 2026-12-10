@@ -38,7 +38,7 @@ export function CategoryTabs({ categories, byCategory, citySlug, cityName }: {
           return (
             <button key={c.slug} type="button" role="tab" aria-selected={on} aria-controls="kategorie-betriebe" onClick={() => choose(c.slug)}
               className={`group relative flex min-w-0 flex-col items-center gap-1.5 px-1 pb-2.5 pt-2 text-[11.5px] font-semibold leading-tight transition-colors sm:min-w-[104px] sm:gap-2 sm:px-4 sm:pb-3.5 sm:pt-3.5 sm:text-sm ${on ? "text-ink" : "text-ink-soft hover:text-ink"}`}>
-              <span className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors sm:h-11 sm:w-11 ${on ? "bg-brand text-white" : "bg-white text-ink group-hover:bg-mint"}`}>
+              <span className={`inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-brand-dark shadow-[0_2px_0_var(--color-brand-dark)] transition-colors sm:h-12 sm:w-12 ${on ? "bg-brand text-white" : "bg-white text-ink group-hover:bg-mint"}`}>
                 <Icon name={c.icon} size={19} />
               </span>
               <span>{c.label}{n > 0 && <span className="sr-only">, {n} {n === 1 ? "Betrieb" : "Betriebe"}</span>}</span>
@@ -63,7 +63,7 @@ export function CategoryTabs({ categories, byCategory, citySlug, cityName }: {
             {rows.map((p) => <ProviderCard key={p.id} p={p} />)}
           </ul>
         ) : (
-          <div className="rounded-panel bg-white p-7 sm:p-10">
+          <div className="rounded-panel card-chunky bg-white p-7 sm:p-10">
             <p className="text-[17px] font-bold">Für {cat?.label} schalten wir gerade die ersten Betriebe in {cityName} frei.</p>
             <p className="mt-2 text-[15px] text-ink-soft">Schau bald wieder vorbei oder wähle eine andere Kategorie.</p>
             <Link href="/partner" className="mt-4 inline-block text-[15px] font-bold text-brand underline">Du bist Handwerker? Jetzt anmelden</Link>

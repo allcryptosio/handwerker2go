@@ -5,7 +5,7 @@ import { submitReport, type ReportState } from "@/lib/actions/report-actions";
 import { REPORT_REASONS } from "@/lib/legal/report-reasons";
 import { FormAlert } from "./fields";
 
-const inp = "min-h-12 w-full rounded-xl border-[1.5px] border-line-strong bg-white px-4 text-[16px] outline-none focus:border-brand";
+const inp = "min-h-12 w-full rounded-xl border-2 border-brand-dark/70 bg-white px-4 text-[16px] outline-none focus:border-brand";
 
 export function ReportForm({ type, id, url }: { type: "review" | "provider_profile"; id: string; url: string }) {
   const [s, action, pending] = useActionState<ReportState, FormData>(submitReport, {});

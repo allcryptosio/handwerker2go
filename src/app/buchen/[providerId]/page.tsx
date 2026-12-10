@@ -33,7 +33,7 @@ async function Booking({ params, searchParams }: PageProps<"/buchen/[providerId]
 
   if (!hit || !tpl || !place) {
     return (
-      <div className="flex flex-col gap-4 rounded-panel border border-line bg-soft p-8">
+      <div className="flex flex-col gap-4 rounded-panel card-chunky bg-soft p-8">
         <h1 className="text-2xl font-extrabold text-brand-dark">Dieser Termin ist nicht mehr frei</h1>
         <p className="text-ink-soft">Der Betrieb hat zu dieser Zeit inzwischen keinen Platz mehr, oder der Link ist unvollständig.</p>
         <Link href={back} className="self-start rounded-full bg-brand px-5 py-3 font-bold text-white">Andere freie Betriebe ansehen</Link>
@@ -53,7 +53,7 @@ async function Booking({ params, searchParams }: PageProps<"/buchen/[providerId]
       <div className="order-2 flex flex-col gap-6 lg:order-1">
         <h1 className="text-[clamp(28px,3.4vw,40px)] font-extrabold tracking-[-0.03em] text-brand-dark">Termin buchen</h1>
         {!u ? (
-          <div className="flex flex-col gap-4 rounded-panel border border-line p-6">
+          <div className="flex flex-col gap-4 rounded-panel card-chunky p-6">
             <p className="text-[16px]">Um zu buchen, melde dich an oder lege kostenlos ein Kundenkonto an. Deine Auswahl bleibt erhalten.</p>
             <div className="flex flex-wrap gap-3">
               <Link href={`/anmelden?weiter=${encodeURIComponent(self)}`} className="rounded-full bg-brand px-5 py-3 font-bold text-white">Anmelden</Link>
@@ -61,7 +61,7 @@ async function Booking({ params, searchParams }: PageProps<"/buchen/[providerId]
             </div>
           </div>
         ) : u.role !== "customer" ? (
-          <p className="rounded-panel border border-line p-6">Du bist als Betrieb oder Admin angemeldet. Buchen können nur Kundenkonten.</p>
+          <p className="rounded-panel card-chunky p-6">Du bist als Betrieb oder Admin angemeldet. Buchen können nur Kundenkonten.</p>
         ) : (
           <BookingForm
             hidden={{ providerId, leistung, datum, zeit }}
@@ -77,7 +77,7 @@ async function Booking({ params, searchParams }: PageProps<"/buchen/[providerId]
       </div>
 
       <aside className="order-1 lg:order-2">
-        <div className="sticky top-6 flex flex-col gap-4 rounded-panel border border-line bg-white p-6 shadow-[0_10px_30px_rgba(11,46,31,0.06)]">
+        <div className="sticky top-6 flex flex-col gap-4 rounded-panel card-chunky bg-white p-6">
           <div className="text-[13px] font-bold uppercase tracking-[0.06em] text-muted">Zusammenfassung</div>
           <div>
             <div className="text-xl font-extrabold">{tpl.name}</div>

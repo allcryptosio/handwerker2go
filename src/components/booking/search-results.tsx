@@ -123,7 +123,7 @@ export function SearchResults({ services }: { services: ServiceChoice[] }) {
               <label className="flex items-center gap-2 text-[14px] font-semibold">
                 Sortieren
                 <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}
-                  className="min-h-11 rounded-full border-[1.5px] border-line-strong bg-white px-4 text-[15px] font-normal outline-none focus:border-brand">
+                  className="min-h-11 rounded-full border-2 border-brand-dark/70 bg-white px-4 text-[15px] font-normal outline-none focus:border-brand">
                   <option value="empfohlen">Empfohlen</option>
                   <option value="zeit">Früheste Ankunft</option>
                   <option value="entfernung">Entfernung</option>
@@ -135,7 +135,7 @@ export function SearchResults({ services }: { services: ServiceChoice[] }) {
           </div>
 
           {hits.length === 0 ? (
-            <div className="rounded-panel border border-line bg-soft p-8 text-center">
+            <div className="rounded-panel card-chunky bg-soft p-8 text-center">
               <p className="text-[16px] text-ink-soft">
                 {data.funnel && data.funnel.total > 0
                   ? "Zu diesem Zeitpunkt hat kein passender Betrieb Zeit. Probiere ein Zeitfenster oder einen anderen Tag: Im Kalender sind Tage mit freien Terminen markiert."
@@ -176,7 +176,7 @@ export function SearchResults({ services }: { services: ServiceChoice[] }) {
 function ProviderCard({ hit: h, href }: { hit: Hit; href: string }) {
   const initials = h.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   return (
-    <article className="flex h-full min-w-0 flex-col gap-4 rounded-panel border border-line bg-white p-5 transition-shadow hover:shadow-[0_10px_30px_rgba(11,46,31,0.10)]">
+    <article className="flex h-full min-w-0 flex-col gap-4 rounded-panel card-chunky bg-white p-5 transition-shadow">
       <div className="flex items-start gap-4">
         {h.logoKey ? (
           // eslint-disable-next-line @next/next/no-img-element

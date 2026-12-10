@@ -18,7 +18,7 @@ export async function ProviderReviews({ providerId }: { providerId: string }) {
   }));
 
   return (
-    <section aria-labelledby="bewertungen-titel" className="flex flex-col gap-4 rounded-panel border border-line p-6">
+    <section aria-labelledby="bewertungen-titel" className="flex flex-col gap-4 rounded-panel card-chunky p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="bewertungen-titel" className="text-lg font-bold">Bewertungen</h2>
         {stats.n > 0 && (

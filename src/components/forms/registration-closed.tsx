@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function RegistrationClosed({ who }: { who: "kunde" | "betrieb" }) {
   return (
-    <div role="status" className="flex flex-col gap-4 rounded-panel border-[1.5px] border-brand bg-mint p-6 sm:p-8">
+    <div role="status" className="flex flex-col gap-4 rounded-panel card-chunky bg-mint p-6 sm:p-8">
       <h2 className="text-xl font-extrabold text-brand-dark">Die Registrierung startet in Kürze</h2>
       <p className="text-[16px] leading-relaxed text-ink-soft">
         {who === "betrieb"

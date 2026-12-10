@@ -5,7 +5,7 @@ import { photoSrc } from "@/lib/photos";
 
 export function ArticleCard({ a, basePath = "/ratgeber" }: { a: Article; basePath?: string }) {
   return (
-    <Link href={`${basePath}/${a.slug}`} className="group flex h-full flex-col overflow-hidden rounded-panel border border-line bg-white transition-shadow hover:shadow-[0_14px_40px_rgba(11,46,31,0.12)]">
+    <Link href={`${basePath}/${a.slug}`} className="group flex h-full flex-col overflow-hidden rounded-panel card-chunky bg-white transition-shadow">
       <PhotoSlot tone="neutral" hint={a.imageAlt} src={photoSrc(a.image)} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="aspect-[16/10] transition-transform duration-500 group-hover:scale-[1.03]" />
       <div className="flex flex-1 flex-col gap-1.5 p-4 sm:gap-2 sm:p-5">
         <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-brand sm:text-[13px]">{a.kicker}</span>

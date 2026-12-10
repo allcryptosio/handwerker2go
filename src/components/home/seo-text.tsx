@@ -41,7 +41,7 @@ export function SeoText({ citySlug }: { citySlug: string }) {
         </div>
         <ul className="grid gap-2.5 sm:gap-5 md:grid-cols-2">
           {points.map((p, i) => (
-            <li key={p.h} className="flex gap-3 rounded-card border border-line bg-white p-4 sm:gap-5 sm:rounded-panel sm:p-6">
+            <li key={p.h} className="flex gap-3 rounded-card card-chunky-sm bg-white p-4 sm:gap-5 sm:rounded-panel sm:p-6">
               <span aria-hidden className="text-[26px] font-extrabold leading-none text-mint-strong sm:text-[44px]">{String(i + 1).padStart(2, "0")}</span>
               <div className="flex flex-col gap-1 sm:gap-2">
                 <h3 className="text-[16px] font-bold text-ink sm:text-[20px]">{p.h}</h3>

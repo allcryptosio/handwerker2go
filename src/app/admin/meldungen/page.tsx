@@ -29,7 +29,7 @@ async function List() {
         <Link href="/admin" className="font-semibold text-brand underline">Zurück zu Admin</Link>
       </div>
       <p className="max-w-[760px] text-[15px] text-ink-soft">Jede Meldung zeitnah und sorgfältig prüfen. Bei Entfernen oder Einschränken erhält der Betroffene automatisch eine Begründung (Grund, Tatsachen, Widerspruchsmöglichkeit), der Meldende das Ergebnis.</p>
-      {rows.length === 0 ? <p className="rounded-panel border border-line bg-soft p-6">Keine Meldungen.</p> : (
+      {rows.length === 0 ? <p className="rounded-panel card-chunky bg-soft p-6">Keine Meldungen.</p> : (
         <ul className="flex flex-col gap-3">
           {rows.map((c) => (
             <li key={c.id} className={`flex flex-col gap-3 rounded-panel border p-5 ${c.status === "received" ? "border-[#e0a800] bg-[#fffbeb]" : "border-line"}`}>

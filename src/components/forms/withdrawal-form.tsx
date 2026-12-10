@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { withdrawalStep, type WithdrawalState } from "@/lib/actions/withdrawal-actions";
 import { FormAlert } from "./fields";
 
-const input = "min-h-12 w-full rounded-xl border-[1.5px] border-line-strong bg-white px-4 text-[16px] outline-none focus:border-brand aria-[invalid=true]:border-[#b42318]";
+const input = "min-h-12 w-full rounded-xl border-2 border-brand-dark/70 bg-white px-4 text-[16px] outline-none focus:border-brand aria-[invalid=true]:border-[#b42318]";
 const btn = "min-h-[52px] rounded-full bg-[#b42318] px-7 font-bold text-white hover:bg-[#8a1c12] disabled:opacity-60";
 
 function F({ name, label, type = "text", value, error, required = true, autoComplete }: { name: string; label: string; type?: string; value?: string; error?: string; required?: boolean; autoComplete?: string }) {
@@ -38,7 +38,7 @@ export function WithdrawalForm({ initial }: { initial: Record<string, string> })
 
   if (state.step === 3 && state.receipt) {
     return (
-      <div role="status" className="flex flex-col gap-3 rounded-panel border-[1.5px] border-brand bg-mint p-6">
+      <div role="status" className="flex flex-col gap-3 rounded-panel card-chunky bg-mint p-6">
         <h2 className="text-xl font-bold text-brand-dark">Widerruf eingegangen</h2>
         <p className="text-[16px]">Ihr Widerruf ist am {state.receipt.date} um {state.receipt.time} Uhr eingegangen. Wir haben Ihnen eine Eingangsbestätigung an {state.receipt.email} geschickt.</p>
       </div>
@@ -51,7 +51,7 @@ export function WithdrawalForm({ initial }: { initial: Record<string, string> })
         <Honeypot />
         <Carry values={v} />
         <FormAlert error={state.error} />
-        <dl className="grid gap-3 rounded-panel border border-line p-6 text-[16px] sm:grid-cols-[200px_1fr]">
+        <dl className="grid gap-3 rounded-panel card-chunky p-6 text-[16px] sm:grid-cols-[200px_1fr]">
           <dt className="text-muted">Name</dt><dd className="font-semibold">{v.name}</dd>
           <dt className="text-muted">Vertrag</dt><dd className="font-semibold">{state.summary.reference}</dd>
           {state.summary.details && (
@@ -78,7 +78,7 @@ export function WithdrawalForm({ initial }: { initial: Record<string, string> })
       <FormAlert error={state.error} />
       <F name="name" label="Ihr Name" value={v.name} error={e.name} autoComplete="name" />
       <F name="bookingNumber" label="Buchungsnummer" value={v.bookingNumber} error={e.bookingNumber} required={false} />
-      <fieldset className="flex flex-col gap-4 rounded-panel border border-line p-5">
+      <fieldset className="flex flex-col gap-4 rounded-panel card-chunky p-5">
         <legend className="px-1 text-sm font-semibold">Buchungsnummer nicht zur Hand? Dann bitte diese drei Angaben</legend>
         <F name="bookingDate" label="Datum der Buchung" type="date" value={v.bookingDate} error={e.bookingDate} required={false} />
         <F name="providerName" label="Betrieb" value={v.providerName} error={e.providerName} required={false} />

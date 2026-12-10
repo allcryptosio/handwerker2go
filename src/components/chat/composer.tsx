@@ -23,7 +23,7 @@ export function Composer({ conversationId }: { conversationId: string }) {
       <input type="hidden" name="conversationId" value={conversationId} />
       {s.error && <p role="alert" className="text-[14px] font-semibold text-[#b42318]">{s.error}</p>}
       {s.masked && <p className="rounded-xl bg-[#fff8e1] px-3 py-2 text-[13px] text-[#7a5b00]">Kontaktdaten in deiner Nachricht wurden ausgeblendet. Angebot und Bezahlung laufen nur über handwerker2go.</p>}
-      <div className="flex items-end gap-2 rounded-2xl border-[1.5px] border-line-strong bg-white p-2 focus-within:border-brand">
+      <div className="flex items-end gap-2 rounded-2xl border-2 border-brand-dark/70 bg-white p-2 focus-within:border-brand">
         <label className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-ink-soft hover:bg-soft" title="Fotos anhängen">
           <span className="sr-only">Fotos anhängen</span>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" /></svg>

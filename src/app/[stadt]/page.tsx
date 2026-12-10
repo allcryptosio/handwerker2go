@@ -45,7 +45,7 @@ export default async function CityPage({ params }: PageProps<"/[stadt]">) {
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((c) => (
             <li key={c.slug}>
-              <Link href={`/${city.slug}/${c.slug}`} className="group flex h-full flex-col gap-4 rounded-card border border-line p-6 transition-shadow hover:shadow-[0_6px_20px_rgba(11,46,31,0.08)]">
+              <Link href={`/${city.slug}/${c.slug}`} className="group flex h-full flex-col gap-4 rounded-card card-chunky-sm p-6 transition-shadow">
                 <span className={`inline-flex h-12 w-12 items-center justify-center rounded-full ${toneBg[c.tone]}`}>
                   <Icon name={c.icon} size={24} />
                 </span>

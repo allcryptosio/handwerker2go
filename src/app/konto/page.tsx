@@ -29,11 +29,11 @@ async function Account() {
   return (
     <>
       <h1 className="text-[clamp(32px,4vw,44px)] font-extrabold tracking-[-0.03em] text-brand-dark">Hallo {u.name}</h1>
-      <dl className="grid gap-4 rounded-panel border border-line p-6 sm:grid-cols-2">
+      <dl className="grid gap-4 rounded-panel card-chunky p-6 sm:grid-cols-2">
         <div><dt className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">Name</dt><dd className="mt-1 font-semibold">{u.name}</dd></div>
         <div><dt className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">E-Mail</dt><dd className="mt-1 font-semibold">{u.email}</dd></div>
       </dl>
-      <Link href="/nachrichten" className="flex items-center justify-between gap-3 rounded-panel border-[1.5px] border-brand p-5 hover:bg-mint">
+      <Link href="/nachrichten" className="flex items-center justify-between gap-3 rounded-panel card-chunky p-5 hover:bg-mint">
         <span>
           <span className="block text-lg font-bold">Nachrichten</span>
           <span className="block text-[14px] text-ink-soft">Anfragen, Angebote und Absprachen mit Betrieben</span>
@@ -52,7 +52,7 @@ async function Account() {
         ) : (
           <ul className="flex flex-col gap-2">
             {bookings.map((b) => (
-              <li key={b.id} className="flex flex-col gap-2 rounded-card border border-line p-2 sm:flex-row sm:items-center">
+              <li key={b.id} className="flex flex-col gap-2 rounded-card card-chunky-sm p-2 sm:flex-row sm:items-center">
                 <Link href={`/buchung/${b.id}`} className="flex flex-1 flex-wrap items-center justify-between gap-3 rounded-card p-2 hover:bg-soft">
                   <span>
                     <span className="block font-bold">{b.service_name}</span>

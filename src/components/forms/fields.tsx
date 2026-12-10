@@ -3,7 +3,7 @@
 import { useFormStatus } from "react-dom";
 
 const inputCls =
-  "min-h-12 w-full rounded-xl border-[1.5px] border-line-strong bg-white px-4 text-[16px] outline-none transition-colors focus:border-brand aria-[invalid=true]:border-[#b42318]";
+  "min-h-12 w-full rounded-xl border-2 border-brand-dark/70 bg-white px-4 text-[16px] outline-none transition-colors focus:border-brand aria-[invalid=true]:border-[#b42318]";
 
 export function Field({
   name, label, type = "text", error, hint, autoComplete, required = true, defaultValue, inputMode, textarea, rows = 5,

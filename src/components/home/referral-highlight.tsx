@@ -11,7 +11,7 @@ const figures = [
 /** Hinweis auf das Empfehlungsprogramm als dunkle Karte (Startseite und Seite für Betriebe) */
 export function ReferralCard({ title, text }: { title: string; text: string }) {
   return (
-    <div className="relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-panel bg-brand-dark p-7 text-white sm:p-9">
+    <div className="relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-panel card-chunky bg-brand-dark p-7 text-white sm:p-9">
       <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-brand/40 blur-3xl" />
       <div className="relative flex flex-col gap-3">
         <span className="self-start rounded-full bg-white/10 px-3 py-1 text-[12px] font-bold uppercase tracking-[0.06em] text-brand-light">Empfehlungsprogramm</span>
@@ -42,7 +42,7 @@ export function ReferralCard({ title, text }: { title: string; text: string }) {
 /** Breite Variante als Band, z. B. auf der Seite für Betriebe */
 export function ReferralBand({ title, text }: { title: string; text: string }) {
   return (
-    <div className="relative grid items-center gap-10 overflow-hidden rounded-panel bg-brand-dark p-7 text-white sm:p-10 lg:grid-cols-[1.25fr_1fr]">
+    <div className="relative grid items-center gap-10 overflow-hidden rounded-panel card-chunky bg-brand-dark p-7 text-white sm:p-10 lg:grid-cols-[1.25fr_1fr]">
       <div aria-hidden className="pointer-events-none absolute -left-24 -bottom-32 h-72 w-72 rounded-full bg-brand/40 blur-3xl" />
       <div className="relative flex flex-col gap-4">
         <span className="self-start rounded-full bg-white/10 px-3 py-1 text-[12px] font-bold uppercase tracking-[0.06em] text-brand-light">Empfehlungsprogramm</span>

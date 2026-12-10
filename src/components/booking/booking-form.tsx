@@ -66,7 +66,7 @@ export function BookingForm({
         </div>
       </fieldset>
 
-      <div className="flex flex-col gap-4 rounded-panel border border-line bg-soft p-5">
+      <div className="flex flex-col gap-4 rounded-panel card-chunky bg-soft p-5">
         <TermsCheckbox error={e.terms} />
         {needsConsent && <EarlyStartConsentCheckbox error={e.early_start_consent} />}
         <label className="flex items-start gap-3 text-[15px] leading-snug">

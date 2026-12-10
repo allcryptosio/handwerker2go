@@ -6,7 +6,7 @@ import { INSTANT_CONFIRM_TEXT } from "@/lib/legal/instant-confirm";
 
 const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 const TIMES = Array.from({ length: 37 }, (_, i) => `${String(5 + Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`); // 05:00–23:00
-const sel = "min-h-11 rounded-xl border-[1.5px] border-line-strong bg-white px-3 text-[15px] outline-none focus:border-brand";
+const sel = "min-h-11 rounded-xl border-2 border-brand-dark/70 bg-white px-3 text-[15px] outline-none focus:border-brand";
 const btn = "min-h-11 rounded-full bg-brand px-5 font-bold text-white transition-colors hover:bg-brand-dark disabled:opacity-60";
 
 function Status({ s }: { s: CalState }) {
@@ -127,7 +127,7 @@ export function ServicesForm({ rows }: { rows: ServiceRow[] }) {
         <div key={c} className="flex flex-col gap-2">
           <div className="text-[13px] font-bold uppercase tracking-[0.06em] text-muted">{c}</div>
           {rows.filter((r) => r.category === c).map((r) => (
-            <div key={r.id} className="grid items-center gap-2 rounded-card border border-line p-3 sm:grid-cols-[1fr_150px_150px]">
+            <div key={r.id} className="grid items-center gap-2 rounded-card card-chunky-sm p-3 sm:grid-cols-[1fr_150px_150px]">
               <label className="flex items-center gap-2 font-semibold">
                 <input type="checkbox" name={`offer_${r.id}`} defaultChecked={r.offered} className="h-5 w-5 accent-[#12704f]" />
                 {r.name}

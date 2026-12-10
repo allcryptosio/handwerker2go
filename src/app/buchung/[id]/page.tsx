@@ -81,7 +81,7 @@ async function Detail({ params, searchParams }: PageProps<"/buchung/[id]">) {
       </div>
 
       {sp.abgebrochen && b.status === "pending_payment" && (
-        <p className="rounded-card border border-line bg-soft p-4">Du hast die Bezahlung abgebrochen. Der Termin wird in Kürze wieder freigegeben.</p>
+        <p className="rounded-card card-chunky-sm bg-soft p-4">Du hast die Bezahlung abgebrochen. Der Termin wird in Kürze wieder freigegeben.</p>
       )}
       <section className={`rounded-panel border-[1.5px] p-6 ${s.tone}`}>
         <h2 className="text-lg font-bold">Status: {s.label}</h2>
@@ -89,7 +89,7 @@ async function Detail({ params, searchParams }: PageProps<"/buchung/[id]">) {
         {b.refunded_cents > 0 && <p className="mt-1 text-[15px]">Erstattet: {eur(b.refunded_cents)} über Stripe auf das ursprüngliche Zahlungsmittel.</p>}
       </section>
 
-      <section className="grid gap-4 rounded-panel border border-line p-6 sm:grid-cols-2">
+      <section className="grid gap-4 rounded-panel card-chunky p-6 sm:grid-cols-2">
         <div><div className="text-[13px] text-muted">Termin</div><div className="font-semibold">{when(start)} Uhr</div></div>
         <div><div className="text-[13px] text-muted">Einsatzort</div><div className="font-semibold">{b.street}, {b.postal_code} {b.city}</div></div>
         <div><div className="text-[13px] text-muted">Preis</div><div className="font-semibold">{b.price_type === "fixed" ? priceLine(b.price_cents, b.provider_tax_status) : "Besichtigung kostenlos und unverbindlich, Preis nach Angebot"}</div></div>
@@ -127,7 +127,7 @@ async function Detail({ params, searchParams }: PageProps<"/buchung/[id]">) {
       </section>
 
       {isCustomer && b.status !== "pending_payment" && (
-        <section className="flex flex-wrap items-center justify-between gap-3 rounded-panel border border-line p-5">
+        <section className="flex flex-wrap items-center justify-between gap-3 rounded-panel card-chunky p-5">
           <p className="text-[15px] text-ink-soft">Sie möchten diesen Vertrag widerrufen? Ein Grund ist nicht nötig.</p>
           <WithdrawButton bookingNumber={b.number} />
         </section>
@@ -138,14 +138,14 @@ async function Detail({ params, searchParams }: PageProps<"/buchung/[id]">) {
       )}
 
       {canReview && (
-        <section id="bewerten" className="flex scroll-mt-6 flex-col gap-3 rounded-panel border-[1.5px] border-brand p-6">
+        <section id="bewerten" className="flex scroll-mt-6 flex-col gap-3 rounded-panel card-chunky p-6">
           <h2 className="text-lg font-bold">Wie war&apos;s? Bewerte den Betrieb</h2>
           <ReviewForm bookingId={b.id} companyName={b.company_name} />
         </section>
       )}
 
       {review && (isCustomer || isProvider) && (
-        <section id="bewerten" className="flex scroll-mt-6 flex-col gap-2 rounded-panel border border-line p-6">
+        <section id="bewerten" className="flex scroll-mt-6 flex-col gap-2 rounded-panel card-chunky p-6">
           <h2 className="text-lg font-bold">{isCustomer ? "Deine Bewertung" : "Bewertung des Kunden"}</h2>
           <div className="text-[22px] leading-none text-star" aria-label={`${review.rating} von 5 Sternen`}>
             {"★".repeat(review.rating)}<span className="text-line-strong">{"★".repeat(5 - review.rating)}</span>
@@ -157,7 +157,7 @@ async function Detail({ params, searchParams }: PageProps<"/buchung/[id]">) {
       )}
 
       {isCustomer && ["confirmed", "requested"].includes(b.status) && (
-        <section className="flex flex-col gap-3 rounded-panel border border-line p-6">
+        <section className="flex flex-col gap-3 rounded-panel card-chunky p-6">
           <h2 className="text-lg font-bold">Stornieren</h2>
           <p className="text-[14px] text-muted">{cancellationNotice(b.price_type, b.price_cents, b.anfahrtskosten_cents)}</p>
           <p className="text-[15px] text-ink-soft">
@@ -169,7 +169,7 @@ async function Detail({ params, searchParams }: PageProps<"/buchung/[id]">) {
       )}
 
       {b.price_type === "quote" && (isProvider || isCustomer) && (offers.length > 0 || isProvider) && (
-        <section className="flex flex-col gap-3 rounded-panel border border-line p-6">
+        <section className="flex flex-col gap-3 rounded-panel card-chunky p-6">
           <h2 className="text-lg font-bold">Angebote</h2>
           {offers.length > 0 && (
             <ul className="flex flex-col gap-2">
@@ -213,7 +213,7 @@ function ProviderButton({ id, action, label, primary = false }: { id: string; ac
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="action" value={action} />
       <input type="hidden" name="back" value={`/dashboard/termine`} />
-      <button type="submit" className={primary ? "rounded-full bg-brand px-5 py-3 font-bold text-white hover:bg-brand-dark" : "rounded-full border-[1.5px] border-line-strong px-5 py-3 font-bold hover:bg-soft"}>
+      <button type="submit" className={primary ? "rounded-full bg-brand px-5 py-3 font-bold text-white hover:bg-brand-dark" : "rounded-full border-2 border-brand-dark/70 px-5 py-3 font-bold hover:bg-soft"}>
         {label}
       </button>
     </form>

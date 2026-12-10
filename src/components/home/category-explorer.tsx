@@ -15,7 +15,7 @@ export function CategoryExplorer({ categories, citySlug }: { categories: Explore
               href={`/${citySlug}/${c.slug}`}
               className="group flex min-w-0 flex-col items-center gap-1.5 px-1 pb-2 pt-2 text-[11.5px] font-semibold leading-tight text-ink-soft transition-colors hover:text-ink sm:min-w-[104px] sm:gap-2 sm:px-4 sm:pb-3 sm:pt-3.5 sm:text-sm"
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink transition-colors group-hover:bg-brand group-hover:text-white sm:h-11 sm:w-11">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-brand-dark bg-white text-ink shadow-[0_2px_0_var(--color-brand-dark)] transition-colors group-hover:bg-brand group-hover:text-white sm:h-12 sm:w-12">
                 <Icon name={c.icon} size={19} />
               </span>
               {c.label}

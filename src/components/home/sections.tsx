@@ -20,9 +20,9 @@ export function PopularProjects({ citySlug, cityName }: { citySlug: string; city
           <li key={x.title}>
             <Link
               href={`/${citySlug}/${x.category}`}
-              className="group flex h-full flex-col gap-2 rounded-2xl bg-white p-1.5 shadow-[0_1px_3px_rgba(11,46,31,0.06)] transition-shadow hover:shadow-[0_10px_28px_rgba(11,46,31,0.10)] sm:p-2"
+              className="group flex h-full flex-col gap-2 rounded-2xl card-chunky-sm lift bg-white p-1.5 sm:p-2"
             >
-              <PhotoSlot tone={x.tone} hint={x.photoHint} src={photoSrc(x.photoFile)} sizes="(min-width: 1024px) 25vw, 50vw" className="aspect-[4/3] rounded-xl" />
+              <PhotoSlot tone={x.tone} hint={x.photoHint} src={photoSrc(x.photoFile)} sizes="(min-width: 1024px) 25vw, 50vw" className="aspect-[4/3] rounded-xl border-2 border-brand-dark/80" />
               <span className="px-1.5 pb-1 text-[13.5px] font-bold leading-snug group-hover:text-brand sm:px-2 sm:pb-1.5 sm:text-[15px]">{x.title}</span>
             </Link>
           </li>
@@ -31,7 +31,7 @@ export function PopularProjects({ citySlug, cityName }: { citySlug: string; city
       <div className="mt-4 flex justify-end sm:mt-6">
         <Link
           href={`/${citySlug}`}
-          className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-5 py-2.5 text-[14px] font-bold transition-colors hover:bg-ink hover:text-white sm:text-[15px]"
+          className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-5 py-2.5 text-[14px] font-bold transition-colors hover:bg-ink hover:text-white sm:text-[15px]"
         >
           Alle Leistungen
           <Icon name="pfeil" size={16} strokeWidth={2.2} />
@@ -61,8 +61,8 @@ export function ReviewsIntro() {
             ["Einladung zur Bewertung", "Du bekommst eine E-Mail mit einem Link zu deiner Buchung."],
             ["1 bis 5 Sterne und ein paar Worte", "Deine Bewertung erscheint im Profil des Betriebs."],
           ].map(([t, d], i) => (
-            <li key={t} className="flex items-center gap-3 rounded-card bg-white p-3.5 sm:gap-4 sm:p-5">
-              <span className="inline-flex h-8 w-8 shrink-0 text-[14px] sm:h-9 sm:w-9 sm:text-base items-center justify-center rounded-full bg-brand font-extrabold text-white">
+            <li key={t} className="flex items-center gap-3 rounded-card card-chunky-sm bg-white p-3.5 sm:gap-4 sm:p-5">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-brand-dark bg-brand text-[14px] font-extrabold text-white sm:h-9 sm:w-9 sm:text-base">
                 {i + 1}
               </span>
               <span>
@@ -86,15 +86,17 @@ export function TrustBanner() {
   return (
     <section className="py-10 sm:py-[88px]">
       <Container>
-        <div className="flex flex-wrap overflow-hidden rounded-banner bg-mint">
+        <div className="flex flex-wrap overflow-hidden rounded-banner card-chunky bg-mint">
           <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-5 p-5 sm:gap-7 sm:p-16">
             <h2 className="text-[clamp(24px,3.6vw,46px)] font-extrabold leading-[1.1] tracking-[-0.03em] text-brand-dark">
               Sicher gebucht. Fair bezahlt.
             </h2>
             <ul className="flex flex-col gap-4 sm:gap-[22px]">
               {items.map((x) => (
-                <li key={x.t} className="flex gap-3 sm:gap-4">
-                  <Icon name={x.icon} size={24} strokeWidth={2} className="shrink-0 text-brand" />
+                <li key={x.t} className="flex items-start gap-3 sm:gap-4">
+                  <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-brand-dark bg-white shadow-[0_3px_0_var(--color-brand-dark)]">
+                    <Icon name={x.icon} size={21} strokeWidth={2.2} className="text-brand-dark" />
+                  </span>
                   <span>
                     <span className="block text-[16px] font-bold sm:text-lg">{x.t}</span>
                     <span className="mt-0.5 block text-[14px] leading-relaxed text-ink-soft sm:mt-1 sm:text-[15px]">{x.d}</span>
@@ -103,7 +105,7 @@ export function TrustBanner() {
               ))}
             </ul>
           </div>
-          <PhotoSlot tone="garten" hint="Foto: Handwerker übergibt fertige Arbeit" src={photoSrc("vertrauen-uebergabe.webp")} className="hidden min-h-[300px] flex-[1_1_380px] !bg-mint-strong md:block" />
+          <PhotoSlot tone="garten" hint="Foto: Handwerker übergibt fertige Arbeit" src={photoSrc("vertrauen-uebergabe.webp")} className="hidden min-h-[300px] flex-[1_1_380px] border-l-2 border-brand-dark !bg-mint-strong md:block" />
         </div>
       </Container>
     </section>
@@ -112,27 +114,29 @@ export function TrustBanner() {
 
 export function HowItWorks() {
   const steps = [
-    { t: "Leistung und Adresse wählen", d: "Sag uns, was zu tun ist und wo. Wir zeigen dir passende Betriebe in deiner Nähe.", hint: "Foto: Leistung auswählen", file: "ablauf-1-auswaehlen.webp" },
-    { t: "Betrieb und Termin aussuchen", d: "Vergleiche Preise, Bewertungen und freie Termine. Oder frag ein individuelles Angebot an.", hint: "Foto: Betriebe vergleichen", file: "ablauf-2-vergleichen.webp" },
-    { t: "Online bezahlen, fertig", d: "Du zahlst sicher online und bekommst sofort eine Bestätigung per E-Mail.", hint: "Foto: Fertig erledigt", file: "ablauf-3-erledigt.webp" },
+    { icon: "suche" as const, bg: "bg-[#d4f0df]", tilt: "md:-rotate-[1.2deg]", t: "Leistung und Ort wählen", d: "Sag uns, was zu tun ist und wo. Wir zeigen dir passende, geprüfte Betriebe in deiner Nähe." },
+    { icon: "angebot" as const, bg: "bg-[#eef7d6]", tilt: "md:rotate-[0.8deg] md:translate-y-3", t: "Termin buchen oder anfragen", d: "Festpreis direkt buchen. Bei größeren Aufträgen schickst du Fotos im Chat und bekommst ein Angebot." },
+    { icon: "karte" as const, bg: "bg-[#d2eeec]", tilt: "md:-rotate-[0.6deg]", t: "Online bezahlen, fertig", d: "Du zahlst sicher über Stripe und bekommst sofort die Bestätigung. Der Betrieb kommt zur vereinbarten Zeit." },
   ];
   return (
-    <section id="so-funktionierts" aria-labelledby="ablauf-titel" className="scroll-mt-6 pb-10 sm:pb-[88px]">
+    <section id="so-funktionierts" aria-labelledby="ablauf-titel" className="scroll-mt-6 pb-12 sm:pb-[96px]">
       <Container>
-        <h2 id="ablauf-titel" className={`${h2} mb-5 sm:mb-8`}>
+        <h2 id="ablauf-titel" className={`${h2} mb-6 sm:mb-10`}>
           So funktioniert’s
         </h2>
-        <ol className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-6">
+        <ol className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-7">
           {steps.map((s, i) => (
-            <li key={s.t} className="flex flex-col gap-1.5 rounded-card bg-soft p-4 md:gap-3.5 md:bg-transparent md:p-0">
-              <PhotoSlot tone="neutral" hint={s.hint} src={photoSrc(s.file)} sizes="33vw" className="hidden aspect-[16/10] rounded-card !bg-mint-soft md:block" />
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-[14px] font-extrabold text-white md:h-[34px] md:w-[34px] md:text-base">
-                  {i + 1}
+            <li key={s.t} className={`relative flex flex-col gap-3 rounded-[22px] card-chunky p-5 transition-transform duration-200 hover:rotate-0 sm:p-7 ${s.bg} ${s.tilt}`}>
+              <div className="flex items-start justify-between gap-4">
+                <span aria-hidden className="num-outline text-[54px] font-black leading-none tracking-[-0.04em] sm:text-[68px]">{String(i + 1).padStart(2, "0")}</span>
+                <span aria-hidden className="grid h-12 w-12 place-items-center rounded-2xl border-2 border-brand-dark bg-white shadow-[0_3px_0_var(--color-brand-dark)] sm:h-14 sm:w-14">
+                  <Icon name={s.icon} size={24} strokeWidth={2.2} className="text-brand-dark" />
                 </span>
-                <h3 className="text-[16px] font-bold md:text-[19px]">{s.t}</h3>
               </div>
-              <p className="pl-11 text-[14px] leading-relaxed text-ink-soft md:pl-0 md:text-[15px]">{s.d}</p>
+              <h3 className="mt-1 text-[21px] font-black leading-tight tracking-[-0.02em] text-brand-dark sm:text-[25px]">
+                <span className="sr-only">Schritt {i + 1}: </span>{s.t}
+              </h3>
+              <p className="text-[15px] leading-relaxed text-ink-soft sm:text-[16px]">{s.d}</p>
             </li>
           ))}
         </ol>
@@ -146,7 +150,7 @@ export function ProviderCta() {
   return (
     <section aria-label="Für Betriebe und Empfehlungspartner" className="border-t border-line bg-soft">
       <Container className="grid gap-5 py-14 sm:py-20 lg:grid-cols-2">
-        <div className="flex h-full flex-col justify-between gap-8 rounded-panel border border-line bg-white p-7 sm:p-9">
+        <div className="flex h-full flex-col justify-between gap-8 rounded-panel card-chunky bg-white p-7 sm:p-9">
           <div className="flex flex-col gap-3">
             <span className="self-start rounded-full bg-mint px-3 py-1 text-[12px] font-bold uppercase tracking-[0.06em] text-brand-dark">Für Betriebe</span>
             <h2 id="betriebe-titel" className="text-[clamp(24px,2.6vw,32px)] font-extrabold leading-tight tracking-[-0.02em] text-brand-dark">

@@ -39,7 +39,7 @@ async function Request({ params, searchParams }: PageProps<"/anfrage/[providerId
           <h1 className="text-[clamp(28px,3.4vw,40px)] font-extrabold tracking-[-0.03em] text-brand-dark">Beschreib deinen Auftrag</h1>
         </div>
         {!u ? (
-          <div className="flex flex-col gap-4 rounded-panel border border-line p-6">
+          <div className="flex flex-col gap-4 rounded-panel card-chunky p-6">
             <p className="text-[16px]">Um eine Anfrage zu senden, melde dich an oder lege kostenlos ein Kundenkonto an. Deine Auswahl bleibt erhalten.</p>
             <div className="flex flex-wrap gap-3">
               <Link href={`/anmelden?weiter=${encodeURIComponent(self)}`} className="rounded-full bg-brand px-5 py-3 font-bold text-white">Anmelden</Link>
@@ -47,7 +47,7 @@ async function Request({ params, searchParams }: PageProps<"/anfrage/[providerId
             </div>
           </div>
         ) : u.role !== "customer" ? (
-          <p className="rounded-panel border border-line p-6">Du bist als Betrieb oder Admin angemeldet. Anfragen können nur Kundenkonten senden.</p>
+          <p className="rounded-panel card-chunky p-6">Du bist als Betrieb oder Admin angemeldet. Anfragen können nur Kundenkonten senden.</p>
         ) : (
           <RequestForm providerId={prov.id} leistung={tpl?.slug ?? ""} postalCode={place?.postalCode ?? ""} wunsch={sp.wunsch ?? ""} />
         )}
@@ -55,7 +55,7 @@ async function Request({ params, searchParams }: PageProps<"/anfrage/[providerId
       </div>
 
       <aside className="order-1 lg:order-2">
-        <div className="sticky top-6 flex flex-col gap-4 rounded-panel border border-line bg-white p-6 shadow-[0_10px_30px_rgba(11,46,31,0.06)]">
+        <div className="sticky top-6 flex flex-col gap-4 rounded-panel card-chunky bg-white p-6">
           <div className="flex items-center gap-3">
             {prov.logo_key ? (
               // eslint-disable-next-line @next/next/no-img-element

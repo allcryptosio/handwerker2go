@@ -29,7 +29,7 @@ export async function ConversationList({ as }: { as: ChatRole }) {
     );
   }
   return (
-    <ul className="flex flex-col divide-y divide-line rounded-panel border border-line">
+    <ul className="flex flex-col divide-y divide-line rounded-panel card-chunky">
       {rows.map((r) => {
         const read = (as === "provider" ? r.provider_read_at : r.customer_read_at) as Date | null;
         const unread = r.last_role !== as && r.last_role !== null && (!read || new Date(read) < new Date(r.last_message_at));

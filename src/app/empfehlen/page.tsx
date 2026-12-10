@@ -100,8 +100,8 @@ export default function EmpfehlenPage() {
           <h2 id="ablauf-titel" className={h2}>So funktioniert’s</h2>
           <ol className="grid gap-4 md:grid-cols-3">
             {steps.map((s, i) => (
-              <li key={s.t} className="flex flex-col gap-3 rounded-panel bg-white p-6">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand font-extrabold text-white">{i + 1}</span>
+              <li key={s.t} className="flex flex-col gap-3 rounded-panel card-chunky-sm bg-white p-6">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-brand-dark bg-mint font-extrabold text-brand-dark shadow-[0_2px_0_var(--color-brand-dark)]">{i + 1}</span>
                 <span className="text-[17px] font-bold">{s.t}</span>
                 <span className="text-[15px] leading-relaxed text-ink-soft">{s.d}</span>
               </li>
@@ -121,7 +121,7 @@ export default function EmpfehlenPage() {
           </div>
           <div className="grid gap-5 md:grid-cols-3">
             {tiers.map((t, i) => (
-              <div key={t.range} className={`flex flex-col gap-4 rounded-panel p-7 ${i === tiers.length - 1 ? "bg-brand-dark text-white" : "border border-line bg-white"}`}>
+              <div key={t.range} className={`flex flex-col gap-4 rounded-panel p-7 ${i === tiers.length - 1 ? "card-chunky bg-brand-dark text-white" : "card-chunky bg-white"}`}>
                 <span className={`text-xs font-semibold uppercase tracking-[0.06em] ${i === tiers.length - 1 ? "text-brand-light" : "text-muted"}`}>Stufe {i + 1}</span>
                 <span className="text-[17px] font-bold">{t.range} im Monat</span>
                 <span className="text-[44px] font-extrabold leading-none tracking-[-0.03em]">{t.share}</span>
@@ -137,8 +137,8 @@ export default function EmpfehlenPage() {
       <section aria-labelledby="potenzial-titel" className="bg-mint">
         <Container className="flex flex-col gap-8 py-20">
           <h2 id="potenzial-titel" className={h2}>Dein monatliches Verdienstpotenzial</h2>
-          <div className="overflow-x-auto rounded-panel bg-white">
-            <table className="w-full min-w-[560px] text-left text-[16px]">
+          <div className="overflow-x-auto rounded-panel card-chunky bg-white">
+            <table className="table-clean w-full min-w-[560px] text-left text-[16px]">
               <thead>
                 <tr className="border-b border-line text-xs font-semibold uppercase tracking-[0.06em] text-muted">
                   <th className="px-6 py-4">Auftragsvolumen im Monat</th>
@@ -187,7 +187,7 @@ export default function EmpfehlenPage() {
           <h2 id="fragen-titel" className={h2}>Häufige Fragen</h2>
           <div className="flex flex-col gap-3">
             {faq.map((f) => (
-              <details key={f.q} className="group rounded-card border border-line bg-white px-5 py-4">
+              <details key={f.q} className="group rounded-card card-chunky-sm bg-white px-5 py-4">
                 <summary className="cursor-pointer list-none font-bold marker:hidden">
                   <span className="flex items-center justify-between gap-4">{f.q}<span aria-hidden className="text-brand transition-transform group-open:rotate-45">+</span></span>
                 </summary>

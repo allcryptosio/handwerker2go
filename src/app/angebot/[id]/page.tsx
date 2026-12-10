@@ -42,8 +42,8 @@ async function Offer({ params, searchParams }: PageProps<"/angebot/[id]">) {
           <Link href={isCustomer ? `/nachrichten/${o.conversation_id}` : `/dashboard/nachrichten/${o.conversation_id}`} className="text-[14px] font-semibold text-brand underline">Zurück zum Chat</Link>
         )}
       </div>
-      {sp.abgebrochen && <p className="rounded-card border border-line bg-soft p-4">Du hast die Bezahlung abgebrochen. Das Angebot ist noch nicht angenommen.</p>}
-      <section className="flex flex-col gap-3 rounded-panel border border-line p-6">
+      {sp.abgebrochen && <p className="rounded-card card-chunky-sm bg-soft p-4">Du hast die Bezahlung abgebrochen. Das Angebot ist noch nicht angenommen.</p>}
+      <section className="flex flex-col gap-3 rounded-panel card-chunky p-6">
         <ul className="flex flex-col divide-y divide-line">
           {items.map((x, i) => (
             <li key={i} className="flex justify-between gap-4 py-2 text-[15px]"><span>{x.text}</span><span className="font-semibold tabular-nums">{eur(x.cents)}</span></li>
@@ -63,7 +63,7 @@ async function Offer({ params, searchParams }: PageProps<"/angebot/[id]">) {
         <AcceptOfferForm offerId={o.id} needsConsent={needsEarlyStartConsent(new Date(), new Date(o.planned_start))} cancellationText={cancellationNotice("fixed", o.price_cents, o.anfahrtskosten_cents)}
           address={o.inspection_booking_id ? undefined : { postal_code: o.c_postal ?? "", city: o.c_city ?? "", contact_name: o.customer_name ?? "" }} />
       ) : (
-        <p className="rounded-panel border border-line bg-soft p-5 text-[15px]">
+        <p className="rounded-panel card-chunky bg-soft p-5 text-[15px]">
           {o.status === "accepted" ? <>Dieses Angebot ist angenommen. <Link className="underline" href={`/buchung/${o.accepted_booking_id}`}>Zur Buchung</Link></> : "Dieses Angebot kann nicht mehr angenommen werden."}
         </p>
       )}

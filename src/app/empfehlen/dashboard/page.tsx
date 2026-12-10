@@ -74,7 +74,7 @@ async function Dashboard() {
           [`Stufe ${monthName(new Date().toISOString().slice(0, 7))}`, formatPercent(currentRate)],
           ["Auszahlbares Guthaben", formatCents(Math.max(statement.balanceCents, 0))],
         ].map(([k, v]) => (
-          <div key={k} className="rounded-panel border border-line p-5">
+          <div key={k} className="rounded-panel card-chunky p-5">
             <div className={label}>{k}</div>
             <div className="mt-1 text-[26px] font-extrabold tracking-[-0.02em]">{v}</div>
           </div>
@@ -84,7 +84,7 @@ async function Dashboard() {
         <p className="-mt-2 text-[14px] text-muted">Vorläufig im laufenden Monat: {formatCents(statement.openCents)}. Wird nach Monatsende abgerechnet.</p>
       )}
       {payoutMissing && (
-        <p className="rounded-panel border-[1.5px] border-brand bg-mint p-5 text-[15px] text-brand-dark">
+        <p className="rounded-panel card-chunky bg-mint p-5 text-[15px] text-brand-dark">
           Trag unten deine Auszahlungsdaten ein, damit wir dein Guthaben ab {formatCents(affiliateTerms.minPayoutCents)} überweisen können.
         </p>
       )}
@@ -94,8 +94,8 @@ async function Dashboard() {
         {statement.months.length === 0 ? (
           <p className="rounded-panel bg-soft p-6 text-[15px] text-ink-soft">Noch keine vergütungsfähigen Aufträge. Sobald deine Betriebe Aufträge abschließen, siehst du sie hier.</p>
         ) : (
-          <div className="overflow-x-auto rounded-panel border border-line">
-            <table className="w-full min-w-[560px] text-left text-[15px]">
+          <div className="overflow-x-auto rounded-panel card-chunky">
+            <table className="table-clean w-full min-w-[560px] text-left text-[15px]">
               <thead>
                 <tr className="border-b border-line text-xs font-semibold uppercase tracking-[0.06em] text-muted">
                   <th className="px-5 py-3">Monat</th><th className="px-5 py-3 text-right">Aufträge</th><th className="px-5 py-3 text-right">Volumen</th>
@@ -131,7 +131,7 @@ async function Dashboard() {
             {providers.map((p, i) => {
               const until = p.first_paid ? new Date(new Date(p.first_paid).setMonth(new Date(p.first_paid).getMonth() + affiliateTerms.months)) : null;
               return (
-                <li key={i} className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line px-5 py-4">
+                <li key={i} className="flex flex-wrap items-center justify-between gap-3 rounded-card card-chunky-sm px-5 py-4">
                   <span className="font-bold">{p.company_name}</span>
                   <span className="flex flex-wrap items-center gap-3 text-[14px] text-ink-soft">
                     <span className="rounded-full bg-soft px-2.5 py-1 text-[12px] font-bold">{providerStatus[p.status] ?? p.status}</span>
@@ -149,7 +149,7 @@ async function Dashboard() {
           <h2 className="text-xl font-bold">Auszahlungen</h2>
           <ul className="flex flex-col gap-2">
             {payouts.map((p, i) => (
-              <li key={i} className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line px-5 py-3 text-[15px]">
+              <li key={i} className="flex flex-wrap items-center justify-between gap-3 rounded-card card-chunky-sm px-5 py-3 text-[15px]">
                 <span>{date(new Date(p.paid_at))}{p.reference ? `, ${p.reference}` : ""}</span>
                 <span className="font-bold tabular-nums">{formatCents(p.amount_cents)}</span>
               </li>
@@ -158,7 +158,7 @@ async function Dashboard() {
         </section>
       )}
 
-      <section className="flex flex-col gap-4 rounded-panel border border-line p-6">
+      <section className="flex flex-col gap-4 rounded-panel card-chunky p-6">
         <h2 className="text-xl font-bold">Auszahlungsdaten</h2>
         <AffiliatePayoutForm initial={{ payout_name: a.payout_name, iban: a.iban, street: a.street, postal_code: a.postal_code, city: a.city, tax_status: a.tax_status, vat_id: a.vat_id }} />
         <p className="text-[13px] text-muted">

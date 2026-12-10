@@ -48,7 +48,7 @@ async function Appointments() {
   for (const r of upcoming) groups.set(day(new Date(r.starts_at)), [...(groups.get(day(new Date(r.starts_at))) ?? []), r]);
 
   const Item = ({ r }: { r: (typeof rows)[number] }) => (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-card border border-line bg-white p-4">
+    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-card card-chunky-sm bg-white p-4">
       <div className="w-[92px] shrink-0">
         <div className="text-[17px] font-bold tabular-nums">{hm(new Date(r.starts_at))}</div>
         <div className="text-[13px] text-muted">bis {hm(new Date(r.ends_at))}</div>
@@ -64,7 +64,7 @@ async function Appointments() {
           {(["confirm", "decline"] as const).map((a) => (
             <form key={a} action={providerBookingAction}>
               <input type="hidden" name="id" value={r.id} /><input type="hidden" name="action" value={a} /><input type="hidden" name="back" value="/dashboard/termine" />
-              <button type="submit" className={a === "confirm" ? "rounded-full bg-brand px-4 py-2 font-bold text-white" : "rounded-full border-[1.5px] border-line-strong px-4 py-2 font-bold"}>
+              <button type="submit" className={a === "confirm" ? "rounded-full bg-brand px-4 py-2 font-bold text-white" : "rounded-full border-2 border-brand-dark/70 px-4 py-2 font-bold"}>
                 {a === "confirm" ? "Bestätigen" : "Ablehnen"}
               </button>
             </form>

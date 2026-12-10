@@ -99,7 +99,7 @@ async function Admin({ searchParams }: { searchParams: Promise<Record<string, st
       </div>
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[["Kunden", stats.customers], ["Betriebe", stats.providers], ["Aktive Betriebe", stats.active], ["Warten auf Prüfung", stats.pending]].map(([k, v]) => (
-          <div key={k} className="rounded-card border border-line p-4"><dt className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">{k}</dt><dd className="mt-1 text-2xl font-extrabold">{v}</dd></div>
+          <div key={k} className="rounded-card card-chunky-sm p-4"><dt className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">{k}</dt><dd className="mt-1 text-2xl font-extrabold">{v}</dd></div>
         ))}
       </dl>
       {outbox > 0 && (
@@ -130,7 +130,7 @@ async function Admin({ searchParams }: { searchParams: Promise<Record<string, st
       {affiliates.length === 0 && <p className="text-muted">Noch keine Empfehlungspartner. Anmeldung unter /empfehlen.</p>}
       <ul className="flex flex-col gap-3">
         {affiliates.map((a) => (
-          <li key={a.id} className="rounded-panel border border-line p-5">
+          <li key={a.id} className="rounded-panel card-chunky p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-lg font-bold">{a.name}{a.company ? `, ${a.company}` : ""}</h3>
               <span className="flex flex-wrap gap-2">
@@ -149,17 +149,17 @@ async function Admin({ searchParams }: { searchParams: Promise<Record<string, st
                 <form action={recordAffiliatePayout} className="flex flex-wrap items-end gap-3">
                   <input type="hidden" name="affiliate_id" value={a.id} />
                   <label className="flex flex-col gap-1 text-sm font-semibold">Betrag in € (Guthaben {formatCents(a.st.balanceCents)}{a.st.payable ? "" : `, unter ${formatCents(affiliateTerms.minPayoutCents)}`})
-                    <input name="amount" defaultValue={(a.st.balanceCents / 100).toFixed(2).replace(".", ",")} className="min-h-11 w-[160px] rounded-xl border-[1.5px] border-line-strong px-3 font-normal" />
+                    <input name="amount" defaultValue={(a.st.balanceCents / 100).toFixed(2).replace(".", ",")} className="min-h-11 w-[160px] rounded-xl border-2 border-brand-dark/70 px-3 font-normal" />
                   </label>
                   <label className="flex flex-col gap-1 text-sm font-semibold">Verwendungszweck
-                    <input name="reference" maxLength={140} className="min-h-11 w-[220px] rounded-xl border-[1.5px] border-line-strong px-3 font-normal" />
+                    <input name="reference" maxLength={140} className="min-h-11 w-[220px] rounded-xl border-2 border-brand-dark/70 px-3 font-normal" />
                   </label>
                   <button className="min-h-11 rounded-full bg-brand px-5 font-bold text-white hover:bg-brand-dark">Überweisung erfasst</button>
                 </form>
               )}
               <form action={setAffiliateStatus}>
                 <input type="hidden" name="affiliate_id" value={a.id} />
-                <button name="status" value={a.status === "blocked" ? "active" : "blocked"} className="min-h-11 rounded-full border-[1.5px] border-line-strong px-5 font-bold">
+                <button name="status" value={a.status === "blocked" ? "active" : "blocked"} className="min-h-11 rounded-full border-2 border-brand-dark/70 px-5 font-bold">
                   {a.status === "blocked" ? "Entsperren" : "Sperren"}
                 </button>
               </form>
@@ -171,7 +171,7 @@ async function Admin({ searchParams }: { searchParams: Promise<Record<string, st
       {providers.length === 0 && <p className="text-muted">Noch keine Registrierungen.</p>}
       <ul className="flex flex-col gap-4">
         {providers.map((p) => (
-          <li key={p.id} className="rounded-panel border border-line p-6">
+          <li key={p.id} className="rounded-panel card-chunky p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-xl font-bold">{p.company_name}</h3>
               <span className="flex flex-wrap gap-2">
@@ -204,7 +204,7 @@ async function Admin({ searchParams }: { searchParams: Promise<Record<string, st
             <form action={decideProvider} className="mt-5 flex flex-wrap items-end gap-3">
               <input type="hidden" name="providerId" value={p.id} />
               <label className="flex min-w-[240px] flex-1 flex-col gap-1 text-sm font-semibold">Begründung (Pflicht bei Ablehnung oder Sperre, geht per E-Mail an den Betrieb)
-                <input name="reason" maxLength={500} className="min-h-11 rounded-xl border-[1.5px] border-line-strong px-3 font-normal" />
+                <input name="reason" maxLength={500} className="min-h-11 rounded-xl border-2 border-brand-dark/70 px-3 font-normal" />
               </label>
               {p.status !== "approved" && <button name="decision" value="approve" className="min-h-11 rounded-full bg-brand px-5 font-bold text-white hover:bg-brand-dark">Freischalten</button>}
               {p.status === "pending" && <button name="decision" value="reject" className="min-h-11 rounded-full border-[1.5px] border-[#b42318] px-5 font-bold text-[#b42318]">Ablehnen</button>}
@@ -213,14 +213,14 @@ async function Admin({ searchParams }: { searchParams: Promise<Record<string, st
             <form action={setPartnerCode} className="mt-3 flex flex-wrap items-end gap-3">
               <input type="hidden" name="providerId" value={p.id} />
               <label className="flex flex-col gap-1 text-sm font-semibold">Partnercode (leer = Standardkonditionen)
-                <input name="partner_code" defaultValue={p.partner_code ?? ""} maxLength={30} className="min-h-11 w-[200px] rounded-xl border-[1.5px] border-line-strong px-3 font-normal uppercase" />
+                <input name="partner_code" defaultValue={p.partner_code ?? ""} maxLength={30} className="min-h-11 w-[200px] rounded-xl border-2 border-brand-dark/70 px-3 font-normal uppercase" />
               </label>
               <button className="min-h-11 rounded-full border-[1.5px] border-brand px-5 font-bold text-brand hover:bg-mint">Code speichern</button>
             </form>
             <form action={assignAffiliate} className="mt-3 flex flex-wrap items-end gap-3">
               <input type="hidden" name="provider_id" value={p.id} />
               <label className="flex flex-col gap-1 text-sm font-semibold">Empfohlen von (Code, leer = keiner)
-                <input name="code" defaultValue={p.affiliate_code ?? ""} maxLength={16} className="min-h-11 w-[200px] rounded-xl border-[1.5px] border-line-strong px-3 font-normal uppercase" />
+                <input name="code" defaultValue={p.affiliate_code ?? ""} maxLength={16} className="min-h-11 w-[200px] rounded-xl border-2 border-brand-dark/70 px-3 font-normal uppercase" />
               </label>
               <button className="min-h-11 rounded-full border-[1.5px] border-brand px-5 font-bold text-brand hover:bg-mint">Zuordnung speichern</button>
             </form>

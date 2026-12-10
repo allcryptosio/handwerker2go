@@ -41,7 +41,7 @@ async function Calendar() {
     offered: s.offered === true, priceCents: s.price_cents, duration: s.dur,
   }));
   const offeredCount = rows.filter((r) => r.offered).length;
-  const card = "flex flex-col gap-4 rounded-panel border border-line p-6";
+  const card = "flex flex-col gap-4 rounded-panel card-chunky p-6";
 
   return (
     <>

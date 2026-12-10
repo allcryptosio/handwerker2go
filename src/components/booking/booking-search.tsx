@@ -122,7 +122,7 @@ export function BookingSearch({
       aria-label="Handwerker suchen und buchen"
       className={`relative w-full ${compact ? "max-w-[1040px]" : "max-w-[980px]"}`}
     >
-      <div className="flex flex-col divide-y divide-line overflow-hidden rounded-[22px] border-[1.5px] border-line-strong bg-white text-left shadow-[0_10px_30px_rgba(11,46,31,0.10)] sm:flex-row sm:items-stretch sm:divide-y-0 sm:overflow-visible sm:rounded-full sm:p-1.5">
+      <div className="flex flex-col divide-y divide-line overflow-hidden rounded-[22px] border-2 border-brand-dark/70 bg-white text-left shadow-[0_10px_30px_rgba(11,46,31,0.10)] sm:flex-row sm:items-stretch sm:divide-y-0 sm:overflow-visible sm:rounded-full sm:p-1.5">
         {/* Leistung */}
         <div className={`${seg} ${panel === "service" ? active : ""} sm:flex-[1.4]`}>
           <div className={field}>
@@ -317,7 +317,7 @@ function Popover({ children, title, onClose, wide = false, search, inputRef }: {
       <div data-bs-sheet role="dialog" aria-label={title} className="fixed inset-0 z-[60] flex flex-col bg-white">
         <div className="shrink-0 border-b border-line bg-white px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
           {header}
-          <div className="mt-2 flex items-center gap-2 rounded-xl border-[1.5px] border-line-strong bg-white px-3 focus-within:border-brand">
+          <div className="mt-2 flex items-center gap-2 rounded-xl border-2 border-brand-dark/70 bg-white px-3 focus-within:border-brand">
             <Icon name="suche" size={17} strokeWidth={2.4} />
             <input ref={inputRef} value={search.value} onChange={(e) => search.onChange(e.target.value)} placeholder={search.placeholder}
               autoComplete="off" enterKeyHint="done" onKeyDown={(e) => e.key === "Enter" && onClose?.()}

@@ -26,7 +26,7 @@ export default function RankingPage() {
         </p>
         <ol className="flex flex-col gap-3">
           {rankingCriteria.map((c, i) => (
-            <li key={c.title} className="flex gap-4 rounded-card border border-line p-5">
+            <li key={c.title} className="flex gap-4 rounded-card card-chunky-sm p-5">
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand font-extrabold text-white">
                 {i + 1}
               </span>

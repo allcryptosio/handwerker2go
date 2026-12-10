@@ -17,7 +17,7 @@ export function ProviderRegisterForm({ categories }: { categories: { slug: strin
   }, [state]);
   if (state.ok) return <FormAlert message={state.message} />;
   const e = state.fieldErrors ?? {};
-  const section = "flex flex-col gap-5 rounded-panel border border-line bg-white p-6 sm:p-8";
+  const section = "flex flex-col gap-5 rounded-panel card-chunky bg-white p-6 sm:p-8";
   const h = "text-xl font-extrabold tracking-[-0.02em] text-brand-dark";
   return (
     <form action={action} className="flex flex-col gap-6" noValidate>
@@ -86,7 +86,7 @@ export function ProviderRegisterForm({ categories }: { categories: { slug: strin
           <span className="text-sm font-semibold">Welche Leistungen bietest du an?</span>
           <div className="flex flex-wrap gap-2.5">
             {categories.map((c) => (
-              <label key={c.slug} className="inline-flex cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-line-strong px-4 py-2.5 text-[15px] font-semibold has-[:checked]:border-brand has-[:checked]:bg-mint">
+              <label key={c.slug} className="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-brand-dark/70 px-4 py-2.5 text-[15px] font-semibold has-[:checked]:border-brand has-[:checked]:bg-mint">
                 <input type="checkbox" name="categories" value={c.slug} className="h-4 w-4 accent-[#12704f]" />
                 {c.label}
               </label>

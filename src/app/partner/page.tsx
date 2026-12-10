@@ -93,7 +93,7 @@ export default function PartnerLandingPage() {
               du am besten kannst: dein Handwerk.
             </p>
             <div className="flex flex-wrap items-center gap-4">
-              <Link href="/partner/registrieren" className="rounded-full bg-white px-7 py-4 font-bold text-brand-dark transition-colors hover:bg-mint">
+              <Link href="/partner/registrieren" className="rounded-full border-2 border-white bg-white px-7 py-4 font-bold text-brand-dark shadow-[0_4px_0_var(--color-brand-light)] transition-transform hover:-translate-y-0.5 hover:bg-mint">
                 Jetzt Partner werden
               </Link>
               <span className="text-[15px] text-[#cfe3d7]">{waiver ? `Bis ${feeWaiverLabel} kein Monatsbeitrag` : `${p.introMonths} Monate ohne Grundgebühr`}</span>
@@ -120,7 +120,7 @@ export default function PartnerLandingPage() {
         <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((f) => (
             <li key={f.t} className="flex flex-col gap-3">
-              <Icon name={f.icon} size={30} className="text-brand" />
+              <span className="grid size-12 place-items-center rounded-2xl border-2 border-brand-dark bg-mint text-brand-dark shadow-[0_3px_0_var(--color-brand-dark)]"><Icon name={f.icon} size={24} /></span>
               <span className="text-lg font-bold">{f.t}</span>
               <span className="text-[15px] leading-relaxed text-ink-soft">{f.d}</span>
             </li>
@@ -133,8 +133,8 @@ export default function PartnerLandingPage() {
           <h2 id="ablauf-titel" className={h2}>In fünf Schritten startklar</h2>
           <ol className="grid gap-4 md:grid-cols-5">
             {steps.map((s, i) => (
-              <li key={s.t} className="flex flex-col gap-3 rounded-panel bg-white p-6">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand font-extrabold text-white">{i + 1}</span>
+              <li key={s.t} className="flex flex-col gap-3 rounded-panel card-chunky-sm bg-white p-6">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-brand-dark bg-mint font-extrabold text-brand-dark shadow-[0_2px_0_var(--color-brand-dark)]">{i + 1}</span>
                 <span className="text-[17px] font-bold">{s.t}</span>
                 <span className="text-[15px] leading-relaxed text-ink-soft">{s.d}</span>
               </li>
@@ -154,7 +154,7 @@ export default function PartnerLandingPage() {
           </div>
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {protections.map((x) => (
-              <li key={x.t} className="flex flex-col gap-2 rounded-panel border border-line p-6">
+              <li key={x.t} className="flex flex-col gap-2 rounded-panel card-chunky p-6">
                 <span className="flex items-center gap-2 text-[17px] font-bold"><span aria-hidden className="h-2 w-2 rounded-full bg-brand" />{x.t}</span>
                 <span className="text-[15px] leading-relaxed text-ink-soft">{x.d}</span>
               </li>
@@ -168,7 +168,7 @@ export default function PartnerLandingPage() {
           <h2 id="konditionen-titel" className={h2}>Konditionen</h2>
           <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">{/* bei Startaktion: Einführung, Monatlich, Aktionskarte */}
             {plans.map((pl) => (
-              <li key={pl.name} className={`flex flex-col gap-4 rounded-panel bg-white p-7 ${pl.highlight ? "outline-2 outline-brand" : ""}`}>
+              <li key={pl.name} className={`flex flex-col gap-4 rounded-panel card-chunky bg-white p-7 ${pl.highlight ? "bg-mint" : ""}`}>
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-lg font-bold">{pl.name}</span>
                   {pl.highlight && <span className="rounded-full bg-mint px-3 py-1 text-xs font-bold text-brand-dark">{pl.highlight}</span>}
@@ -190,7 +190,7 @@ export default function PartnerLandingPage() {
               </li>
             ))}
             {waiver && (
-              <li className="flex flex-col justify-between gap-6 rounded-panel bg-brand-dark p-7 text-white">
+              <li className="flex flex-col justify-between gap-6 rounded-panel card-chunky bg-brand-dark p-7 text-white">
                 <div className="flex flex-col gap-4">
                   <span className="self-start rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-brand-light">Startaktion</span>
                   <p className="text-[28px] font-extrabold leading-tight tracking-[-0.02em]">Kein Monatsbeitrag bis {feeWaiverLabel}</p>
@@ -214,7 +214,7 @@ export default function PartnerLandingPage() {
               </div>
             ))}
           </dl>
-          <div id="umsatzsteuer" className="mt-12 grid gap-x-10 gap-y-6 rounded-panel border-[1.5px] border-brand bg-white p-7 sm:p-9 lg:grid-cols-[1fr_1.6fr]">
+          <div id="umsatzsteuer" className="mt-12 grid gap-x-10 gap-y-6 rounded-panel card-chunky bg-white p-7 sm:p-9 lg:grid-cols-[1fr_1.6fr]">
             <div className="flex flex-col gap-4">
               <span className="self-start rounded-full bg-mint px-3 py-1 text-xs font-bold text-brand-dark">Umsatzsteuer</span>
               <h3 className="text-[26px] font-extrabold leading-tight tracking-[-0.02em]">Für dich ein Nullsummenspiel</h3>
@@ -229,7 +229,7 @@ export default function PartnerLandingPage() {
                 ["Neutral beim Finanzamt", "Anmelden und als Vorsteuer abziehen, im selben Schritt. Ergebnis: 0 €."],
               ].map(([t, d], i) => (
                 <li key={t} className="flex flex-col gap-2">
-                  <span className="grid size-9 place-items-center rounded-full bg-brand text-sm font-extrabold text-white">{i + 1}</span>
+                  <span className="grid size-10 place-items-center rounded-full border-2 border-brand-dark bg-mint text-sm font-extrabold text-brand-dark shadow-[0_2px_0_var(--color-brand-dark)]">{i + 1}</span>
                   <span className="mt-1 text-[17px] font-bold">{t}</span>
                   <span className="text-[15px] leading-relaxed text-ink-soft">{d}</span>
                 </li>
@@ -247,7 +247,7 @@ export default function PartnerLandingPage() {
           <h2 id="fragen-titel" className={h2}>Häufige Fragen</h2>
           <div className="flex flex-col gap-3">
             {faq.map((f) => (
-              <details key={f.q} className="group rounded-card border border-line px-5 py-4">
+              <details key={f.q} className="group rounded-card card-chunky-sm px-5 py-4">
                 <summary className="cursor-pointer list-none font-bold marker:hidden">
                   <span className="flex items-center justify-between gap-4">{f.q}<span aria-hidden className="text-brand transition-transform group-open:rotate-45">+</span></span>
                 </summary>
@@ -282,7 +282,7 @@ export default function PartnerLandingPage() {
       <section className="bg-brand-dark text-white">
         <Container className="flex flex-wrap items-center justify-between gap-6 py-16">
           <h2 className="text-[clamp(26px,3vw,38px)] font-extrabold tracking-[-0.03em]">Bereit für neue Aufträge?</h2>
-          <Link href="/partner/registrieren" className="rounded-full bg-white px-7 py-4 font-bold text-brand-dark transition-colors hover:bg-mint">
+          <Link href="/partner/registrieren" className="rounded-full border-2 border-white bg-white px-7 py-4 font-bold text-brand-dark shadow-[0_4px_0_var(--color-brand-light)] transition-transform hover:-translate-y-0.5 hover:bg-mint">
             Jetzt Partner werden
           </Link>
         </Container>

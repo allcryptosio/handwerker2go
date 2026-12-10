@@ -117,7 +117,7 @@ export default async function CategoryCityPage({ params }: PageProps<"/[stadt]/[
           <ul className="mt-4 flex flex-wrap gap-2.5">
             {others.map((c) => (
               <li key={c.slug}>
-                <Link href={`/${city.slug}/${c.slug}`} className="inline-block rounded-full border-[1.5px] border-line-strong px-4 py-2.5 text-[15px] font-semibold hover:border-brand hover:text-brand">
+                <Link href={`/${city.slug}/${c.slug}`} className="inline-block rounded-full border-2 border-brand-dark/70 px-4 py-2.5 text-[15px] font-semibold hover:border-brand hover:text-brand">
                   {c.trade} {city.name}
                 </Link>
               </li>

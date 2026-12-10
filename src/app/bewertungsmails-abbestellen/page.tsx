@@ -18,7 +18,7 @@ async function OptOut({ searchParams }: PageProps<"/bewertungsmails-abbestellen"
     if (r.rowCount) await audit(db, { actorRole: "anon", action: "review_mails.opt_out", entity: "review_mail_blocklist", after: { via: "link" } });
   });
   return (
-    <p role="status" className="rounded-card border-[1.5px] border-brand bg-mint p-4 text-[16px]">
+    <p role="status" className="rounded-card card-chunky-sm bg-mint p-4 text-[16px]">
       Erledigt. Sie erhalten keine Bitten um Bewertung mehr. Buchungsbestätigungen und Terminerinnerungen schicken wir Ihnen weiterhin.
     </p>
   );

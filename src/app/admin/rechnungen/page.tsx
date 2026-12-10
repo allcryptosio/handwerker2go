@@ -28,7 +28,7 @@ async function List({ searchParams }: PageProps<"/admin/rechnungen">) {
         <Link href="/admin" className="font-semibold text-brand underline">Zurück zu Admin</Link>
       </div>
       {sp.fehler && <p role="alert" className="rounded-card border-[1.5px] border-[#b42318] bg-[#fef3f2] p-4">Nicht freigegeben: {sp.fehler}</p>}
-      <section className="flex flex-col gap-2 rounded-panel border border-line p-5 text-[15px]">
+      <section className="flex flex-col gap-2 rounded-panel card-chunky p-5 text-[15px]">
         <h2 className="text-lg font-bold">Export Zusammenfassende Meldung (Malta)</h2>
         <p className="text-ink-soft">Prüfung durch Steuerberater vor Abgabe. Fälle ohne USt-IdNr. (Weg B) stehen auf einem eigenen Blatt.</p>
         <div className="flex flex-wrap gap-3">
@@ -41,9 +41,9 @@ async function List({ searchParams }: PageProps<"/admin/rechnungen">) {
         </div>
         <p className="text-[13px] text-muted">Monatlich: /api/admin/zm-export?jahr={y}&amp;monat=11&amp;format=xlsx</p>
       </section>
-      {rows.length === 0 ? <p className="rounded-panel border border-line bg-soft p-6">Noch keine Rechnungen.</p> : (
-        <div className="overflow-x-auto rounded-panel border border-line">
-          <table className="w-full min-w-[820px] text-left text-[14px]">
+      {rows.length === 0 ? <p className="rounded-panel card-chunky bg-soft p-6">Noch keine Rechnungen.</p> : (
+        <div className="overflow-x-auto rounded-panel card-chunky">
+          <table className="table-clean w-full min-w-[820px] text-left text-[14px]">
             <thead className="bg-soft text-[12px] uppercase tracking-[0.04em] text-muted">
               <tr><th className="p-3">Nummer</th><th className="p-3">Art</th><th className="p-3">Datum</th><th className="p-3">Empfänger</th><th className="p-3 text-right">Netto</th><th className="p-3">Status</th><th className="p-3"></th></tr>
             </thead>

@@ -37,11 +37,11 @@ async function Bookings() {
       </div>
       <dl className="grid grid-cols-3 gap-3">
         {[["Aktive Buchungen", String(sums.active)], ["Umsatz Festpreis", eur(Number(sums.gmv))], ["Provision", eur(Number(sums.fees))]].map(([k, v]) => (
-          <div key={k} className="rounded-card border border-line p-4"><dt className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">{k}</dt><dd className="mt-1 text-2xl font-extrabold">{v}</dd></div>
+          <div key={k} className="rounded-card card-chunky-sm p-4"><dt className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">{k}</dt><dd className="mt-1 text-2xl font-extrabold">{v}</dd></div>
         ))}
       </dl>
-      <div className="overflow-x-auto rounded-panel border border-line">
-        <table className="w-full min-w-[820px] text-left text-[14px]">
+      <div className="overflow-x-auto rounded-panel card-chunky">
+        <table className="table-clean w-full min-w-[820px] text-left text-[14px]">
           <thead className="bg-soft text-[12px] uppercase tracking-[0.04em] text-muted">
             <tr><th className="p-3">Nr.</th><th className="p-3">Termin</th><th className="p-3">Leistung</th><th className="p-3">Betrieb</th><th className="p-3">Kunde</th><th className="p-3">Status</th><th className="p-3 text-right">Preis</th><th className="p-3 text-right">Provision</th></tr>
           </thead>

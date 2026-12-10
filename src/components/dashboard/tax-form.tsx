@@ -15,7 +15,7 @@ export function TaxForm({ taxStatus, vatId, vatValid, proofType }: { taxStatus: 
           <span><b>Kleinunternehmer nach § 19 UStG</b>: Preise „Endpreis, keine USt nach § 19 UStG“</span></label>
       </fieldset>
       <label className="flex flex-col gap-1 text-sm font-semibold">USt-IdNr. {vatId && vatValid ? `(geprüft: ${vatId})` : "(nachreichen)"}
-        <input name="vat_id" placeholder="DE123456789" className="min-h-11 rounded-xl border-[1.5px] border-line-strong px-3 font-normal" />
+        <input name="vat_id" placeholder="DE123456789" className="min-h-11 rounded-xl border-2 border-brand-dark/70 px-3 font-normal" />
         <span className="font-normal text-muted">Nachweis bisher: {proofType === "ust_idnr" ? "USt-IdNr. (VIES)" : proofType === "gewerbe_nachweis" ? "Gewerbeanmeldung, Steuernummer und Unternehmer-Erklärung" : "noch keiner"}. Wird eine USt-IdNr. eingetragen, prüfen wir sie sofort bei der EU.</span>
       </label>
       <div className="flex flex-wrap items-center gap-3">

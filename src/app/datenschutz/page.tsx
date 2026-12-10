@@ -15,8 +15,8 @@ export const metadata: Metadata = pageMeta({
  * Datenschutzerklärung nach Art. 13 DSGVO. Beschreibt nur Verarbeitungen, die tatsächlich stattfinden.
  * Offene Prüfpunkte: docs/RECHTLICHE-PRUEFUNGEN.md. Nicht genutzte Dienste (z. B. Kartendienste, Analyse) nicht aufnehmen.
  */
-const th = "py-2 pr-3 text-left align-bottom font-semibold text-ink";
-const td = "py-2 pr-3 align-top";
+const th = "px-4 py-3 text-left align-bottom";
+const td = "px-4 py-3 align-top";
 
 export default function Page() {
   return (
@@ -74,10 +74,10 @@ export default function Page() {
         Analyse- oder Marketing-Tools und Speicher im Browser (Local Storage) setzen wir nicht ein. Deshalb gibt es bei uns kein
         Cookie-Banner: Für technisch notwendige Cookies ist keine Einwilligung nötig.
       </p>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] border-collapse text-[14px] leading-snug">
+      <div className="overflow-x-auto rounded-panel card-chunky bg-white">
+        <table className="table-clean w-full min-w-[640px] border-collapse text-[14px] leading-snug">
           <thead>
-            <tr className="border-b-2 border-line-strong">
+            <tr>
               <th className={th}>Name</th><th className={th}>Anbieter</th><th className={th}>Zweck</th>
               <th className={th}>Laufzeit</th><th className={th}>Notwendig</th><th className={th}>Rechtsgrundlage</th>
             </tr>
@@ -255,10 +255,10 @@ export default function Page() {
         Angaben zur Buchung so lange, wie noch Ansprüche geltend gemacht werden können. Abrechnungsdaten bewahren wir länger auf,
         weil das Steuerrecht es verlangt. Danach löschen oder anonymisieren wir die Daten automatisch.
       </p>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] border-collapse text-[14px] leading-snug">
+      <div className="overflow-x-auto rounded-panel card-chunky bg-white">
+        <table className="table-clean w-full min-w-[720px] border-collapse text-[14px] leading-snug">
           <thead>
-            <tr className="border-b-2 border-line-strong">
+            <tr>
               <th className={th}>Datenkategorie</th><th className={th}>Zweck</th><th className={th}>Rechtsgrundlage</th>
               <th className={th}>Speicherdauer</th><th className={th}>Quelle</th>
             </tr>
