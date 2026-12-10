@@ -75,7 +75,7 @@ export default function Page() {
         Cookie-Banner: Für technisch notwendige Cookies ist keine Einwilligung nötig.
       </p>
       <div className="overflow-x-auto rounded-panel card-chunky bg-white">
-        <table className="table-clean w-full min-w-[640px] border-collapse text-[14px] leading-snug">
+        <table className="table-clean table-stack w-full sm:min-w-[640px] border-collapse text-[14px] leading-snug">
           <thead>
             <tr>
               <th className={th}>Name</th><th className={th}>Anbieter</th><th className={th}>Zweck</th>
@@ -84,12 +84,12 @@ export default function Page() {
           </thead>
           <tbody>
             <tr>
-              <td className={`${td} break-all`}>__Secure-better-auth.session_token</td>
-              <td className={td}>handwerker2go</td>
-              <td className={td}>Hält dich nach der Anmeldung angemeldet</td>
-              <td className={td}>bis zur Abmeldung, höchstens 30 Tage</td>
-              <td className={td}>ja</td>
-              <td className={td}>§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. b DSGVO</td>
+              <td data-label="Name" className={`${td} break-all`}>__Secure-better-auth.session_token</td>
+              <td data-label="Anbieter" className={td}>handwerker2go</td>
+              <td data-label="Zweck" className={td}>Hält dich nach der Anmeldung angemeldet</td>
+              <td data-label="Laufzeit" className={td}>bis zur Abmeldung, höchstens 30 Tage</td>
+              <td data-label="Notwendig" className={td}>ja</td>
+              <td data-label="Rechtsgrundlage" className={td}>§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. b DSGVO</td>
             </tr>
           </tbody>
         </table>
@@ -256,7 +256,7 @@ export default function Page() {
         weil das Steuerrecht es verlangt. Danach löschen oder anonymisieren wir die Daten automatisch.
       </p>
       <div className="overflow-x-auto rounded-panel card-chunky bg-white">
-        <table className="table-clean w-full min-w-[720px] border-collapse text-[14px] leading-snug">
+        <table className="table-clean table-stack w-full sm:min-w-[720px] border-collapse text-[14px] leading-snug">
           <thead>
             <tr>
               <th className={th}>Datenkategorie</th><th className={th}>Zweck</th><th className={th}>Rechtsgrundlage</th>
@@ -264,96 +264,96 @@ export default function Page() {
             </tr>
           </thead>
           <tbody>
-            <tr className="border-b border-line">
-              <td className={td}>Laufende Buchung: alle Angaben zur Buchung</td>
-              <td className={td}>Vermittlung und Durchführung</td>
-              <td className={td}>Art. 6 Abs. 1 lit. b DSGVO</td>
-              <td className={td}>solange die Buchung läuft und abgewickelt wird</td>
-              <td className={td}>Vertrag</td>
-            </tr>
-            <tr className="border-b border-line">
-              <td className={td}>Buchungsdaten nach Abschluss: Kontaktdaten, Einsatzadresse, Beschreibung, Erklärung zum vorzeitigen Leistungsbeginn</td>
-              <td className={td}>Abwehr von Ansprüchen, etwa bei Stornierung, Erstattung, Rückbuchung (Chargeback) oder Beschwerde</td>
-              <td className={td}>Art. 6 Abs. 1 lit. f DSGVO</td>
-              <td className={td}>3 Jahre ab Ende des Kalenderjahres, in dem die Buchung abgeschlossen wurde; bei einem anhängigen Streit bis zu dessen Erledigung zuzüglich der restlichen Verjährungsfrist</td>
-              <td className={td}>§§ 195, 199 BGB; Art. 6 Rom-I-Verordnung</td>
-            </tr>
-            <tr className="border-b border-line">
-              <td className={td}>Anfragen und Nachrichten im Chat mit Fotos</td>
-              <td className={td}>Anbahnung und Abwicklung von Aufträgen, Nachweis bei Streit</td>
-              <td className={td}>Art. 6 Abs. 1 lit. b und f DSGVO</td>
-              <td className={td}>3 Jahre nach der letzten Nachricht; bei einem anhängigen Streit bis zu dessen Erledigung</td>
-              <td className={td}>§§ 195, 199 BGB</td>
-            </tr>
-            <tr className="border-b border-line">
-              <td className={td}>Abrechnungsdaten: Provisions- und Abo-Rechnungen, Belege zu Zahlungen, Auszahlungen und Provisionen, Buchhaltung</td>
-              <td className={td}>Gesetzliche Aufbewahrung</td>
-              <td className={td}>Art. 6 Abs. 1 lit. c DSGVO</td>
-              <td className={td}>9 Jahre nach Abschluss des jeweiligen Vorgangs</td>
-              <td className={td}>Income Tax Management Act (Malta), Cap. 372, Art. 19 Abs. 5; umfasst VAT Act, Cap. 406, Art. 48 Abs. 4 und Commercial Code, Cap. 13, Art. 26</td>
-            </tr>
-            <tr className="border-b border-line">
-              <td className={td}>Meldedaten zu Handwerksbetrieben (DAC7), soweit die Meldepflicht für uns gilt</td>
-              <td className={td}>Erfüllung von Meldepflichten</td>
-              <td className={td}>Art. 6 Abs. 1 lit. c DSGVO</td>
-              <td className={td}>mindestens 5 Jahre ab Ende des betreffenden Jahres; soweit zugleich Steuerunterlagen, 9 Jahre</td>
-              <td className={td}>S.L. 123.127 (Malta), Reg. 13(12)(i)</td>
-            </tr>
-            <tr className="border-b border-line">
-              <td className={td}>Fotos und Freitext aus Angebotsanfragen</td>
-              <td className={td}>Vorbereitung und Durchführung des Auftrags</td>
-              <td className={td}>Art. 6 Abs. 1 lit. b DSGVO; Datenminimierung (Art. 5 Abs. 1 lit. e DSGVO)</td>
-              <td className={td}>12 Monate nach Abschluss der Buchung; bei einem anhängigen Streit wie Buchungsdaten</td>
-              <td className={td}>keine gesetzliche Mindestfrist</td>
-            </tr>
-            <tr className="border-b border-line">
-              <td className={td}>Gewerbenachweise von Handwerksbetrieben</td>
-              <td className={td}>Prüfung und Nachweis der Freischaltung</td>
-              <td className={td}>Art. 6 Abs. 1 lit. b DSGVO</td>
-              <td className={td}>bis zur Löschung des Betriebskontos; bei Ablehnung 6 Monate nach der Entscheidung</td>
-              <td className={td}>Vertrag</td>
-            </tr>
-            <tr className="border-b border-line">
-              <td className={td}>Inhalte versendeter E-Mails (Buchungsbestätigungen, Hinweise)</td>
-              <td className={td}>Nachweis über Benachrichtigungen, Abwehr von Ansprüchen</td>
-              <td className={td}>Art. 6 Abs. 1 lit. f DSGVO</td>
-              <td className={td}>3 Jahre ab Ende des Kalenderjahres, in dem die E-Mail versendet wurde</td>
-              <td className={td}>§§ 195, 199 BGB</td>
-            </tr>
-            <tr className="border-b border-line">
-              <td className={td}>Server-Protokolle</td>
-              <td className={td}>Sicherer und stabiler Betrieb</td>
-              <td className={td}>Art. 6 Abs. 1 lit. f DSGVO</td>
-              <td className={td}>14 Tage</td>
-              <td className={td}>berechtigtes Interesse</td>
-            </tr>
-            <tr className="border-b border-line">
-              <td className={td}>Widerrufserklärungen und Eingangsbestätigungen</td>
-              <td className={td}>Nachweis nach § 356a BGB</td>
-              <td className={td}>Art. 6 Abs. 1 lit. c, f DSGVO</td>
-              <td className={td}>3 Jahre ab Ende des Kalenderjahres</td>
-              <td className={td}>§§ 195, 199 BGB</td>
-            </tr>
-            <tr className="border-b border-line">
-              <td className={td}>Unternehmer-Nachweise und VIES-Ergebnisse</td>
-              <td className={td}>steuerlicher Nachweis</td>
-              <td className={td}>Art. 6 Abs. 1 lit. c DSGVO</td>
-              <td className={td}>9 Jahre nach Abschluss des Vorgangs</td>
-              <td className={td}>ITMA Cap. 372 Art. 19(5)</td>
-            </tr>
-            <tr className="border-b border-line">
-              <td className={td}>Meldungen von Inhalten</td>
-              <td className={td}>DSA</td>
-              <td className={td}>Art. 6 Abs. 1 lit. c DSGVO</td>
-              <td className={td}>3 Jahre ab Ende des Kalenderjahres</td>
-              <td className={td}>Art. 16, 17 DSA</td>
+            <tr>
+              <td data-label="Datenkategorie" className={td}>Laufende Buchung: alle Angaben zur Buchung</td>
+              <td data-label="Zweck" className={td}>Vermittlung und Durchführung</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. b DSGVO</td>
+              <td data-label="Speicherdauer" className={td}>solange die Buchung läuft und abgewickelt wird</td>
+              <td data-label="Quelle" className={td}>Vertrag</td>
             </tr>
             <tr>
-              <td className={td}>Kontodaten von Kunden und Betrieben</td>
-              <td className={td}>Bereitstellung des Kontos</td>
-              <td className={td}>Art. 6 Abs. 1 lit. b DSGVO</td>
-              <td className={td}>bis zur Löschung des Kontos; danach nur die Fristen der übrigen Zeilen</td>
-              <td className={td}>Vertrag</td>
+              <td data-label="Datenkategorie" className={td}>Buchungsdaten nach Abschluss: Kontaktdaten, Einsatzadresse, Beschreibung, Erklärung zum vorzeitigen Leistungsbeginn</td>
+              <td data-label="Zweck" className={td}>Abwehr von Ansprüchen, etwa bei Stornierung, Erstattung, Rückbuchung (Chargeback) oder Beschwerde</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. f DSGVO</td>
+              <td data-label="Speicherdauer" className={td}>3 Jahre ab Ende des Kalenderjahres, in dem die Buchung abgeschlossen wurde; bei einem anhängigen Streit bis zu dessen Erledigung zuzüglich der restlichen Verjährungsfrist</td>
+              <td data-label="Quelle" className={td}>§§ 195, 199 BGB; Art. 6 Rom-I-Verordnung</td>
+            </tr>
+            <tr>
+              <td data-label="Datenkategorie" className={td}>Anfragen und Nachrichten im Chat mit Fotos</td>
+              <td data-label="Zweck" className={td}>Anbahnung und Abwicklung von Aufträgen, Nachweis bei Streit</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. b und f DSGVO</td>
+              <td data-label="Speicherdauer" className={td}>3 Jahre nach der letzten Nachricht; bei einem anhängigen Streit bis zu dessen Erledigung</td>
+              <td data-label="Quelle" className={td}>§§ 195, 199 BGB</td>
+            </tr>
+            <tr>
+              <td data-label="Datenkategorie" className={td}>Abrechnungsdaten: Provisions- und Abo-Rechnungen, Belege zu Zahlungen, Auszahlungen und Provisionen, Buchhaltung</td>
+              <td data-label="Zweck" className={td}>Gesetzliche Aufbewahrung</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. c DSGVO</td>
+              <td data-label="Speicherdauer" className={td}>9 Jahre nach Abschluss des jeweiligen Vorgangs</td>
+              <td data-label="Quelle" className={td}>Income Tax Management Act (Malta), Cap. 372, Art. 19 Abs. 5; umfasst VAT Act, Cap. 406, Art. 48 Abs. 4 und Commercial Code, Cap. 13, Art. 26</td>
+            </tr>
+            <tr>
+              <td data-label="Datenkategorie" className={td}>Meldedaten zu Handwerksbetrieben (DAC7), soweit die Meldepflicht für uns gilt</td>
+              <td data-label="Zweck" className={td}>Erfüllung von Meldepflichten</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. c DSGVO</td>
+              <td data-label="Speicherdauer" className={td}>mindestens 5 Jahre ab Ende des betreffenden Jahres; soweit zugleich Steuerunterlagen, 9 Jahre</td>
+              <td data-label="Quelle" className={td}>S.L. 123.127 (Malta), Reg. 13(12)(i)</td>
+            </tr>
+            <tr>
+              <td data-label="Datenkategorie" className={td}>Fotos und Freitext aus Angebotsanfragen</td>
+              <td data-label="Zweck" className={td}>Vorbereitung und Durchführung des Auftrags</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. b DSGVO; Datenminimierung (Art. 5 Abs. 1 lit. e DSGVO)</td>
+              <td data-label="Speicherdauer" className={td}>12 Monate nach Abschluss der Buchung; bei einem anhängigen Streit wie Buchungsdaten</td>
+              <td data-label="Quelle" className={td}>keine gesetzliche Mindestfrist</td>
+            </tr>
+            <tr>
+              <td data-label="Datenkategorie" className={td}>Gewerbenachweise von Handwerksbetrieben</td>
+              <td data-label="Zweck" className={td}>Prüfung und Nachweis der Freischaltung</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. b DSGVO</td>
+              <td data-label="Speicherdauer" className={td}>bis zur Löschung des Betriebskontos; bei Ablehnung 6 Monate nach der Entscheidung</td>
+              <td data-label="Quelle" className={td}>Vertrag</td>
+            </tr>
+            <tr>
+              <td data-label="Datenkategorie" className={td}>Inhalte versendeter E-Mails (Buchungsbestätigungen, Hinweise)</td>
+              <td data-label="Zweck" className={td}>Nachweis über Benachrichtigungen, Abwehr von Ansprüchen</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. f DSGVO</td>
+              <td data-label="Speicherdauer" className={td}>3 Jahre ab Ende des Kalenderjahres, in dem die E-Mail versendet wurde</td>
+              <td data-label="Quelle" className={td}>§§ 195, 199 BGB</td>
+            </tr>
+            <tr>
+              <td data-label="Datenkategorie" className={td}>Server-Protokolle</td>
+              <td data-label="Zweck" className={td}>Sicherer und stabiler Betrieb</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. f DSGVO</td>
+              <td data-label="Speicherdauer" className={td}>14 Tage</td>
+              <td data-label="Quelle" className={td}>berechtigtes Interesse</td>
+            </tr>
+            <tr>
+              <td data-label="Datenkategorie" className={td}>Widerrufserklärungen und Eingangsbestätigungen</td>
+              <td data-label="Zweck" className={td}>Nachweis nach § 356a BGB</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. c, f DSGVO</td>
+              <td data-label="Speicherdauer" className={td}>3 Jahre ab Ende des Kalenderjahres</td>
+              <td data-label="Quelle" className={td}>§§ 195, 199 BGB</td>
+            </tr>
+            <tr>
+              <td data-label="Datenkategorie" className={td}>Unternehmer-Nachweise und VIES-Ergebnisse</td>
+              <td data-label="Zweck" className={td}>steuerlicher Nachweis</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. c DSGVO</td>
+              <td data-label="Speicherdauer" className={td}>9 Jahre nach Abschluss des Vorgangs</td>
+              <td data-label="Quelle" className={td}>ITMA Cap. 372 Art. 19(5)</td>
+            </tr>
+            <tr>
+              <td data-label="Datenkategorie" className={td}>Meldungen von Inhalten</td>
+              <td data-label="Zweck" className={td}>DSA</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. c DSGVO</td>
+              <td data-label="Speicherdauer" className={td}>3 Jahre ab Ende des Kalenderjahres</td>
+              <td data-label="Quelle" className={td}>Art. 16, 17 DSA</td>
+            </tr>
+            <tr>
+              <td data-label="Datenkategorie" className={td}>Kontodaten von Kunden und Betrieben</td>
+              <td data-label="Zweck" className={td}>Bereitstellung des Kontos</td>
+              <td data-label="Rechtsgrundlage" className={td}>Art. 6 Abs. 1 lit. b DSGVO</td>
+              <td data-label="Speicherdauer" className={td}>bis zur Löschung des Kontos; danach nur die Fristen der übrigen Zeilen</td>
+              <td data-label="Quelle" className={td}>Vertrag</td>
             </tr>
           </tbody>
         </table>

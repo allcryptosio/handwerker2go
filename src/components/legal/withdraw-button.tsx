@@ -8,8 +8,8 @@ import Link from "next/link";
 export function WithdrawButton({ bookingNumber, className = "", variant = "solid" }: { bookingNumber?: string; className?: string; variant?: "solid" | "outline" }) {
   const href = bookingNumber ? `/vertrag-widerrufen?b=${encodeURIComponent(bookingNumber)}` : "/vertrag-widerrufen";
   const style = variant === "outline"
-    ? "min-h-[44px] border-[1.5px] border-[#b42318] bg-white px-5 text-[15px] text-[#b42318] hover:bg-[#b42318] hover:text-white"
-    : "min-h-[52px] border-2 border-[#b42318] bg-[#b42318] px-6 text-[16px] text-white hover:bg-[#8a1c12]";
+    ? "min-h-[44px] border-2 border-[#b42318] bg-white px-5 shadow-[0_3px_0_#7a1810] text-[15px] text-[#b42318] hover:bg-[#b42318] hover:text-white"
+    : "min-h-[52px] border-2 border-[#7a1810] bg-[#b42318] px-6 shadow-[0_4px_0_#7a1810] text-[16px] text-white hover:bg-[#8a1c12]";
   return (
     <Link href={href} className={`inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors ${style} ${className}`}>
       {variant === "outline" && (

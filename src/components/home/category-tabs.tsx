@@ -20,8 +20,10 @@ export function CategoryTabs({ categories, byCategory, citySlug, cityName }: {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Auswahl aus der Adresse erst im Browser bekannt (Seite ist statisch)
     if (k && categories.some((c) => c.slug === k)) setActive(k);
   }, [categories]);
+  const [allOpen, setAllOpen] = useState(false);
   const choose = (slug: string) => {
     setActive(slug);
+    setAllOpen(false);
     const url = new URL(window.location.href);
     url.searchParams.set("kategorie", slug);
     window.history.replaceState(null, "", url.toString());
@@ -31,13 +33,13 @@ export function CategoryTabs({ categories, byCategory, citySlug, cityName }: {
 
   return (
     <div className="mx-auto max-w-[1240px] px-4 pb-10 sm:px-7 sm:pb-16">
-      <div role="tablist" aria-label="Leistungen" id="leistungen" className="grid grid-cols-4 gap-y-1 border-b border-line-strong sm:flex sm:flex-wrap sm:justify-center sm:gap-1.5">
+      <div role="tablist" aria-label="Leistungen" id="leistungen" className="-mx-4 flex snap-x gap-1 overflow-x-auto border-b border-line-strong px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-1.5 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
         {categories.map((c) => {
           const on = c.slug === active;
           const n = byCategory[c.slug]?.length ?? 0;
           return (
-            <button key={c.slug} type="button" role="tab" aria-selected={on} aria-controls="kategorie-betriebe" onClick={() => choose(c.slug)}
-              className={`group relative flex min-w-0 flex-col items-center gap-1.5 px-1 pb-2.5 pt-2 text-[11.5px] font-semibold leading-tight transition-colors sm:min-w-[104px] sm:gap-2 sm:px-4 sm:pb-3.5 sm:pt-3.5 sm:text-sm ${on ? "text-ink" : "text-ink-soft hover:text-ink"}`}>
+            <button key={c.slug} type="button" role="tab" aria-selected={on} aria-controls="kategorie-betriebe" onClick={(e) => { choose(c.slug); e.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); }}
+              className={`group relative flex min-w-[84px] shrink-0 snap-start flex-col items-center gap-1.5 px-2 pb-3 pt-2 text-[12.5px] font-semibold leading-tight transition-colors sm:min-w-[104px] sm:gap-2 sm:px-4 sm:pb-3.5 sm:pt-3.5 sm:text-sm ${on ? "text-ink" : "text-ink-soft hover:text-ink"}`}>
               <span className={`inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-brand-dark shadow-[0_2px_0_var(--color-brand-dark)] transition-colors sm:h-12 sm:w-12 ${on ? "bg-brand text-white" : "bg-white text-ink group-hover:bg-mint"}`}>
                 <Icon name={c.icon} size={19} />
               </span>
@@ -59,9 +61,17 @@ export function CategoryTabs({ categories, byCategory, citySlug, cityName }: {
           </Link>
         </div>
         {rows.length > 0 ? (
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 sm:gap-5">
-            {rows.map((p) => <ProviderCard key={p.id} p={p} />)}
-          </ul>
+          <>
+            <ul className={`grid grid-cols-1 gap-4 md:grid-cols-2 sm:gap-5 ${allOpen ? "" : "max-md:[&>li:nth-child(n+7)]:hidden"}`}>
+              {rows.map((p) => <ProviderCard key={p.id} p={p} />)}
+            </ul>
+            {!allOpen && rows.length > 6 && (
+              <button type="button" onClick={() => setAllOpen(true)}
+                className="mt-5 w-full rounded-full border-2 border-brand-dark bg-white px-5 py-3.5 text-[15px] font-bold text-brand-dark shadow-[0_3px_0_var(--color-brand-dark)] md:hidden">
+                Alle {rows.length} Betriebe anzeigen
+              </button>
+            )}
+          </>
         ) : (
           <div className="rounded-panel card-chunky bg-white p-7 sm:p-10">
             <p className="text-[17px] font-bold">Für {cat?.label} schalten wir gerade die ersten Betriebe in {cityName} frei.</p>

@@ -145,3 +145,30 @@ body {
   & tbody tr:hover { background: var(--color-mint); }
   & td { vertical-align: top; font-variant-numeric: tabular-nums; }
 }
+
+/* Handy: breite Tabellen als gestapelte Karten (Spaltenname aus data-label) */
+@utility table-stack {
+  @media (width < 40rem) {
+    & thead { display: none; }
+    & tbody, & tr, & td { display: block; }
+    & tbody tr { padding: 14px 16px; border-top: 2px solid var(--color-line); }
+    & tbody tr:first-child { border-top: 0; }
+    & tbody tr:nth-child(even) { background: #fff; }
+    & td { padding: 3px 0 !important; }
+    & td::before {
+      content: attr(data-label);
+      display: block;
+      color: var(--color-brand);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    & td:first-child { font-weight: 700; color: var(--color-ink); padding-bottom: 6px !important; }
+    & td:first-child::before { display: none; }
+  }
+}
+/* Auf dem Handy etwas flacherer Schatten, damit Listen ruhiger wirken */
+@media (width < 40rem) {
+  .card-chunky { box-shadow: 0 4px 0 var(--color-brand-dark); }
+}

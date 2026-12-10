@@ -138,20 +138,20 @@ export default function EmpfehlenPage() {
         <Container className="flex flex-col gap-8 py-20">
           <h2 id="potenzial-titel" className={h2}>Dein monatliches Verdienstpotenzial</h2>
           <div className="overflow-x-auto rounded-panel card-chunky bg-white">
-            <table className="table-clean w-full min-w-[560px] text-left text-[16px]">
+            <table className="table-clean w-full text-left text-[14px] sm:text-[16px]">
               <thead>
                 <tr className="border-b border-line text-xs font-semibold uppercase tracking-[0.06em] text-muted">
-                  <th className="px-6 py-4">Auftragsvolumen im Monat</th>
-                  <th className="px-6 py-4 text-right">Unsere Provision</th>
-                  <th className="px-6 py-4 text-right">Dein Verdienst</th>
+                  <th className="px-3 py-3 sm:px-6 sm:py-4">Volumen<span className="hidden sm:inline"> im Monat</span></th>
+                  <th className="px-3 py-3 text-right sm:px-6 sm:py-4">Provision</th>
+                  <th className="px-3 py-3 text-right sm:px-6 sm:py-4">Dein Verdienst</th>
                 </tr>
               </thead>
               <tbody>
                 {examples.map((x) => (
                   <tr key={x.vol} className="border-b border-line last:border-0">
-                    <td className="px-6 py-4 font-semibold">{euro(x.vol)}</td>
-                    <td className="px-6 py-4 text-right tabular-nums text-ink-soft">{formatCents(x.platform)}</td>
-                    <td className="px-6 py-4 text-right text-lg font-extrabold tabular-nums text-brand-dark">{formatCents(x.yours)}</td>
+                    <td className="px-3 py-3.5 font-semibold sm:px-6 sm:py-4">{euro(x.vol)}</td>
+                    <td className="px-3 py-3.5 text-right tabular-nums text-ink-soft sm:px-6 sm:py-4">{formatCents(x.platform)}</td>
+                    <td className="px-3 py-3.5 text-right text-base font-extrabold sm:px-6 sm:py-4 sm:text-lg tabular-nums text-brand-dark">{formatCents(x.yours)}</td>
                   </tr>
                 ))}
               </tbody>

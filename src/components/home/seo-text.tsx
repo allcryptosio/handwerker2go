@@ -50,7 +50,7 @@ export function SeoText({ citySlug }: { citySlug: string }) {
             </li>
           ))}
         </ul>
-        <div className="flex flex-col gap-3 rounded-panel bg-soft p-4 sm:gap-4 sm:p-8">
+        <div className="flex flex-col gap-3 rounded-panel card-chunky bg-mint p-4 sm:gap-4 sm:p-8">
           <h3 className="text-[17px] font-bold text-ink sm:text-[20px]">Beliebt in Hamburg</h3>
           <p className="text-[14px] text-ink-soft sm:text-[16px]">
             Von der Entrümpelung über den Elektriker bis zum Maler: Such dir aus, was ansteht. Alle Leistungen mit Festpreis oder
@@ -59,9 +59,9 @@ export function SeoText({ citySlug }: { citySlug: string }) {
           <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {categories.map((c) => (
               <li key={c.slug} className="min-w-0">
-                <Link href={`/${citySlug}/${c.slug}`} className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-[14px] font-semibold hover:border-brand hover:text-brand sm:inline-flex sm:min-h-0 sm:rounded-full sm:border-line-strong sm:px-4 sm:py-2 sm:text-[15px]">
+                <Link href={`/${citySlug}/${c.slug}`} className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl border-2 border-brand-dark bg-white px-3 text-[14px] font-semibold shadow-[0_2px_0_var(--color-brand-dark)] hover:text-brand sm:inline-flex sm:min-h-0 sm:rounded-full sm:px-4 sm:py-2 sm:text-[15px]">
                   <span className="truncate">{c.trade}<span className="hidden sm:inline"> Hamburg</span></span>
-                  <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-muted sm:hidden" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+                  <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-brand sm:hidden" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
                 </Link>
               </li>
             ))}

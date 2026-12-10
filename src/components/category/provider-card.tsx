@@ -15,7 +15,7 @@ export function ProviderCard({ p }: { p: ProviderCardData }) {
     ? { href: `/termin?leistung=${first.slug}`, label: "Freien Termin finden" }
     : { href: `/anfrage/${p.id}?leistung=${first.slug}`, label: "Anfrage senden" };
   return (
-            <li className="flex min-w-0 flex-col gap-4 overflow-hidden rounded-panel card-chunky bg-white p-5 sm:gap-5 sm:p-6">
+            <li className="flex min-w-0 flex-col gap-4 overflow-hidden rounded-panel card-chunky bg-white p-4 sm:gap-5 sm:p-6">
               <div className="flex items-center gap-3.5 sm:items-start sm:gap-4">
                 {p.logo_key ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -30,7 +30,7 @@ export function ProviderCard({ p }: { p: ProviderCardData }) {
                 </div>
               </div>
               <Badges p={p} className="-mt-1 flex sm:hidden" />
-              <ul className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+              <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
                 {services.map((s) => (
                   <li key={s.slug} className="shrink-0">
                     <Link href={s.type === "fixed" ? `/termin?leistung=${s.slug}` : `/anfrage/${p.id}?leistung=${s.slug}`} className="inline-flex items-center whitespace-nowrap rounded-full border-[1.5px] border-brand-dark/25 bg-white px-2.5 py-1.5 text-[12.5px] font-semibold text-ink hover:border-brand hover:text-brand sm:px-3 sm:text-[13px]">
@@ -39,7 +39,7 @@ export function ProviderCard({ p }: { p: ProviderCardData }) {
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto flex flex-col-reverse gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-auto flex flex-col-reverse gap-2.5 border-t border-line pt-3.5 sm:gap-3 sm:pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <span className="text-center text-[13px] text-muted sm:text-left">{Number(p.jobs)} {Number(p.jobs) === 1 ? "Auftrag" : "Aufträge"} über handwerker2go</span>
                 {cta && (
                   <Link href={cta.href} className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-5 font-bold text-white transition-colors hover:bg-brand-dark sm:min-h-11">
