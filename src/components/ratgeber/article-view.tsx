@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SmartLink } from "@/components/ui/smart-link";
+import { FaqList } from "@/components/ui/faq";
 import { ArticleCard } from "@/components/ratgeber/article-card";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Container } from "@/components/ui/container";
@@ -105,14 +106,7 @@ export function ArticleView({ a, others, basePath, crumbs, cta }: { a: Article; 
 
         <section id="fragen" className="flex scroll-mt-8 flex-col gap-3">
           <h2 className="text-[clamp(24px,2.6vw,32px)] font-extrabold leading-tight tracking-[-0.02em] text-brand-dark">Häufige Fragen</h2>
-          {a.faq.map((f) => (
-            <details key={f.q} className="group rounded-card card-chunky-sm px-5 py-4">
-              <summary className="cursor-pointer list-none font-bold marker:hidden">
-                <span className="flex items-center justify-between gap-4">{f.q}<span aria-hidden className="text-brand transition-transform group-open:rotate-45">+</span></span>
-              </summary>
-              <p className="mt-3 text-[16px] text-ink-soft">{f.a}</p>
-            </details>
-          ))}
+          <FaqList items={a.faq} />
         </section>
 
         <p className="text-[14px] text-muted">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ogFromPhoto, pageMeta } from "@/lib/seo";
+import { FaqList } from "@/components/ui/faq";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { activeCities, categories, getCategory, getCity } from "@/lib/catalog";
@@ -101,24 +102,18 @@ export default async function CategoryCityPage({ params }: PageProps<"/[stadt]/[
         {category.faq.length > 0 && (
           <section aria-labelledby="faq-titel" className="mt-16">
             <h2 id="faq-titel" className="text-[28px] font-extrabold tracking-[-0.02em] text-brand-dark">Häufige Fragen</h2>
-            <div className="mt-6 divide-y divide-line border-y border-line">
-              {category.faq.map((f) => (
-                <details key={f.q} className="group py-5">
-                  <summary className="cursor-pointer list-none text-lg font-semibold marker:hidden">{f.q}</summary>
-                  <p className="mt-3 max-w-[760px] text-[15px] leading-relaxed text-ink-soft">{f.a}</p>
-                </details>
-              ))}
-            </div>
+            <FaqList items={category.faq} className="mt-6 max-w-[860px]" />
           </section>
         )}
 
         <nav aria-label={`Weitere Leistungen in ${city.name}`} className="mt-16">
           <h2 className="text-xl font-bold">Weitere Leistungen in {city.name}</h2>
-          <ul className="mt-4 flex flex-wrap gap-2.5">
+          <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
             {others.map((c) => (
               <li key={c.slug}>
-                <Link href={`/${city.slug}/${c.slug}`} className="inline-block rounded-full border-2 border-brand-dark/70 px-4 py-2.5 text-[15px] font-semibold hover:border-brand hover:text-brand">
-                  {c.trade} {city.name}
+                <Link href={`/${city.slug}/${c.slug}`} className="flex min-h-[46px] items-center justify-between gap-2 rounded-xl border-2 border-brand-dark bg-white px-3 text-[14px] font-semibold shadow-[0_2px_0_var(--color-brand-dark)] hover:text-brand sm:inline-flex sm:rounded-full sm:px-4 sm:py-2.5 sm:text-[15px]">
+                  <span className="truncate">{c.trade}<span className="hidden sm:inline"> {city.name}</span></span>
+                  <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-brand sm:hidden" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
                 </Link>
               </li>
             ))}

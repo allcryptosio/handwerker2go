@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ogFromPhoto, pageMeta } from "@/lib/seo";
+import { FaqList } from "@/components/ui/faq";
 import Link from "next/link";
 import { ArticleCard } from "@/components/ratgeber/article-card";
 import { Container } from "@/components/ui/container";
@@ -245,16 +246,7 @@ export default function PartnerLandingPage() {
       <section id="fragen" aria-labelledby="fragen-titel" className="scroll-mt-6">
         <Container className="flex max-w-[880px] flex-col gap-6 py-20">
           <h2 id="fragen-titel" className={h2}>Häufige Fragen</h2>
-          <div className="flex flex-col gap-3">
-            {faq.map((f) => (
-              <details key={f.q} className="group rounded-card card-chunky-sm px-5 py-4">
-                <summary className="cursor-pointer list-none font-bold marker:hidden">
-                  <span className="flex items-center justify-between gap-4">{f.q}<span aria-hidden className="text-brand transition-transform group-open:rotate-45">+</span></span>
-                </summary>
-                <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">{f.a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList items={faq} />
         </Container>
       </section>
 

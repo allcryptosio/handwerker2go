@@ -55,14 +55,14 @@ export async function CategoryProviders({ categorySlug, cityName, citySlug }: { 
 
   if (rows.length === 0) {
     return (
-      <div className="rounded-panel bg-soft p-7 sm:p-10">
-        <h2 className="text-2xl font-extrabold tracking-[-0.02em]">Betriebe in {cityName}</h2>
+      <div className="rounded-panel card-chunky bg-mint p-5 sm:p-10">
+        <h2 className="text-[22px] font-extrabold tracking-[-0.02em] text-brand-dark sm:text-2xl">Betriebe in {cityName}</h2>
         <p className="mt-3 max-w-[680px] text-[15px] leading-relaxed text-ink-soft">
           Wir schalten gerade die ersten geprüften Betriebe in {cityName} frei. Sobald Betriebe verfügbar sind, siehst du hier ihre
           Preise, freien Termine und Bewertungen aus echten Buchungen.
         </p>
-        <Link href="/partner" className="mt-5 inline-block rounded-full bg-brand px-6 py-3.5 font-bold text-white hover:bg-brand-dark">
-          Du bist Handwerker in {cityName}? Jetzt anmelden
+        <Link href="/partner" className="mt-5 flex w-full items-center justify-center rounded-full bg-brand px-6 py-3.5 text-center font-bold text-white hover:bg-brand-dark sm:inline-flex sm:w-auto">
+          Handwerker? Jetzt anmelden
         </Link>
       </div>
     );
