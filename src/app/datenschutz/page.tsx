@@ -50,11 +50,16 @@ export default function Page() {
       </p>
       <p>
         <strong>Schutz vor Bots:</strong> Unsere Formulare für Anmeldung, Registrierung, Passwort-Reset, Empfehlungsprogramm und
-        Meldungen von Inhalten schützen wir mit einer kleinen Rechenaufgabe, die dein Browser unsichtbar im Hintergrund löst
-        (Verfahren „ALTCHA“, auf unserem eigenen Server). Dabei werden keine Cookies gesetzt, keine Skripte anderer Anbieter
-        geladen und keine Daten an Dritte übermittelt. Gespeichert wird nur, dass eine Lösung schon verwendet wurde, und zwar bis
-        die Aufgabe nach 30 Minuten abläuft. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist
-        der Schutz vor automatisierten Massen-Registrierungen und Angriffen auf Konten.
+        Meldungen von Inhalten schützen wir doppelt. Erstens mit einer kleinen Rechenaufgabe, die dein Browser unsichtbar im
+        Hintergrund löst (Verfahren „ALTCHA“, auf unserem eigenen Server, ohne Cookies). Gespeichert wird nur, dass eine Lösung
+        schon verwendet wurde, bis die Aufgabe nach 30 Minuten abläuft. Zweitens mit „Turnstile“ von Cloudflare (Cloudflare, Inc.,
+        siehe Abschnitt 5): Auf diesen Formularseiten lädt dein Browser ein Skript von Cloudflare, das technische Merkmale
+        deines Browsers und Geräts sowie deine IP-Adresse prüft, um Menschen von Bots zu unterscheiden. Meist merkst du davon
+        nichts; nur bei Verdacht erscheint ein Kästchen zum Anklicken. Turnstile setzt keine Cookies für Werbung oder
+        Tracking. Cloudflare verarbeitet diese Daten in unserem Auftrag (Art. 28 DSGVO). Rechtsgrundlage ist Art. 6 Abs. 1
+        lit. f DSGVO; unser berechtigtes Interesse ist der Schutz vor automatisierten Massen-Registrierungen und Angriffen auf
+        Konten. Für den Zugriff auf deinen Browser gilt § 25 Abs. 2 Nr. 2 TDDDG, weil er für den von dir gewünschten Dienst
+        (Anmeldung, Registrierung) unbedingt erforderlich ist. Zur Übermittlung in die USA siehe Abschnitt 18.
       </p>
 
       <h2>4. Hosting</h2>
@@ -104,7 +109,8 @@ export default function Page() {
       </div>
       <p>
         Zum Bezahlen leiten wir dich auf eine Bezahlseite von Stripe weiter. Dort gelten die Hinweise von Stripe zu Cookies
-        (stripe.com/de/privacy). Auf unseren eigenen Seiten laden wir keine Skripte von Stripe oder anderen Anbietern; auch unsere
+        (stripe.com/de/privacy). Auf unseren eigenen Seiten laden wir keine Skripte von Stripe oder anderen Anbietern. Einzige Ausnahme ist
+        der Bot-Schutz Turnstile von Cloudflare auf den Formularseiten für Anmeldung und Registrierung (Abschnitt 3). Unsere
         Schriften liegen auf unserem eigenen Server.
       </p>
 
