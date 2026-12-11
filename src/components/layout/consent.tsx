@@ -83,16 +83,16 @@ export function ConsentBanner() {
   };
   return (
     <div role="dialog" aria-label="Cookie-Einstellungen" aria-live="polite"
-      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-[560px] rounded-panel card-chunky bg-white p-4 sm:bottom-5 sm:p-5">
-      <p className="text-[15px] leading-relaxed text-ink">
-        Dürfen wir Statistik-Cookies setzen? Damit sehen wir, wie handwerker2go genutzt wird, und können die Seite verbessern.{" "}
+      className="fixed inset-x-3 bottom-3 z-[60] mx-auto flex max-w-[460px] flex-col gap-2.5 rounded-2xl card-chunky-sm bg-white p-3 sm:bottom-4 sm:flex-row sm:items-center sm:gap-3 sm:max-w-[640px] sm:p-3 sm:pl-4">
+      <p className="text-[13.5px] leading-snug text-ink sm:flex-1">
+        Dürfen wir Statistik-Cookies setzen? Damit verbessern wir die Seite.{" "}
         <Link href="/datenschutz" className="font-semibold text-brand underline">Details</Link>
       </p>
-      <div className="mt-3 grid grid-cols-2 gap-2.5">
-        <button type="button" onClick={() => choose("no")} className="min-h-12 rounded-full border-2 border-brand-dark bg-white px-4 text-[15px] font-bold text-brand-dark shadow-[0_3px_0_var(--color-brand-dark)]">
+      <div className="grid shrink-0 grid-cols-2 gap-2">
+        <button type="button" onClick={() => choose("no")} className="min-h-10 rounded-full border-2 border-brand-dark bg-white px-4 text-[14px] font-bold text-brand-dark shadow-[0_2px_0_var(--color-brand-dark)]">
           Ablehnen
         </button>
-        <button type="button" onClick={() => choose("yes")} className="min-h-12 rounded-full border-2 border-brand-dark bg-white px-4 text-[15px] font-bold text-brand-dark shadow-[0_3px_0_var(--color-brand-dark)]">
+        <button type="button" onClick={() => choose("yes")} className="min-h-10 rounded-full border-2 border-brand-dark bg-white px-4 text-[14px] font-bold text-brand-dark shadow-[0_2px_0_var(--color-brand-dark)]">
           Akzeptieren
         </button>
       </div>
