@@ -175,30 +175,30 @@ body {
 
 /* FAQ im Stil eines alten Notizbuchs: vergilbtes Papier, blaue Linien (32px), roter Randstrich, Lochung */
 .notebook {
-  background-color: #f6eed6;
+  background-color: #fcf8ec;
   background-image:
     linear-gradient(90deg, transparent 39px, #d9534f88 39px, #d9534f88 41px, transparent 41px),
-    repeating-linear-gradient(180deg, transparent 0 31px, #9fb4d455 31px 32px),
-    radial-gradient(120% 90% at 50% 0%, #fbf5e2 0%, #f1e6c6 70%, #e8d9b0 100%);
+    repeating-linear-gradient(180deg, transparent 0 31px, #a9bddc4d 31px 32px),
+    radial-gradient(120% 90% at 50% 0%, #fffdf6 0%, #fbf6e6 70%, #f5ecd3 100%);
   background-attachment: local;
 }
 @media (width >= 40rem) {
   .notebook {
     background-image:
       linear-gradient(90deg, transparent 69px, #d9534f88 69px, #d9534f88 71px, transparent 71px),
-      repeating-linear-gradient(180deg, transparent 0 31px, #9fb4d455 31px 32px),
-      radial-gradient(120% 90% at 50% 0%, #fbf5e2 0%, #f1e6c6 70%, #e8d9b0 100%);
+      repeating-linear-gradient(180deg, transparent 0 31px, #a9bddc4d 31px 32px),
+      radial-gradient(120% 90% at 50% 0%, #fffdf6 0%, #fbf6e6 70%, #f5ecd3 100%);
   }
 }
 .notebook-holes {
   position: absolute;
   inset: 0 auto 0 0;
   width: 40px;
-  background-image: radial-gradient(circle at 18px 50%, #fff 0 7px, #b9a77d 7px 8.5px, transparent 9px);
+  background-image: radial-gradient(circle at 18px 50%, #fff 0 7px, #d3c49f 7px 8.5px, transparent 9px);
   background-size: 40px 64px;
   background-position: 0 0;
   pointer-events: none;
 }
 @media (width >= 40rem) {
-  .notebook-holes { width: 60px; background-image: radial-gradient(circle at 28px 50%, #fff 0 9px, #b9a77d 9px 10.5px, transparent 11px); background-size: 60px 64px; }
+  .notebook-holes { width: 60px; background-image: radial-gradient(circle at 28px 50%, #fff 0 9px, #d3c49f 9px 10.5px, transparent 11px); background-size: 60px 64px; }
 }

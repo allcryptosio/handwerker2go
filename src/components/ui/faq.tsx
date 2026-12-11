@@ -10,11 +10,11 @@ const hand = Caveat({ subsets: ["latin"], weight: ["600", "700"], display: "swap
  */
 export function FaqList({ items, className = "" }: { items: { q: string; a: string }[]; className?: string }) {
   return (
-    <div className={`notebook relative overflow-hidden rounded-[6px] border-2 border-[#6b5a3a] shadow-[0_5px_0_#6b5a3a] ${className}`}>
+    <div className={`notebook relative overflow-hidden rounded-[6px] border-2 border-[#8a7651] shadow-[0_5px_0_#8a7651] ${className}`}>
       <div aria-hidden className="notebook-holes" />
       <div className="relative pl-12 pr-3 sm:pl-[88px] sm:pr-6">
         {items.map((f) => (
-          <details key={f.q} className="group border-b-2 border-dashed border-[#c9b88f]/70 last:border-b-0">
+          <details key={f.q} className="group border-b-2 border-dashed border-[#dccfae]/80 last:border-b-0">
             <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 marker:hidden [&::-webkit-details-marker]:hidden">
               <span className={`${hand.className} text-[24px] font-bold leading-[1.15] text-[#1f2a5a] sm:text-[27px]`}>{f.q}</span>
               <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-brand-dark bg-mint text-brand-dark shadow-[0_2px_0_var(--color-brand-dark)] transition-colors duration-200 group-open:bg-brand group-open:text-white">
