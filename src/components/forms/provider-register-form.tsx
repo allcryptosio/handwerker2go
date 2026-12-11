@@ -1,11 +1,14 @@
 "use client";
 
 import { BotCheck } from "./bot-check";
+import { TrackOnce } from "@/components/layout/consent";
 import { useActionState, useEffect, useState } from "react";
 import { referralCode } from "@/components/partner/ref-carry";
 import { UNTERNEHMER_DECLARATION_TEXT, WEG_B_HINT } from "@/lib/legal/unternehmer";
 import { registerProvider, type FormState } from "@/lib/actions/auth-actions";
 import { Field, FormAlert, SubmitButton, TermsCheckbox } from "./fields";
+
+const SIGNUP_BETRIEB = { method: "email", rolle: "betrieb" };
 
 export function ProviderRegisterForm({ categories }: { categories: { slug: string; label: string }[] }) {
   const [state, action] = useActionState<FormState, FormData>(registerProvider, {});
@@ -16,7 +19,7 @@ export function ProviderRegisterForm({ categories }: { categories: { slug: strin
     const el = document.getElementById("f-partner_code") as HTMLInputElement | null;
     if (code && el && !el.value) el.value = code;
   }, [state]);
-  if (state.ok) return <FormAlert message={state.message} />;
+  if (state.ok) return <><TrackOnce event="sign_up" params={SIGNUP_BETRIEB} /><FormAlert message={state.message} /></>;
   const e = state.fieldErrors ?? {};
   const section = "flex flex-col gap-5 rounded-panel card-chunky bg-white p-6 sm:p-8";
   const h = "text-xl font-extrabold tracking-[-0.02em] text-brand-dark";

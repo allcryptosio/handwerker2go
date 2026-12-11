@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/components/layout/consent";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
@@ -103,7 +104,7 @@ export function BookingSearch({
     setPanel(null);
     const v: SearchValues = { leistung, ort: ort.trim(), datum, ...(zeit ? { zeit } : { fenster }) };
     if (onSearch) onSearch(v);
-    else router.push(`/termin?${new URLSearchParams(v as unknown as Record<string, string>)}`);
+    else { track("search", { search_term: leistung }); router.push(`/termin?${new URLSearchParams(v as unknown as Record<string, string>)}`); }
   }
 
   // Handy: Tabellenzeilen (Bezeichnung links, Wert daneben, Pfeil rechts); ab sm: Pillenleiste wie bisher

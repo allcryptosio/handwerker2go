@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/footer";
 import { ChromeSwitch } from "@/components/layout/chrome-switch";
 import { PartnerFooter } from "@/components/layout/partner-footer";
 import { PartnerHeader } from "@/components/layout/partner-header";
+import { ConsentBanner } from "@/components/layout/consent";
 import { site } from "@/lib/site";
 import { defaultOgImage } from "@/lib/seo";
 import "./globals.css";
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={<Footer />}>
           <ChromeSwitch customer={<Footer />} partner={<PartnerFooter />} />
         </Suspense>
+        <ConsentBanner />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </body>
     </html>

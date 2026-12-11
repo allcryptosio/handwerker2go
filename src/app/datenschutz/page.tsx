@@ -83,9 +83,11 @@ export default function Page() {
 
       <h2 id="cookies">6. Cookies und Speicher im Browser</h2>
       <p>
-        Wir verwenden nur ein einziges, technisch notwendiges Cookie, und zwar erst, wenn du dich anmeldest. Andere Cookies,
-        Analyse- oder Marketing-Tools und Speicher im Browser (Local Storage) setzen wir nicht ein. Deshalb gibt es bei uns kein
-        Cookie-Banner: Für technisch notwendige Cookies ist keine Einwilligung nötig.
+        Technisch notwendig ist nur ein Cookie, das wir setzen, wenn du dich anmeldest. Statistik-Cookies von Google Analytics
+        setzen wir nur, wenn du im Banner auf „Akzeptieren“ klickst (Abschnitt 6a). Deine Wahl speichern wir im Speicher deines
+        Browsers (Local Storage, Eintrag „h2g.consent“, 12 Monate), damit das Banner nicht bei jedem Besuch erscheint. Marketing-
+        oder Werbe-Cookies setzen wir nicht. Über „Cookie-Einstellungen“ unten auf jeder Seite kannst du deine Wahl jederzeit
+        ändern.
       </p>
       <div className="overflow-x-auto rounded-panel card-chunky bg-white">
         <table className="table-clean table-stack w-full sm:min-w-[640px] border-collapse text-[14px] leading-snug">
@@ -104,14 +106,46 @@ export default function Page() {
               <td data-label="Notwendig" className={td}>ja</td>
               <td data-label="Rechtsgrundlage" className={td}>§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. b DSGVO</td>
             </tr>
+            <tr>
+              <td data-label="Name" className={`${td} break-all`}>h2g.consent (Local Storage)</td>
+              <td data-label="Anbieter" className={td}>handwerker2go</td>
+              <td data-label="Zweck" className={td}>Merkt sich deine Wahl im Cookie-Banner</td>
+              <td data-label="Laufzeit" className={td}>12 Monate</td>
+              <td data-label="Notwendig" className={td}>ja</td>
+              <td data-label="Rechtsgrundlage" className={td}>§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. c DSGVO i. V. m. Art. 7 Abs. 1 DSGVO</td>
+            </tr>
+            <tr>
+              <td data-label="Name" className={`${td} break-all`}>_ga, _ga_V8RNY86L7S</td>
+              <td data-label="Anbieter" className={td}>Google (Google Analytics)</td>
+              <td data-label="Zweck" className={td}>Unterscheidet Besucher und Besuche für die Statistik</td>
+              <td data-label="Laufzeit" className={td}>bis 14 Monate</td>
+              <td data-label="Notwendig" className={td}>nein, nur mit Einwilligung</td>
+              <td data-label="Rechtsgrundlage" className={td}>§ 25 Abs. 1 TDDDG; Art. 6 Abs. 1 lit. a DSGVO</td>
+            </tr>
           </tbody>
         </table>
       </div>
       <p>
         Zum Bezahlen leiten wir dich auf eine Bezahlseite von Stripe weiter. Dort gelten die Hinweise von Stripe zu Cookies
-        (stripe.com/de/privacy). Auf unseren eigenen Seiten laden wir keine Skripte von Stripe oder anderen Anbietern. Einzige Ausnahme ist
-        der Bot-Schutz Turnstile von Cloudflare auf den Formularseiten für Anmeldung und Registrierung (Abschnitt 3). Unsere
-        Schriften liegen auf unserem eigenen Server.
+        (stripe.com/de/privacy). Skripte anderer Anbieter laden wir nur in zwei Fällen: den Bot-Schutz Turnstile von Cloudflare
+        auf den Formularseiten für Anmeldung und Registrierung (Abschnitt 3) und, nur mit deiner Einwilligung, den Google Tag
+        Manager mit Google Analytics (Abschnitt 6a). Unsere Schriften liegen auf unserem eigenen Server.
+      </p>
+
+      <h2 id="analytics">6a. Statistik mit Google Analytics</h2>
+      <p>
+        Wenn du im Cookie-Banner auf „Akzeptieren“ klickst, laden wir den Google Tag Manager und darüber Google Analytics 4 der
+        Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Vorher wird nichts von Google geladen. Google
+        Analytics setzt Cookies (siehe Tabelle) und erfasst, welche Seiten du aufrufst, wie lange, von welcher Seite du kommst,
+        ungefähre Region, Gerät, Browser und Bildschirmgröße sowie einzelne Schritte wie Suche, gesendete Anfrage oder
+        Registrierung. IP-Adressen speichert Google Analytics 4 nicht; Namen, E-Mail-Adressen oder Inhalte von Nachrichten
+        übermitteln wir nicht. Werbefunktionen, Google Signals und die Weitergabe an Google Ads sind abgeschaltet
+        (Consent Mode: nur „analytics_storage“ wird erlaubt). Zweck ist, zu verstehen, wie die Website genutzt wird, und sie zu
+        verbessern. Rechtsgrundlage ist deine Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie
+        jederzeit mit Wirkung für die Zukunft über „Cookie-Einstellungen“ unten auf jeder Seite widerrufen; dann löschen wir die
+        Analytics-Cookies in deinem Browser. Google verarbeitet die Daten in unserem Auftrag (Art. 28 DSGVO); die Daten werden
+        nach 14 Monaten gelöscht. Zur möglichen Übermittlung in die USA siehe Abschnitt 18. Mehr bei Google:
+        policies.google.com/privacy.
       </p>
 
       <h2>7. Kundenkonto</h2>
@@ -394,7 +428,7 @@ export default function Page() {
       <p>
         Personenbezogene Daten erhalten nur: der von dir gebuchte Betrieb (Abschnitt 9), Stripe (Abschnitt 10, teils als
         Auftragsverarbeiter, teils als eigener Verantwortlicher), unsere
-        Dienstleister Hostinger, Cloudflare und Google, die in unserem Auftrag handeln (Abschnitte 4, 5 und 12), Google bei der Anmeldung mit Google (Abschnitt 7), sowie Behörden,
+        Dienstleister Hostinger, Cloudflare und Google, die in unserem Auftrag handeln (Abschnitte 4, 5 und 12), Google bei der Anmeldung mit Google (Abschnitt 7) und, nur mit deiner Einwilligung, für Google Analytics (Abschnitt 6a), sowie Behörden,
         wenn wir gesetzlich dazu verpflichtet sind (Abschnitt 15). Wir verkaufen keine Daten.
       </p>
 

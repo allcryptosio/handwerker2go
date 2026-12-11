@@ -23,7 +23,7 @@ export function Footer() {
       legal={[
         { href: "/impressum", label: "Impressum" },
         { href: "/datenschutz", label: "Datenschutz" },
-        { href: "/datenschutz#cookies", label: "Cookies" },
+        { href: "/cookie-einstellungen", label: "Cookie-Einstellungen" },
         { href: "/agb", label: "AGB Kunden" },
         { href: "/agb-betriebe", label: "AGB Betriebe" },
         { href: "/widerruf", label: "Widerrufsbelehrung" },

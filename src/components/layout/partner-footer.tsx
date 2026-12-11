@@ -25,6 +25,7 @@ export function PartnerFooter() {
       legal={[
         { href: "/impressum", label: "Impressum" },
         { href: "/datenschutz", label: "Datenschutz" },
+        { href: "/cookie-einstellungen", label: "Cookie-Einstellungen" },
         { href: "/agb-betriebe", label: "AGB Betriebe" },
       ]}
     />
