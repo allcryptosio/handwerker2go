@@ -449,6 +449,134 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: "handwerker-hamburg",
+    title: "Handwerker in Hamburg: Der große Überblick über Gewerke, Kosten und gute Betriebe",
+    metaTitle: "Handwerker Hamburg: Gewerke, Kosten und Tipps",
+    description:
+      "Handwerker in Hamburg finden: welches Gewerk du brauchst, wann ein Meisterbetrieb Pflicht ist, wovon die Kosten abhängen und wie du in jedem Stadtteil schnell einen Termin bekommst.",
+    kicker: "Hamburg",
+    categorySlug: "",
+    service: { slug: "", label: "Freien Handwerker finden" },
+    image: "vertrauen-uebergabe.webp",
+    imageAlt: "Handwerker übergibt einer Kundin in Hamburg den erledigten Auftrag",
+    readingMinutes: 8,
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    intro: [
+      "Hamburg hat fast zwei Millionen Einwohner, tausende Altbauwohnungen, Neubauviertel wie die HafenCity und Reihenhaussiedlungen am Stadtrand. Entsprechend groß ist der Bedarf an Handwerkern: Irgendwo tropft immer ein Wasserhahn, hängt eine Lampe nicht oder wartet ein Kleiderschrank im Karton auf seinen Aufbau.",
+      "Trotzdem ist es oft mühsam, in Hamburg einen Handwerker zu finden, der zeitnah Zeit hat und einen fairen Preis nennt. In diesem Überblick erfährst du, welches Gewerk für welche Aufgabe zuständig ist, wann ein eingetragener Meisterbetrieb Pflicht ist, wovon die Kosten abhängen und wie du ohne lange Telefonate einen passenden Betrieb in deinem Stadtteil buchst.",
+    ],
+    takeaways: [
+      "Für Arbeiten an Strom, Gas und Wasser brauchst du einen Fachbetrieb, der in der Handwerksrolle eingetragen ist.",
+      "Kleine Standardaufgaben wie Lampe anschließen oder Möbel aufbauen gibt es oft zum Festpreis.",
+      "Die Kosten hängen vor allem von Aufwand, Material, Anfahrt und Zugang ab, nicht vom Stadtteil allein.",
+      "Handwerkerlohn kannst du von der Steuer absetzen: 20 Prozent, höchstens 1.200 Euro im Jahr (§ 35a EStG).",
+      "Mit Online-Buchung siehst du sofort, welcher Betrieb zu deinem Wunschtermin wirklich Zeit hat.",
+    ],
+    sections: [
+      {
+        h2: "Warum es in Hamburg schwierig sein kann, einen Handwerker zu finden",
+        paragraphs: [
+          "Viele Hamburger Handwerksbetriebe sind gut ausgelastet. Große Aufträge wie Sanierungen und Neubauten planen sie Wochen im Voraus, kleine Aufgaben passen oft nur in Lücken zwischen zwei Baustellen. Wer anruft, landet deshalb häufig auf der Mailbox oder bekommt einen Termin in mehreren Wochen.",
+          "Dazu kommt der Verkehr: Ein Betrieb aus Bergedorf fährt nicht gern für eine halbe Stunde Arbeit nach Blankenese. Für dich heißt das: Ein Betrieb in deiner Nähe hat bessere Chancen, kurzfristig Zeit zu haben, und die Anfahrt kostet weniger.",
+          "Der wichtigste Hebel ist deshalb nicht, möglichst viele Betriebe anzurufen, sondern gezielt die zu finden, die in deinem Gebiet arbeiten und zu deinem Wunschtermin wirklich frei sind.",
+        ],
+      },
+      {
+        h2: "Welcher Handwerker für welche Aufgabe?",
+        paragraphs: ["Bevor du suchst, kläre, welches Gewerk zuständig ist. Das spart Zeit und verhindert, dass der falsche Betrieb anrückt. Die häufigsten Aufgaben in Hamburger Haushalten:"],
+        list: [
+          "Elektriker: Lampen anschließen, Steckdosen und Schalter versetzen oder tauschen, Herd anschließen, Fehler im Stromkreis suchen. Mehr unter [Elektriker in Hamburg](/hamburg/elektriker).",
+          "Sanitär (Installateur): Wasserhahn tauschen, WC-Spülung reparieren, Siphon wechseln, Waschmaschine anschließen. Mehr unter [Sanitär in Hamburg](/hamburg/sanitaer).",
+          "Maler: Wände und Decken streichen, Tapezieren, Renovierung beim Auszug. Mehr unter [Maler in Hamburg](/hamburg/maler).",
+          "Möbelmontage: Kleiderschrank, Bett, Küche oder Regal aufbauen. Mehr unter [Möbelmontage in Hamburg](/hamburg/moebelmontage).",
+          "Wandmontage: Fernseher, Regale, Spiegel, Vorhangstangen sicher an der Wand befestigen. Mehr unter [Wandmontage in Hamburg](/hamburg/wandmontage).",
+          "Entrümpelung: Keller, Dachboden oder ganze Wohnung räumen, Sperrmüll abholen. Mehr unter [Entrümpelung in Hamburg](/hamburg/entruempelung).",
+          "Umzugshilfe: Tragen, Möbel ab- und aufbauen, Transporter beladen. Mehr unter [Umzugshilfe in Hamburg](/hamburg/umzugshilfe).",
+          "Gartenpflege: Hecke schneiden, Rasen mähen, Laub und Grünschnitt entfernen. Mehr unter [Gartenpflege in Hamburg](/hamburg/gartenpflege).",
+        ],
+        tip: "Mach ein, zwei Fotos von der Stelle, bevor du suchst. Damit kann der Betrieb den Aufwand besser einschätzen, und du bekommst schneller einen verlässlichen Preis.",
+      },
+      {
+        h2: "Meisterbetrieb oder nicht: Wann ist eine Eintragung Pflicht?",
+        paragraphs: [
+          "In Deutschland regelt die Handwerksordnung, welche Gewerke nur Betriebe ausüben dürfen, die in der Handwerksrolle der Handwerkskammer eingetragen sind. Dazu gehören unter anderem Elektrotechniker, Installateure und Heizungsbauer sowie Maler und Lackierer. Für Hamburg führt die Handwerkskammer Hamburg diese Rolle.",
+          "Für dich ist das vor allem bei Strom, Gas und Wasser wichtig. Arbeiten an der Elektroinstallation oder an Wasser- und Gasleitungen gehören immer in die Hände eines eingetragenen Fachbetriebs. Bei Fehlern drohen nicht nur Schäden, sondern auch Probleme mit der Versicherung.",
+          "Für Aufgaben wie Möbelmontage, Umzugshilfe, Entrümpelung oder einfache Gartenarbeiten gibt es keine Meisterpflicht. Hier kommt es auf Erfahrung, Zuverlässigkeit und eine Betriebshaftpflichtversicherung an. Auf handwerker2go weist jeder Betrieb vor der Freischaltung einen Gewerbenachweis und eine Betriebshaftpflicht nach, Betriebe in zulassungspflichtigen Gewerken zusätzlich die Eintragung in die Handwerksrolle.",
+        ],
+      },
+      {
+        h2: "Was kostet ein Handwerker in Hamburg?",
+        paragraphs: [
+          "Eine pauschale Antwort gibt es nicht, und Vorsicht bei Seiten, die dir einen festen Durchschnittspreis für ganz Hamburg nennen. Was du am Ende zahlst, hängt von wenigen Faktoren ab, die du gut einschätzen kannst:",
+        ],
+        list: [
+          "Aufwand und Dauer: Eine Lampe anschließen dauert deutlich kürzer als eine Wohnung streichen.",
+          "Material: Wer stellt Farbe, Kabel, Dübel oder Ersatzteile, und in welcher Qualität?",
+          "Anfahrt: Betriebe aus deiner Nähe berechnen weniger Anfahrt. Auf handwerker2go siehst du die Anfahrtskosten vor der Buchung.",
+          "Zugang: Altbau im vierten Stock ohne Aufzug, Parkplatzsuche in Eimsbüttel oder ein enger Keller erhöhen den Aufwand.",
+          "Zeitpunkt: Abend-, Wochenend- und Notdiensteinsätze kosten in der Regel Zuschläge.",
+        ],
+        tip: "Bei kleinen Standardaufgaben ist ein Festpreis am entspanntesten: Du weißt vorher, was es kostet, und es gibt keine Diskussion über die Stunden. Bei größeren Projekten lohnt sich ein schriftliches Angebot nach Fotos oder Besichtigung.",
+      },
+      {
+        h2: "Handwerkerkosten von der Steuer absetzen",
+        paragraphs: [
+          "Ein Punkt, den viele vergessen: Den Arbeitslohn von Handwerkern in deinem Haushalt kannst du in der Steuererklärung geltend machen. Nach § 35a EStG ziehst du 20 Prozent der Arbeits-, Anfahrts- und Maschinenkosten direkt von deiner Steuerschuld ab, höchstens 1.200 Euro im Jahr. Das gilt auch für Mieterinnen und Mieter.",
+          "Wichtig sind zwei Dinge: eine Rechnung, auf der Arbeitslohn und Material getrennt ausgewiesen sind, und die Zahlung per Überweisung oder Karte, nicht in bar. Bei einer Online-Buchung mit Kartenzahlung ist beides automatisch erfüllt.",
+        ],
+      },
+      {
+        h2: "Handwerker in deinem Stadtteil finden",
+        paragraphs: [
+          "Hamburg besteht aus sieben Bezirken: Hamburg-Mitte, Altona, Eimsbüttel, Hamburg-Nord, Wandsbek, Bergedorf und Harburg. Viele Betriebe haben ein festes Einsatzgebiet rund um ihren Standort und fahren nicht durch die ganze Stadt. Deshalb ist es sinnvoll, bei der Suche deine Postleitzahl anzugeben.",
+          "Auf handwerker2go rechnen wir für jede Suche aus, welche Betriebe deine Adresse abdecken, wie lange die Anfahrt dauert und ob sie zu deinem Wunschtermin inklusive Anfahrt und Pufferzeit wirklich frei sind. Du siehst also nur Betriebe, die tatsächlich zu dir kommen können, egal ob du in Altona, Barmbek, Wilhelmsburg oder Rahlstedt wohnst. Eine Übersicht aller Leistungen findest du unter [Handwerker in Hamburg](/hamburg).",
+        ],
+      },
+      {
+        h2: "So erkennst du einen guten Handwerksbetrieb",
+        list: [
+          "Klare Preise: Festpreis oder schriftliches Angebot vor Beginn, keine vagen Schätzungen am Telefon.",
+          "Echte Bewertungen: Achte darauf, ob Bewertungen an echte Aufträge geknüpft sind. Auf handwerker2go kann nur bewerten, wer gebucht hat und dessen Auftrag abgeschlossen ist.",
+          "Nachweise: Gewerbeanmeldung, Betriebshaftpflicht und bei Strom und Wasser die Eintragung in die Handwerksrolle.",
+          "Erreichbarkeit: Bestätigt der Betrieb den Termin verbindlich, und gibt es einen klaren Ansprechpartner?",
+          "Ordentliche Rechnung: mit getrennt ausgewiesenem Arbeitslohn, damit du die Steuerermäßigung nutzen kannst.",
+        ],
+      },
+      {
+        h2: "Kurzfristig oder geplant: Was ist realistisch?",
+        paragraphs: [
+          "Für kleine Aufgaben findest du in Hamburg oft schon in den nächsten Tagen einen Termin, wenn du flexibel bei der Uhrzeit bist. Wähle statt einer festen Uhrzeit lieber ein Zeitfenster, dann passen mehr Betriebe. Größere Arbeiten wie eine komplette Wohnung streichen oder eine Haushaltsauflösung solltest du eine bis zwei Wochen im Voraus planen.",
+          "Einen teuren Notdienst brauchst du nur bei echten Notfällen, etwa einem Rohrbruch oder einem Stromausfall in der ganzen Wohnung. Für alles andere reicht ein regulärer Termin. Mehr Tipps dazu stehen in unserem Artikel [Kurzfristig Handwerker in Hamburg buchen](/ratgeber/handwerker-hamburg-kurzfristig-buchen).",
+        ],
+      },
+      {
+        h2: "So buchst du einen Handwerker in Hamburg mit handwerker2go",
+        list: [
+          "Leistung wählen, zum Beispiel Lampe anschließen oder Kleiderschrank aufbauen.",
+          "Postleitzahl, Tag und Uhrzeit oder Zeitfenster eingeben.",
+          "Betriebe vergleichen, die dann wirklich Zeit haben, mit Festpreis, Anfahrtskosten und echten Bewertungen.",
+          "Direkt online buchen und sicher bezahlen, die Bestätigung kommt sofort per E-Mail.",
+          "Bei größeren Aufträgen beschreibst du das Projekt im Chat, schickst Fotos und bekommst ein verbindliches Angebot.",
+        ],
+        ordered: true,
+      },
+      {
+        h2: "Fazit",
+        paragraphs: [
+          "Einen guten Handwerker in Hamburg zu finden, muss kein Geduldsspiel sein. Kläre zuerst, welches Gewerk du brauchst, achte bei Strom und Wasser auf einen eingetragenen Fachbetrieb und vergleiche Preise über Festpreise oder schriftliche Angebote. Mit einer Online-Buchung siehst du sofort, wer in deinem Stadtteil zu deinem Wunschtermin Zeit hat, und sparst dir die Telefonate. Und vergiss nicht, die Rechnung für die Steuererklärung aufzuheben.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Wie finde ich schnell einen Handwerker in Hamburg?", a: "Gib Leistung, Postleitzahl und Wunschtermin auf handwerker2go ein. Du siehst nur Betriebe, die zu dir kommen und zu diesem Zeitpunkt frei sind, und kannst direkt buchen." },
+      { q: "Brauche ich für eine Lampe einen Elektriker?", a: "Ja. Arbeiten an der Elektroinstallation, auch das Anschließen einer Lampe, sollten nur Elektrofachkräfte ausführen. Das schützt dich und deinen Versicherungsschutz." },
+      { q: "Was kostet ein Handwerker in Hamburg pro Stunde?", a: "Das hängt vom Gewerk, vom Betrieb und vom Zeitpunkt ab. Bei kleinen Aufgaben ist ein Festpreis oft die bessere Wahl, weil du den Gesamtpreis vorher kennst." },
+      { q: "Kann ich Handwerkerkosten von der Steuer absetzen?", a: "Ja, 20 Prozent der Arbeits-, Anfahrts- und Maschinenkosten, höchstens 1.200 Euro im Jahr (§ 35a EStG). Du brauchst eine Rechnung und musst unbar bezahlen." },
+      { q: "Kommen die Handwerker in jeden Hamburger Stadtteil?", a: "Jeder Betrieb hat ein eigenes Einsatzgebiet. Über deine Postleitzahl zeigen wir dir nur Betriebe, die deine Adresse abdecken." },
+    ],
+  },
 ];
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);

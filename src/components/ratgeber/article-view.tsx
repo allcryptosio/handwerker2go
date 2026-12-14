@@ -20,6 +20,16 @@ export interface ArticleCta {
 }
 
 /** Artikelansicht für Kunden- und Betriebs-Ratgeber */
+/** Interne Links im Fließtext: [Text](/pfad). Nur eigene Pfade, alles andere bleibt Text. */
+function rich(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\(\/[^)\s]*\))/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\((\/[^)\s]*)\)$/);
+    return m ? <Link key={i} href={m[2]} className="font-semibold text-brand underline underline-offset-2 hover:text-brand-dark">{m[1]}</Link> : part;
+  });
+}
+
 export function ArticleView({ a, others, basePath, crumbs, cta }: { a: Article; others: Article[]; basePath: string; crumbs: { name: string; href: string }[]; cta: ArticleCta }) {
   const url = absoluteUrl(`${basePath}/${a.slug}`);
   const jsonLd = [
@@ -82,16 +92,16 @@ export function ArticleView({ a, others, basePath, crumbs, cta }: { a: Article; 
         {a.sections.map((s) => (
           <section key={s.h2} id={anchor(s.h2)} className="flex scroll-mt-8 flex-col gap-4">
             <h2 className="text-[clamp(24px,2.6vw,32px)] font-extrabold leading-tight tracking-[-0.02em] text-brand-dark">{s.h2}</h2>
-            {s.paragraphs?.map((p) => <p key={p}>{p}</p>)}
+            {s.paragraphs?.map((p) => <p key={p}>{rich(p)}</p>)}
             {s.list && (s.ordered ? (
-              <ol className="flex list-decimal flex-col gap-2 pl-6">{s.list.map((l) => <li key={l}>{l}</li>)}</ol>
+              <ol className="flex list-decimal flex-col gap-2 pl-6">{s.list.map((l) => <li key={l}>{rich(l)}</li>)}</ol>
             ) : (
               <ul className="flex flex-col gap-2">{s.list.map((l) => (
-                <li key={l} className="flex gap-3"><span aria-hidden className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-brand" /><span>{l}</span></li>
+                <li key={l} className="flex gap-3"><span aria-hidden className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-brand" /><span>{rich(l)}</span></li>
               ))}</ul>
             ))}
             {s.tip && (
-              <p className="rounded-card border-l-4 border-brand bg-soft px-5 py-4 text-[16px]"><b className="text-brand-dark">Profi-Tipp: </b>{s.tip}</p>
+              <p className="rounded-card border-l-4 border-brand bg-soft px-5 py-4 text-[16px]"><b className="text-brand-dark">Profi-Tipp: </b>{rich(s.tip)}</p>
             )}
           </section>
         ))}
