@@ -30,7 +30,7 @@ export interface Article {
   faq: { q: string; a: string }[];
 }
 
-export const articles: Article[] = [
+const allArticles: Article[] = [
   {
     slug: "ueber-handwerker2go",
     title: "Über handwerker2go: Wir machen Handwerker-Buchen so einfach wie Essen bestellen",
@@ -578,5 +578,16 @@ export const articles: Article[] = [
     ],
   },
 ];
+
+// "Über handwerker2go" bleibt oben, danach die neuesten Artikel zuerst.
+const PINNED = "ueber-handwerker2go";
+export const articles: Article[] = allArticles
+  .map((a, i) => ({ a, i }))
+  .sort((x, y) => {
+    if (x.a.slug === PINNED) return -1;
+    if (y.a.slug === PINNED) return 1;
+    return y.a.published.localeCompare(x.a.published) || y.i - x.i;
+  })
+  .map(({ a }) => a);
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
