@@ -219,8 +219,8 @@ export const categories: Category[] = [
     tone: "rohrreinigung",
     summary:
       "Verstopfter Abfluss, WC oder Hauptleitung: Rohrreinigungsbetriebe lösen die Verstopfung mit Spirale, Hochdruck oder Kamera.",
-    photoHint: "Foto: Abfluss wird mit der Spirale gereinigt",
-    photoFile: "kategorie-sanitaer.webp",
+    photoHint: "Foto: Handwerker reinigt einen Duschabfluss mit der Rohrreinigungsspirale",
+    photoFile: "kategorie-rohrreinigung.webp",
     services: [
       { slug: "verstopfung-beseitigen", name: "Verstopfung beseitigen", mode: "festpreis", durationMin: 60 },
       { slug: "wc-verstopfung-beseitigen", name: "WC-Verstopfung beseitigen", mode: "festpreis", durationMin: 60 },
