@@ -1,6 +1,7 @@
 import "server-only";
 import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
+import { hasOpenInvite } from "@/lib/partner/invite";
 import { headers } from "next/headers";
 import { asSystem, audit, pool } from "@/lib/db";
 import { sendMail } from "@/lib/mail";
@@ -53,6 +54,8 @@ export const auth = betterAuth({
     autoSignInAfterVerification: true,
     expiresIn: 60 * 60 * 24,
     sendVerificationEmail: async ({ user, url }) => {
+      // Eingeladene Betriebe: Die Einladung hat die Adresse schon bestätigt
+      if (await hasOpenInvite(user.email)) return;
       await sendMail({
         to: user.email,
         template: "verify-email",

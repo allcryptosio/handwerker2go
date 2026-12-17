@@ -10,7 +10,9 @@ import { Field, FormAlert, SubmitButton, TermsCheckbox } from "./fields";
 
 const SIGNUP_BETRIEB = { method: "email", rolle: "betrieb" };
 
-export function ProviderRegisterForm({ categories }: { categories: { slug: string; label: string }[] }) {
+export type InviteDefaults = { code: string; email: string; company_name: string; contact_name: string | null; phone: string | null; categories: string[] };
+
+export function ProviderRegisterForm({ categories, invite }: { categories: { slug: string; label: string }[]; invite?: InviteDefaults }) {
   const [state, action] = useActionState<FormState, FormData>(registerProvider, {});
   const [way, setWay] = useState<"ust_idnr" | "gewerbe_nachweis">("ust_idnr");
   // Empfehlungscode aus dem Link vorausfüllen
@@ -26,11 +28,12 @@ export function ProviderRegisterForm({ categories }: { categories: { slug: strin
   return (
     <form action={action} className="flex flex-col gap-6" noValidate>
       <BotCheck />
+      {invite && <input type="hidden" name="invite" value={invite.code} />}
       <FormAlert error={state.error} />
 
       <fieldset className={section}>
         <legend className={`${h} mb-1`}>1. Unternehmen</legend>
-        <Field name="company_name" label="Firmenname" autoComplete="organization" error={e.company_name} />
+        <Field name="company_name" label="Firmenname" autoComplete="organization" defaultValue={invite?.company_name} error={e.company_name} />
         <Field name="legal_form" label="Rechtsform" required={false} hint="z. B. Einzelunternehmen, GmbH, GbR" error={e.legal_form} />
         <div className="grid gap-5 sm:grid-cols-[2fr_1fr_1.5fr]">
           <Field name="street" label="Straße und Hausnummer" autoComplete="street-address" error={e.street} />
@@ -75,10 +78,19 @@ export function ProviderRegisterForm({ categories }: { categories: { slug: strin
       <fieldset className={section}>
         <legend className={`${h} mb-1`}>2. Ansprechperson und Zugang</legend>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field name="contact_name" label="Vor- und Nachname" autoComplete="name" error={e.contact_name} />
-          <Field name="phone" label="Telefonnummer" type="tel" autoComplete="tel" inputMode="tel" error={e.phone} />
+          <Field name="contact_name" label="Vor- und Nachname" autoComplete="name" defaultValue={invite?.contact_name ?? undefined} error={e.contact_name} />
+          <Field name="phone" label="Telefonnummer" type="tel" autoComplete="tel" inputMode="tel" defaultValue={invite?.phone ?? undefined} error={e.phone} />
         </div>
-        <Field name="email" label="E-Mail-Adresse" type="email" autoComplete="email" inputMode="email" error={e.email} />
+        {invite ? (
+          <div className="flex flex-col gap-1.5">
+            <span className="text-sm font-semibold">E-Mail-Adresse</span>
+            <p className="rounded-xl bg-mint px-4 py-3 text-[15px] font-semibold text-brand-dark">{invite.email}</p>
+            <input type="hidden" name="email" value={invite.email} />
+            <p className="text-[13px] text-muted">Über deine Einladung bereits bestätigt. Mit dieser Adresse und deinem Passwort meldest du dich künftig an.</p>
+          </div>
+        ) : (
+          <Field name="email" label="E-Mail-Adresse" type="email" autoComplete="email" inputMode="email" error={e.email} />
+        )}
         <Field name="password" label="Passwort" type="password" autoComplete="new-password" hint="Mindestens 10 Zeichen" error={e.password} />
         <Field name="partner_code" label="Partner- oder Empfehlungscode" required={false} autoComplete="off" hint="Nur falls du einen Code bekommen hast" error={e.partner_code} />
       </fieldset>
@@ -92,7 +104,7 @@ export function ProviderRegisterForm({ categories }: { categories: { slug: strin
           <div className="flex flex-wrap gap-2.5">
             {categories.map((c) => (
               <label key={c.slug} className="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-brand-dark/70 px-4 py-2.5 text-[15px] font-semibold has-[:checked]:border-brand has-[:checked]:bg-mint">
-                <input type="checkbox" name="categories" value={c.slug} className="h-4 w-4 accent-[#12704f]" />
+                <input type="checkbox" name="categories" value={c.slug} defaultChecked={invite?.categories.includes(c.slug)} className="h-4 w-4 accent-[#12704f]" />
                 {c.label}
               </label>
             ))}

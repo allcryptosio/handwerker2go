@@ -16,6 +16,7 @@ import { UNTERNEHMER_DECLARATION_TEXT, UNTERNEHMER_DECLARATION_VERSION, isSteuer
 import { checkVatId, type ViesResult } from "@/lib/tax/vies";
 import { normalizePartnerCode, partnerTerms } from "@/lib/pricing";
 import { normalizeAffiliateCode } from "@/lib/affiliate";
+import { findInvite } from "@/lib/partner/invite";
 
 export type FormState = { ok?: boolean; error?: string; fieldErrors?: Record<string, string>; message?: string };
 
@@ -125,6 +126,11 @@ const MAX_DOC_BYTES = 5 * 1024 * 1024;
 export async function registerProvider(_: FormState, form: FormData): Promise<FormState> {
   if (!(await isHuman(form))) return { error: BOT_MESSAGE };
   if (!mailReady()) return { error: "Die Registrierung startet in Kürze." };
+  // Einladung: E-Mail-Adresse kommt aus der Einladung und gilt damit als bestätigt
+  const inviteCode = String(form.get("invite") ?? "");
+  const invite = inviteCode ? await findInvite(inviteCode) : null;
+  if (inviteCode && !invite) return { error: "Dieser Einladungslink ist abgelaufen oder wurde schon benutzt. Bitte melde dich an oder schreib uns." };
+  if (invite) form.set("email", invite.email);
   const parsed = providerSchema.safeParse(Object.fromEntries(form));
   const categories = form.getAll("categories").map(String);
   const errors: Record<string, string> = parsed.success ? {} : fieldErrors(parsed.error);
@@ -252,6 +258,9 @@ export async function registerProvider(_: FormState, form: FormData): Promise<Fo
         if (x.kind === "gewerbeanmeldung" || x.kind === "handwerksrolle") proofIds.push(r.rows[0].id);
       }
       await db.query("update provider_profiles set business_proof_file_ids = $2 where id = $1", [pid, proofIds]);
+      // Ab hier Systemrechte in derselben Transaktion: Erklärung, VIES-Zuordnung, Partner- und Empfehlungscode
+      // darf nur das System schreiben (RLS bzw. Trigger), und eine zweite Verbindung sähe den neuen Betrieb noch nicht.
+      await db.query("select set_config('app.role', 'system', true)");
       if (d.proof_way === "gewerbe_nachweis") {
         await db.query(
           "insert into legal_declarations (user_id, provider_id, kind, text_version, text_snapshot, legal_version) values ($1, $2, 'unternehmer_declaration', $3, $4, $5)",
@@ -262,9 +271,9 @@ export async function registerProvider(_: FormState, form: FormData): Promise<Fo
       await audit(db, { actorId: userId, actorRole: "provider", action: "register", entity: "provider_profiles", entityId: pid, after: { company: d.company_name, categories, partnerCode: partnerTerms(d.partner_code)?.code ?? null, affiliateId } });
       // Partnercode darf nur das System setzen (Trigger provider_profiles_partner_code_guard)
       const partner = partnerTerms(d.partner_code);
-      if (partner) await asSystem((sys) => sys.query("update provider_profiles set partner_code = $2, partner_code_at = now() where id = $1", [pid, partner.code]));
+      if (partner) await db.query("update provider_profiles set partner_code = $2, partner_code_at = now() where id = $1", [pid, partner.code]);
       // Empfehlung ebenso nur durch das System (Trigger provider_profiles_affiliate_guard)
-      if (affiliateId) await asSystem((sys) => sys.query("update provider_profiles set affiliate_id = $2, affiliate_at = now() where id = $1", [pid, affiliateId]));
+      if (affiliateId) await db.query("update provider_profiles set affiliate_id = $2, affiliate_at = now() where id = $1", [pid, affiliateId]);
     });
   } catch (e) {
     console.error(e);
@@ -273,6 +282,12 @@ export async function registerProvider(_: FormState, form: FormData): Promise<Fo
     return { error: "Die Registrierung konnte nicht gespeichert werden. Bitte versuche es noch einmal." };
   }
 
+  if (invite) {
+    await asSystem(async (db) => {
+      await db.query(`update "user" set "emailVerified" = true where id = $1`, [userId]);
+      await db.query("update provider_invites set used_at = now(), provider_id = (select id from provider_profiles where user_id = $2) where id = $1", [invite.id, userId]);
+    });
+  }
   if (process.env.ADMIN_EMAIL) {
     await sendMail({
       to: process.env.ADMIN_EMAIL,
@@ -282,6 +297,16 @@ export async function registerProvider(_: FormState, form: FormData): Promise<Fo
       paragraphs: [`${d.company_name} (${d.postal_code} ${d.city}) hat sich registriert und wartet auf die Prüfung.`],
       button: { label: "Zur Prüfung", url: `${process.env.BETTER_AUTH_URL}/admin` },
     }).catch(console.error);
+  }
+  if (invite) {
+    // Direkt anmelden und ins Dashboard
+    try {
+      await auth.api.signInEmail({ body: { email: d.email, password: d.password }, headers: await headers() });
+    } catch (e) {
+      console.error(e);
+      return { ok: true, message: "Fertig! Dein Zugang ist eingerichtet. Du kannst dich jetzt mit deiner E-Mail-Adresse und deinem Passwort anmelden." };
+    }
+    redirect("/dashboard?willkommen=1");
   }
   return { ok: true, message: successMessage };
 }

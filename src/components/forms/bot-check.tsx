@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import { solveChallenge } from "altcha-lib";
 
 type Challenge = { algorithm: string; challenge: string; maxnumber?: number; salt: string; signature: string };
@@ -33,7 +33,7 @@ function loadTurnstile(): Promise<TurnstileApi> {
  * Wird das Formular abgeschickt, bevor beides fertig ist, wartet es und sendet dann selbst.
  * Nach jedem Absenden werden beide erneuert (jede Lösung gilt nur einmal). Dazu ein Honigtopf-Feld.
  */
-export function BotCheck() {
+export const BotCheck = memo(function BotCheck() {
   const ref = useRef<HTMLInputElement>(null);
   const tsBox = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -111,11 +111,12 @@ export function BotCheck() {
   }, []);
   return (
     <>
-      <input ref={ref} type="hidden" name="altcha" defaultValue="" />
+      {/* Ohne defaultValue: React würde das versteckte Feld bei jedem Neu-Rendern wieder leeren */}
+      <input ref={ref} type="hidden" name="altcha" />
       {SITE_KEY && <div ref={tsBox} className="empty:hidden" />}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
       </div>
     </>
   );
-}
+});
