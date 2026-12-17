@@ -489,6 +489,7 @@ const allArticles: Article[] = [
         list: [
           "Elektriker: Lampen anschließen, Steckdosen und Schalter versetzen oder tauschen, Herd anschließen, Fehler im Stromkreis suchen. Mehr unter [Elektriker in Hamburg](/hamburg/elektriker).",
           "Sanitär (Installateur): Wasserhahn tauschen, WC-Spülung reparieren, Siphon wechseln, Waschmaschine anschließen. Mehr unter [Sanitär in Hamburg](/hamburg/sanitaer).",
+          "Rohrreinigung: Verstopfte Abflüsse, WC-Verstopfungen und Leitungen mit Spirale, Hochdruck oder Kamera reinigen. Mehr unter [Rohrreinigung in Hamburg](/hamburg/rohrreinigung).",
           "Maler: Wände und Decken streichen, Tapezieren, Renovierung beim Auszug. Mehr unter [Maler in Hamburg](/hamburg/maler).",
           "Möbelmontage: Kleiderschrank, Bett, Küche oder Regal aufbauen. Mehr unter [Möbelmontage in Hamburg](/hamburg/moebelmontage).",
           "Wandmontage: Fernseher, Regale, Spiegel, Vorhangstangen sicher an der Wand befestigen. Mehr unter [Wandmontage in Hamburg](/hamburg/wandmontage).",

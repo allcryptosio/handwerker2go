@@ -9,6 +9,7 @@ const paths: Record<IconName | "suche" | "schild" | "karte" | "stern" | "pfeil" 
   umzug: (<><rect x="2" y="7" width="12" height="10" /><path d="M14 10h4l3 3v4h-7" /><circle cx="6" cy="18" r="2" /><circle cx="17" cy="18" r="2" /></>),
   garten: (<><path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z" /><path d="M5 21l8-8" /></>),
   entruempelung: (<><path d="M4 7h16" /><path d="M9 7V4h6v3" /><path d="M6 7l1 13h10l1-13" /><path d="M10 11v6M14 11v6" /></>),
+  rohrreinigung: (<><path d="M3 6h7a3 3 0 0 1 3 3v6a3 3 0 0 0 3 3h5" /><path d="M3 3v6M21 15v6" /><path d="M7 14c0 1.1-.9 2-2 2s-2-.9-2-2c0-1.3 2-3.5 2-3.5s2 2.2 2 3.5z" /></>),
   werkzeug: (<><path d="M3 21l7-7" /><path d="M14 4l6 6-3 3-6-6z" /></>),
   suche: (<><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></>),
   schild: (<><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></>),

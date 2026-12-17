@@ -11,6 +11,7 @@ export const toneBg: Record<Tone, string> = {
   umzug: "bg-tone-umzug",
   garten: "bg-tone-garten",
   entruempelung: "bg-tone-entruempelung",
+  rohrreinigung: "bg-tone-rohrreinigung",
   neutral: "bg-tone-neutral",
 };
 

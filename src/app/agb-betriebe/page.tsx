@@ -79,9 +79,9 @@ export default function Page() {
 
       <h2>§ 3 Registrierung, Prüfung und Freischaltung</h2>
       <p>
-        (1) Der Betrieb registriert sich mit seinen Unternehmensdaten und lädt die Gewerbeanmeldung, den Nachweis seiner
-        Betriebshaftpflichtversicherung und, für zulassungspflichtige Gewerke wie Elektro, Sanitär und Maler, die Eintragung in die
-        Handwerksrolle hoch. Außerdem gibt der Betrieb seinen Steuerstatus an (regelbesteuert oder Kleinunternehmer nach § 19 UStG),
+        (1) Der Betrieb registriert sich mit seinen Unternehmensdaten und lädt die Gewerbeanmeldung und, für zulassungspflichtige
+        Gewerke wie Elektro, Sanitär und Maler, die Eintragung in die Handwerksrolle hoch. Den Nachweis seiner
+        Betriebshaftpflichtversicherung kann er bei der Registrierung oder später im Dashboard hochladen. Außerdem gibt der Betrieb seinen Steuerstatus an (regelbesteuert oder Kleinunternehmer nach § 19 UStG),
         die Höhe seiner Anfahrtskosten in Euro und einen Unternehmer-Nachweis nach § 6 Abs. 2. Wir prüfen die
         Angaben und entscheiden über die Freischaltung. Ein Anspruch auf Freischaltung besteht nicht; eine Ablehnung begründen wir
         per E-Mail.

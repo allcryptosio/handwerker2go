@@ -16,6 +16,7 @@ export type IconName =
   | "umzug"
   | "garten"
   | "entruempelung"
+  | "rohrreinigung"
   | "werkzeug";
 
 export type Tone =
@@ -27,6 +28,7 @@ export type Tone =
   | "umzug"
   | "garten"
   | "entruempelung"
+  | "rohrreinigung"
   | "neutral";
 
 export type ServiceMode = "festpreis" | "angebot";
@@ -206,6 +208,40 @@ export const categories: Category[] = [
       {
         q: "Bringt der Betrieb die neue Armatur mit?",
         a: "Das steht in der jeweiligen Leistung. Viele Betriebe montieren eine Armatur, die du bereits gekauft hast.",
+      },
+    ],
+  },
+  {
+    slug: "rohrreinigung",
+    label: "Rohrreinigung",
+    trade: "Rohrreinigung",
+    icon: "rohrreinigung",
+    tone: "rohrreinigung",
+    summary:
+      "Verstopfter Abfluss, WC oder Hauptleitung: Rohrreinigungsbetriebe lösen die Verstopfung mit Spirale, Hochdruck oder Kamera.",
+    photoHint: "Foto: Abfluss wird mit der Spirale gereinigt",
+    photoFile: "kategorie-sanitaer.webp",
+    services: [
+      { slug: "verstopfung-beseitigen", name: "Verstopfung beseitigen", mode: "festpreis", durationMin: 60 },
+      { slug: "wc-verstopfung-beseitigen", name: "WC-Verstopfung beseitigen", mode: "festpreis", durationMin: 60 },
+      { slug: "rohrreinigung-hochdruck", name: "Rohrreinigung mit Hochdruck", mode: "angebot" },
+      { slug: "kamera-inspektion", name: "Kamera-Inspektion", mode: "angebot" },
+      { slug: "kanalreinigung", name: "Kanal- und Grundleitung reinigen", mode: "angebot" },
+    ],
+    cityIntro:
+      "Wenn das Wasser in Dusche, Spüle oder WC nicht mehr abläuft, hilft ein Rohrreinigungsbetrieb in {stadt}. Eine einzelne Verstopfung buchst du direkt zum Festpreis. Bei wiederkehrenden Problemen, Hauptleitungen oder Kanälen beschreibst du die Lage mit Fotos und vergleichst die Angebote, oft mit Kamera-Inspektion.",
+    faq: [
+      {
+        q: "Was kostet eine Rohrreinigung?",
+        a: "Eine einfache Verstopfung buchst du zum Festpreis, den der Betrieb vorab angibt. Hochdruckreinigung, Kamera-Inspektion oder Kanalarbeiten hängen vom Aufwand ab und laufen über ein Angebot.",
+      },
+      {
+        q: "Wird mit Chemie gearbeitet?",
+        a: "In der Regel nicht. Betriebe lösen Verstopfungen mechanisch mit Spirale oder mit Wasser unter Hochdruck. Das schont die Rohre.",
+      },
+      {
+        q: "Was ist der Unterschied zu Sanitär?",
+        a: "Sanitärbetriebe tauschen Armaturen, reparieren WCs und sanieren Bäder. Rohrreinigungsbetriebe sind auf Verstopfungen und Leitungen spezialisiert und haben Spezialgeräte wie Hochdruckspüler und Kamera dabei.",
       },
     ],
   },

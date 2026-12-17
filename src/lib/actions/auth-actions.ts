@@ -114,7 +114,7 @@ const providerSchema = z.object({
   terms,
 });
 
-/** Pflicht-Nachweise je Betrieb; Handwerksrolle nur für zulassungspflichtige Gewerke */
+/** Nachweise je Betrieb; Handwerksrolle nur für zulassungspflichtige Gewerke, Haftpflicht kann im Dashboard nachgereicht werden */
 const DOCS = [
   { field: "doc_gewerbe", kind: "gewerbeanmeldung", label: "die Gewerbeanmeldung" },
   { field: "doc_versicherung", kind: "versicherung", label: "den Nachweis der Betriebshaftpflicht" },
@@ -137,12 +137,12 @@ export async function registerProvider(_: FormState, form: FormData): Promise<Fo
     if (found && !errors[f]) errors[f] = `Bitte keine ${found} angeben. Kunden erhalten deine Kontaktdaten nach der Buchung automatisch.`;
   }
 
-  // Nachweise: Gewerbeanmeldung und Haftpflicht immer, Handwerksrolle für zulassungspflichtige Gewerke
+  // Nachweise: Gewerbeanmeldung immer, Handwerksrolle für zulassungspflichtige Gewerke, Haftpflicht optional (nachreichen)
   const needsMaster = categories.some((c) => (MASTER_REQUIRED_CATEGORIES as readonly string[]).includes(c));
   const docs: { kind: string; buf: Buffer; type: { ext: string; mime: string }; name: string }[] = [];
   for (const dd of DOCS) {
     const file = form.get(dd.field);
-    const required = dd.kind !== "handwerksrolle" || needsMaster;
+    const required = dd.kind === "gewerbeanmeldung" || (dd.kind === "handwerksrolle" && needsMaster);
     if (!(file instanceof File) || file.size === 0) {
       if (required) errors[dd.field] = `Bitte lade ${dd.label} hoch`;
       continue;

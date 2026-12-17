@@ -114,7 +114,7 @@ export function ProviderRegisterForm({ categories }: { categories: { slug: strin
         </p>
         {[
           { name: "doc_gewerbe", label: "Gewerbeanmeldung", hint: "Pflicht" },
-          { name: "doc_versicherung", label: "Betriebshaftpflicht (Versicherungsbestätigung)", hint: "Pflicht" },
+          { name: "doc_versicherung", label: "Betriebshaftpflicht (Versicherungsbestätigung)", hint: "kannst du auch später im Dashboard nachreichen" },
           { name: "doc_handwerksrolle", label: "Eintragung in die Handwerksrolle (Handwerkskarte)", hint: "Pflicht für Elektro, Sanitär und Maler" },
         ].map((f) => (
           <div key={f.name} className="flex flex-col gap-1.5">

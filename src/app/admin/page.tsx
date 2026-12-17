@@ -26,7 +26,7 @@ function ProviderFlags({ p }: { p: FlagInput }) {
   const kinds = new Set((p.documents ?? []).map((d) => d.kind));
   const flags: string[] = [];
   if (!kinds.has("gewerbeanmeldung")) flags.push("Gewerbeanmeldung fehlt");
-  if (!kinds.has("versicherung")) flags.push("Betriebshaftpflicht fehlt");
+  if (!kinds.has("versicherung")) flags.push("Betriebshaftpflicht fehlt (wird nachgereicht)");
   if (p.needs_master && !kinds.has("handwerksrolle")) flags.push("Handwerksrolle fehlt (zulassungspflichtiges Gewerk)");
   const contact = findContactData(`${p.company_name} ${p.description}`);
   if (contact) flags.push(`${contact} im Profiltext`);

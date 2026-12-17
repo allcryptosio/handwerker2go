@@ -12,6 +12,7 @@ import { openBillingPortal, startMembership, startStripeOnboarding } from "@/lib
 import { stripeConfigured, stripeIsTestMode } from "@/lib/stripe/client";
 import { isBookable, syncConnectAccount } from "@/lib/stripe/connect";
 import { TaxForm } from "@/components/dashboard/tax-form";
+import { InsuranceUpload } from "@/components/dashboard/insurance-upload";
 import { confirmInstantMode } from "@/lib/actions/calendar-actions";
 import { INSTANT_CONFIRM_TEXT } from "@/lib/legal/instant-confirm";
 
@@ -87,9 +88,10 @@ async function Dashboard() {
       `select (select count(*) from provider_services s where s.provider_id = $1 and s.active)::int services,
               (select count(*) from provider_services s where s.provider_id = $1 and s.active and s.price_type = 'fixed')::int fixed_services,
               (select count(*) from provider_working_hours h where h.provider_id = $1)::int hours,
-              (select "emailVerified" from "user" where id = $2) email_verified`,
+              (select "emailVerified" from "user" where id = $2) email_verified,
+              exists (select 1 from provider_documents d where d.provider_id = $1 and d.kind = 'versicherung' and d.review_status <> 'rejected') has_insurance`,
       [p.id, u.id],
-    )).rows[0] as { services: number; fixed_services: number; hours: number; email_verified: boolean };
+    )).rows[0] as { services: number; fixed_services: number; hours: number; email_verified: boolean; has_insurance: boolean };
     return { p, cats, area, pricing, setup, invoices };
   });
   if (!data) redirect("/partner/registrieren");
@@ -113,6 +115,7 @@ async function Dashboard() {
         steps={[
           { t: "Betrieb registriert", done: true },
           { t: "E-Mail-Adresse bestätigt", done: setup.email_verified, hint: "Klick auf den Link in unserer E-Mail." },
+          { t: "Betriebshaftpflicht nachgewiesen", done: setup.has_insurance, hint: "Lade deine Versicherungsbestätigung unten hoch." },
           { t: "Prüfung durch handwerker2go", done: p.status === "approved", hint: p.status === "pending" ? "Wir prüfen deine Nachweise und melden uns per E-Mail." : statusText[p.status]?.text },
           {
             t: "Auszahlungen bei Stripe eingerichtet",
@@ -138,6 +141,13 @@ async function Dashboard() {
             <button className="self-start rounded-full bg-brand px-5 py-2.5 font-bold text-white">Speichern</button>
             <p className="text-[13px] text-muted">Ohne Häkchen speichern stellt deinen Modus auf „Ich bestätige selbst“.</p>
           </form>
+        </section>
+      )}
+      {!setup.has_insurance && (
+        <section className="flex flex-col gap-3 rounded-panel card-chunky bg-[#fff8e1] p-6">
+          <h2 className="text-lg font-bold">Betriebshaftpflicht nachreichen</h2>
+          <p className="text-[14px] text-ink-soft">Lade deine Versicherungsbestätigung als PDF, JPG oder PNG hoch, höchstens 5 MB. Den Nachweis sieht nur unser Prüfteam.</p>
+          <InsuranceUpload />
         </section>
       )}
       {invoices.length > 0 && (
